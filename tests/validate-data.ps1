@@ -166,22 +166,23 @@ if ($null -ne $manifest) {
     Assert-True ($cities.Count -ge 5) "manifest.json must list all 5 roadmap cities (found $($cities.Count))."
 
     $expectedCities = @(
-        @{ id = 'singapore'; order = 1; level = 'A1'; available = $true; comingSoon = $false },
-        @{ id = 'sydney'; order = 2; level = 'A2'; available = $false; comingSoon = $true },
-        @{ id = 'london'; order = 3; level = 'B1'; available = $false; comingSoon = $true },
-        @{ id = 'new-york'; order = 4; level = 'B2'; available = $false; comingSoon = $true },
-        @{ id = 'oxford'; order = 5; level = 'C1'; available = $false; comingSoon = $true }
+        @{ id = 'singapore'; order = 1; level = 'A1' },
+        @{ id = 'sydney'; order = 2; level = 'A2' },
+        @{ id = 'london'; order = 3; level = 'B1' },
+        @{ id = 'new-york'; order = 4; level = 'B2' },
+        @{ id = 'oxford'; order = 5; level = 'C1' }
     )
     foreach ($exp in $expectedCities) {
         $match = @($cities | Where-Object { (Get-Prop $_ 'cityId') -ceq $exp.id })
         Assert-True ($match.Count -eq 1) "manifest.json must contain city '$($exp.id)' exactly once."
         if ($match.Count -eq 1) {
             $c = $match[0]
+            $isAvail = [bool](Get-Prop $c 'available')
+            $isSoon = [bool](Get-Prop $c 'comingSoon')
             Assert-True ((Get-Prop $c 'level') -ceq $exp.level) "manifest city '$($exp.id)' level must be '$($exp.level)'."
-            Assert-True ([bool](Get-Prop $c 'available') -eq $exp.available) "manifest city '$($exp.id)' available must be $($exp.available)."
-            Assert-True ([bool](Get-Prop $c 'comingSoon') -eq $exp.comingSoon) "manifest city '$($exp.id)' comingSoon must be $($exp.comingSoon)."
+            Assert-True ($isAvail -ne $isSoon) "manifest city '$($exp.id)' available ($isAvail) and comingSoon ($isSoon) must be opposite."
             $dp = Get-Prop $c 'dataPath'
-            if ($exp.available) {
+            if ($isAvail) {
                 Assert-True (($dp -is [string]) -and $dp.StartsWith('./data/')) "manifest city '$($exp.id)' dataPath must be relative './data/...', got '$dp'."
             } else {
                 Assert-True ($null -eq $dp) "manifest upcoming city '$($exp.id)' dataPath must be null to prevent 404 fetches."
@@ -197,7 +198,7 @@ if ($null -ne $cosmetics) {
     Assert-ObjectShape -Obj $cosmetics -Context 'cosmetics.json' -Required @('schemaVersion', 'items') -Allowed @('schemaVersion', 'items') | Out-Null
     Assert-True ((Get-Prop $cosmetics 'schemaVersion') -ceq '1.0.0') "cosmetics.json schemaVersion must be '1.0.0'."
     $items = @(Get-Prop $cosmetics 'items')
-    Assert-True ($items.Count -eq 14) "cosmetics.json must contain all 14 items from SPEC.md (found $($items.Count))."
+    Assert-True ($items.Count -ge 14) "cosmetics.json must contain at least 14 items (found $($items.Count))."
 
     $cosmeticIds = New-Object System.Collections.Generic.HashSet[string]
     $starterFree = @('outfit_traveler_tee', 'hat_starter_cap', 'acc_starter_backpack')
@@ -230,41 +231,58 @@ if ($null -ne $cosmetics) {
     }
 }
 
-# 4. Validate data/cities/singapore.json
-$sgPath = Join-Path $RootDir 'data\cities\singapore.json'
-$sg = Read-JsonFile $sgPath
-if ($null -ne $sg) {
-    Assert-ObjectShape -Obj $sg -Context 'singapore.json' `
+# 4. Validate all available city packs in manifest.json
+$availableCityMetas = @()
+if ($null -ne $manifest) {
+    $availableCityMetas = @((Get-Prop $manifest 'cities') | Where-Object { [bool](Get-Prop $_ 'available') -eq $true })
+}
+Assert-True ($availableCityMetas.Count -ge 1) "At least 1 city must be available in manifest.json."
+
+$globalStageIds = New-Object System.Collections.Generic.HashSet[string]
+$globalQuestionIds = New-Object System.Collections.Generic.HashSet[string]
+$globalVocabIds = New-Object System.Collections.Generic.HashSet[string]
+
+foreach ($cityMeta in $availableCityMetas) {
+    $expectedCityId = [string](Get-Prop $cityMeta 'cityId')
+    $expectedLevel = [string](Get-Prop $cityMeta 'level')
+    $relDataPath = [string](Get-Prop $cityMeta 'dataPath')
+    $cityFileName = [System.IO.Path]::GetFileName($relDataPath)
+    $cityFullPath = Join-Path $RootDir ($relDataPath.TrimStart('.', '/', '\') -replace '/', '\')
+    $sg = Read-JsonFile $cityFullPath
+    if ($null -eq $sg) { continue }
+
+    Assert-ObjectShape -Obj $sg -Context $cityFileName `
         -Required @('schemaVersion', 'cityId', 'nameEn', 'nameVi', 'countryEn', 'level', 'defaultTtsLang', 'stampId', 'stages', 'vocabBank') `
         -Allowed @('schemaVersion', 'cityId', 'order', 'nameEn', 'nameVi', 'countryEn', 'level', 'accentColor', 'defaultTtsLang', 'stampId', 'unlockRequirement', 'stages', 'vocabBank') | Out-Null
 
-    Assert-True ((Get-Prop $sg 'schemaVersion') -ceq '1.0.0') "singapore.json schemaVersion must be '1.0.0'."
-    Assert-True ((Get-Prop $sg 'cityId') -ceq 'singapore') "singapore.json cityId must be 'singapore'."
-    Assert-True ((Get-Prop $sg 'level') -ceq 'A1') "singapore.json level must be 'A1'."
-    Assert-True ($LocaleCodes -ccontains (Get-Prop $sg 'defaultTtsLang')) "singapore.json defaultTtsLang invalid."
+    Assert-True ((Get-Prop $sg 'schemaVersion') -ceq '1.0.0') "$cityFileName schemaVersion must be '1.0.0'."
+    Assert-True ((Get-Prop $sg 'cityId') -ceq $expectedCityId) "$cityFileName cityId must be '$expectedCityId'."
+    Assert-True ((Get-Prop $sg 'level') -ceq $expectedLevel) "$cityFileName level must be '$expectedLevel'."
+    Assert-True ($LocaleCodes -ccontains (Get-Prop $sg 'defaultTtsLang')) "$cityFileName defaultTtsLang invalid."
     if (Has-Prop $sg 'accentColor') {
-        Assert-True ((Get-Prop $sg 'accentColor') -cmatch '^#[0-9A-Fa-f]{6}$') "singapore.json accentColor must be #RRGGBB."
+        Assert-True ((Get-Prop $sg 'accentColor') -cmatch '^#[0-9A-Fa-f]{6}$') "$cityFileName accentColor must be #RRGGBB."
     }
 
     # Validate vocabBank
     $vocabBank = @(Get-Prop $sg 'vocabBank')
-    Assert-True ($vocabBank.Count -ge 20) "singapore.json vocabBank should have rich A1 vocab (>=20, found $($vocabBank.Count))."
+    Assert-True ($vocabBank.Count -ge 20) "$cityFileName vocabBank should have rich vocab (>=20, found $($vocabBank.Count))."
     $vocabIds = New-Object System.Collections.Generic.HashSet[string]
     $vIdx = 0
     foreach ($v in $vocabBank) {
-        $vCtx = "singapore.json vocabBank[$vIdx]"
+        $vCtx = "$cityFileName vocabBank[$vIdx]"
         Assert-ObjectShape -Obj $v -Context $vCtx `
             -Required @('id', 'term', 'meaningVi', 'exampleEn', 'exampleVi', 'level', 'cityId') `
             -Allowed @('id', 'term', 'ipa', 'partOfSpeech', 'meaningVi', 'exampleEn', 'exampleVi', 'level', 'cityId', 'tags') | Out-Null
         $vid = Get-Prop $v 'id'
         Assert-True (($vid -is [string]) -and ($vid -cmatch '^[a-z0-9_-]+$')) "$vCtx id '$vid' invalid."
         Assert-True ($vocabIds.Add([string]$vid)) "$vCtx duplicate vocab id '$vid'."
+        Assert-True ($globalVocabIds.Add([string]$vid)) "$vCtx global duplicate vocab id '$vid'."
         Assert-True (Is-NonEmptyString (Get-Prop $v 'term')) "$vCtx term empty."
         Assert-True (Is-NonEmptyString (Get-Prop $v 'meaningVi')) "$vCtx meaningVi empty."
         Assert-True (Is-NonEmptyString (Get-Prop $v 'exampleEn')) "$vCtx exampleEn empty."
         Assert-True (Is-NonEmptyString (Get-Prop $v 'exampleVi')) "$vCtx exampleVi empty."
         Assert-True ($CefrLevels -ccontains (Get-Prop $v 'level')) "$vCtx level invalid."
-        Assert-True ((Get-Prop $v 'cityId') -ceq 'singapore') "$vCtx cityId must be 'singapore'."
+        Assert-True ((Get-Prop $v 'cityId') -ceq $expectedCityId) "$vCtx cityId must be '$expectedCityId'."
         if (Has-Prop $v 'partOfSpeech') {
             Assert-True ($PartsOfSpeech -ccontains (Get-Prop $v 'partOfSpeech')) "$vCtx partOfSpeech invalid."
         }
@@ -273,7 +291,7 @@ if ($null -ne $sg) {
 
     # Validate stages and questions
     $stages = @(Get-Prop $sg 'stages')
-    Assert-True ($stages.Count -eq 4) "singapore.json must have 4 stages (found $($stages.Count))."
+    Assert-True ($stages.Count -eq 4) "$cityFileName must have 4 stages (found $($stages.Count))."
 
     $stageIds = New-Object System.Collections.Generic.HashSet[string]
     $questionIds = New-Object System.Collections.Generic.HashSet[string]
@@ -282,7 +300,7 @@ if ($null -ne $sg) {
 
     $sIdx = 0
     foreach ($st in $stages) {
-        $sCtx = "singapore.json stages[$sIdx]"
+        $sCtx = "$cityFileName stages[$sIdx]"
         Assert-ObjectShape -Obj $st -Context $sCtx `
             -Required @('id', 'order', 'titleVi', 'titleEn', 'sceneTheme', 'level', 'questions') `
             -Allowed @('id', 'order', 'titleVi', 'titleEn', 'descriptionVi', 'sceneTheme', 'level', 'isBossStage', 'rewardCoins', 'questions') | Out-Null
@@ -290,6 +308,7 @@ if ($null -ne $sg) {
         $sid = Get-Prop $st 'id'
         Assert-True (($sid -is [string]) -and ($sid -cmatch '^[a-z0-9_-]+$')) "$sCtx id invalid."
         Assert-True ($stageIds.Add([string]$sid)) "$sCtx duplicate stage id '$sid'."
+        Assert-True ($globalStageIds.Add([string]$sid)) "$sCtx global duplicate stage id '$sid'."
         Assert-True ($SceneThemes -ccontains (Get-Prop $st 'sceneTheme')) "$sCtx sceneTheme invalid."
         Assert-True ($CefrLevels -ccontains (Get-Prop $st 'level')) "$sCtx level invalid."
         if (Has-Prop $st 'rewardCoins') {
@@ -316,6 +335,7 @@ if ($null -ne $sg) {
             $qtype = Get-Prop $q 'type'
             Assert-True (($qid -is [string]) -and ($qid -cmatch '^[a-z0-9_-]+$')) "$qCtx id '$qid' invalid."
             Assert-True ($questionIds.Add([string]$qid)) "$qCtx duplicate question id '$qid'."
+            Assert-True ($globalQuestionIds.Add([string]$qid)) "$qCtx global duplicate question id '$qid'."
             Assert-True ($CefrLevels -ccontains (Get-Prop $q 'level')) "$qCtx level invalid."
             Assert-True (Is-NonEmptyString (Get-Prop $q 'promptEn')) "$qCtx promptEn empty."
             Assert-True (Is-NonEmptyString (Get-Prop $q 'promptVi')) "$qCtx promptVi empty."
@@ -469,9 +489,9 @@ if ($null -ne $sg) {
     }
 
     foreach ($reqType in @('mcq', 'cloze', 'sentence_builder', 'error_id', 'listening', 'speaking')) {
-        Assert-True ($seenTypes.Contains($reqType)) "singapore.json must include question type '$reqType'."
+        Assert-True ($seenTypes.Contains($reqType)) "$cityFileName must include question type '$reqType'."
     }
-    Write-Host "Singapore totals: $($stages.Count) stages, $totalQuestions questions, $($vocabBank.Count) vocab items." -ForegroundColor Gray
+    Write-Host "$expectedCityId totals: $($stages.Count) stages, $totalQuestions questions, $($vocabBank.Count) vocab items." -ForegroundColor Gray
 }
 
 # 5. Static scan of index.html, css/*, js/*

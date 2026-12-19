@@ -155,7 +155,11 @@ export function renderWorldMapView(container, ctx) {
         isPlayable
           ? el('span', {
               className: 'status-pill',
-              textContent: hasStamp ? 'Đã đóng dấu Hộ chiếu ✓' : 'Đang mở khóa',
+              textContent: hasStamp
+                ? 'Đã đóng dấu Hộ chiếu ✓'
+                : unlocked
+                  ? 'Đang mở khóa'
+                  : 'Chưa mở khóa 🔒',
             })
           : el('span', { className: 'status-pill', textContent: 'Sắp ra mắt · Mở khóa sau' }),
       ]),
@@ -178,6 +182,18 @@ export function renderWorldMapView(container, ctx) {
       const stages = [...cityPack.stages].sort((a, b) => a.order - b.order);
       const completedCount = stages.filter((s) => stageResults[s.id]?.completed).length;
       const pct = stages.length > 0 ? Math.round((completedCount / stages.length) * 100) : 0;
+
+      if (!unlocked && cityMeta.unlockRequirement?.previousCityId) {
+        const prevCityMeta = cities.find((c) => c.cityId === cityMeta.unlockRequirement.previousCityId);
+        const prevName = prevCityMeta?.nameVi || cityMeta.unlockRequirement.previousCityId;
+        const minReq = cityMeta.unlockRequirement.minCompletedStages || 3;
+        card.appendChild(
+          el('div', {
+            className: 'banner-info',
+            textContent: `🔒 Hoàn thành ít nhất ${minReq} chặng tại ${prevName} để mở khóa ${cityMeta.nameVi}.`,
+          })
+        );
+      }
 
       // Progress bar
       card.appendChild(

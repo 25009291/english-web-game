@@ -1,0 +1,1336 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "sydney",
+  "order": 2,
+  "nameEn": "Sydney",
+  "nameVi": "Sydney",
+  "countryEn": "Australia",
+  "level": "A2",
+  "accentColor": "#06B6D4",
+  "defaultTtsLang": "en-AU",
+  "stampId": "stamp_au_opera",
+  "unlockRequirement": {
+    "previousCityId": "singapore",
+    "minCompletedStages": 3
+  },
+  "stages": [
+    {
+      "id": "sy_stage_1",
+      "order": 1,
+      "titleVi": "Mua SIM & Thẻ xe buýt Opal",
+      "titleEn": "SIM Card & Opal Transit Card",
+      "descriptionVi": "Mua SIM du lịch 4G, nạp tiền thẻ Opal và hỏi cách quẹt thẻ khi đi xe buýt tại Sydney.",
+      "sceneTheme": "transit",
+      "level": "A2",
+      "isBossStage": false,
+      "rewardCoins": 55,
+      "questions": [
+        {
+          "id": "sy_s1_q1",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Sydney Central Station Kiosk",
+            "lineEn": "G'day! How can I help you get sorted today?",
+            "lineVi": "Chào bạn! Hôm nay tôi có thể giúp bạn chuẩn bị gì nào?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "You need a SIM card with internet for one week. What should you say?",
+          "promptVi": "Bạn cần mua một SIM có dung lượng mạng dùng trong 1 tuần. Bạn nên nói gì?",
+          "hintVi": "Dùng cụm từ lịch sự 'I'd like...' kết hợp với 'prepaid SIM card'.",
+          "options": [
+            {
+              "textEn": "I'd like a prepaid SIM card with a weekly data plan, please.",
+              "noteVi": "Lịch sự, rõ ràng về nhu cầu SIM trả trước và gói data tuần."
+            },
+            {
+              "textEn": "Give me your phone internet right now.",
+              "noteVi": "Quá thô lỗ và không tự nhiên trong giao tiếp."
+            },
+            {
+              "textEn": "I want buy SIM for pay before.",
+              "noteVi": "Sai ngữ pháp (thiếu 'to' sau 'want' và diễn đạt lủng củng)."
+            },
+            {
+              "textEn": "Do you sell bus cards for mobile calls?",
+              "noteVi": "Nhầm lẫn giữa thẻ xe buýt và SIM điện thoại."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Dùng \"I'd like a prepaid SIM card with a weekly data plan, please.\" để mua SIM trả trước có gói mạng theo tuần. Tránh dịch từng chữ \"pay before\" — từ chuẩn là \"prepaid\".",
+          "culturalTipVi": "Người Úc thường chào \"G'day!\" (Good day) và nói \"get sorted\" nghĩa là giải quyết xong các việc cần thiết.",
+          "ttsText": "I'd like a prepaid SIM card with a weekly data plan, please.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_prepaid_sim", "v_sy_data_plan"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q2",
+          "type": "listening",
+          "level": "A2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Central Station Ticket Desk",
+            "lineEn": "Listen to how to use your Opal card on Sydney buses.",
+            "lineVi": "Nghe hướng dẫn cách dùng thẻ Opal trên xe buýt Sydney.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "What must you do when you get off the bus?",
+          "promptVi": "Bạn phải làm gì khi xuống xe buýt ở Sydney?",
+          "hintVi": "Nghe kỹ cụm động từ chỉ hành động quẹt thẻ khi lên và xuống xe.",
+          "audioScriptEn": "With your Opal card, make sure you tap on when you board the bus, and don't forget to tap off when you get off so you don't pay the maximum fare.",
+          "audioScriptVi": "Với thẻ Opal của bạn, hãy nhớ quẹt thẻ khi lên xe buýt, và đừng quên quẹt thẻ khi xuống xe để không bị tính giá vé tối đa.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Buy a new paper ticket" },
+            { "textEn": "Tap off with your Opal card" },
+            { "textEn": "Show your passport to the driver" },
+            { "textEn": "Put the card in the return box" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Người hướng dẫn dặn rõ \"don't forget to tap off when you get off\" (đừng quên quẹt thẻ khi xuống xe). Ở Sydney, nếu quên \"tap off\", hệ thống sẽ trừ mức phí cao nhất của tuyến.",
+          "ttsText": "Make sure you tap on when you board the bus, and don't forget to tap off when you get off.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_opal_card", "v_sy_tap_on", "v_sy_tap_off"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q3",
+          "type": "cloze",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Central Station Ticket Desk",
+            "lineEn": "Your Opal card balance is only two dollars.",
+            "lineVi": "Số dư thẻ Opal của bạn chỉ còn 2 đô la thôi.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Fill in the phrasal verb meaning 'add money to a card'.",
+          "promptVi": "Điền cụm động từ mang nghĩa 'nạp thêm tiền vào thẻ'.",
+          "hintVi": "Cụm 2 từ bắt đầu bằng chữ 't': top ___.",
+          "sentenceWithBlank": "Could I ___ my Opal card with twenty dollars, please?",
+          "acceptedAnswers": ["top up", "recharge"],
+          "wordBankHint": ["top up", "turn off", "check in", "pick up"],
+          "explanationVi": "Trong tiếng Anh Úc và Anh, \"top up\" (nạp thêm tiền) là cụm chuẩn nhất cho thẻ giao thông hoặc SIM trả trước. \"Turn off\" nghĩa là tắt thiết bị, còn \"check in\" dùng khi nhận phòng/lên máy bay.",
+          "ttsText": "Could I top up my Opal card with twenty dollars, please?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_top_up", "v_sy_opal_card"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q4",
+          "type": "sentence_builder",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Bus Driver",
+            "npcRole": "Sydney Bus Driver",
+            "npcAvatar": "officer",
+            "location": "Bus Stop Stand C",
+            "lineEn": "You want to confirm whether this bus goes to Bondi Beach.",
+            "lineVi": "Bạn muốn hỏi chắc chắn xem chuyến xe buýt này có đi đến bãi biển Bondi không.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Put the words in order to ask the driver about the route.",
+          "promptVi": "Sắp xếp các từ để hỏi tài xế xem xe buýt này có đi đến Bondi Beach không.",
+          "hintVi": "Câu hỏi hiện tại đơn bắt đầu bằng 'Does this bus...'.",
+          "tokens": ["Does", "this", "bus", "go", "to", "Bondi", "Beach?"],
+          "acceptedSentences": [
+            "Does this bus go to Bondi Beach?",
+            "Does this bus go to Bondi Beach"
+          ],
+          "explanationVi": "Với chủ ngữ số ít \"this bus\", ta dùng trợ động từ \"Does\" ở đầu câu hỏi và giữ nguyên động từ \"go\" (không chia \"goes\").",
+          "ttsText": "Does this bus go to Bondi Beach?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_timetable"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q5",
+          "type": "error_id",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Central Station Ticket Desk",
+            "lineEn": "Adults pay standard fare, and students get a discount card.",
+            "lineVi": "Người lớn trả giá vé tiêu chuẩn, còn sinh viên có thẻ ưu đãi giảm giá.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai ngữ pháp trong câu bên dưới.",
+          "hintVi": "Kiểm tra cách dùng 'ask for' và mạo từ trước 'concession card'.",
+          "segments": ["Can I", "get an", "concession card", "for students?"],
+          "errorSegmentIndex": 1,
+          "correctionEn": "Can I get a concession card for students?",
+          "explanationVi": "Trước phụ âm /k/ của \"concession\", ta phải dùng mạo từ \"a\", không dùng \"an\" (\"an\" chỉ đứng trước nguyên âm). Ở Úc, \"concession card\" là thẻ giảm giá vé công cộng cho sinh viên/người cao tuổi.",
+          "ttsText": "Can I get a concession card for students?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_concession"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q6",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Central Station",
+            "lineEn": "The 333 Express leaves every ten minutes. You can check the timetable on the screen above.",
+            "lineVi": "Tuyến xe buýt nhanh 333 khởi hành 10 phút một chuyến. Bạn có thể xem lịch trình trên màn hình phía trên.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "What does 'timetable' mean in this context?",
+          "promptVi": "Từ 'timetable' trong ngữ cảnh này có nghĩa là gì?",
+          "hintVi": "Nó nằm trên màn hình ở nhà ga và cho biết giờ xe chạy.",
+          "options": [
+            {
+              "textEn": "A schedule showing bus departure times",
+              "noteVi": "Chính xác: bảng giờ chạy xe/tàu."
+            },
+            {
+              "textEn": "A receipt for buying a SIM card",
+              "noteVi": "Đó là hóa đơn (receipt)."
+            },
+            {
+              "textEn": "A table where you eat lunch",
+              "noteVi": "Không phải bàn ăn."
+            },
+            {
+              "textEn": "A map of hotel rooms",
+              "noteVi": "Không phải sơ đồ phòng khách sạn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Timetable\" là bảng lịch trình giờ tàu/xe chạy (tương đương \"schedule\" ở Mỹ). Đây là từ rất hay gặp khi đi phương tiện công cộng ở Úc và Anh.",
+          "ttsText": "You can check the timetable on the screen above.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_timetable"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s1_q7",
+          "type": "speaking",
+          "level": "A2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Liam",
+            "npcRole": "Kiosk Assistant",
+            "npcAvatar": "cashier",
+            "location": "Central Station Ticket Desk",
+            "lineEn": "Would you like to add more credit to your Opal card now?",
+            "lineVi": "Bạn có muốn nạp thêm tiền vào thẻ Opal ngay bây giờ không?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Say politely that you would like to top up your Opal card with twenty dollars.",
+          "promptVi": "Hãy nói lịch sự rằng bạn muốn nạp thêm 20 đô vào thẻ Opal.",
+          "hintVi": "Đọc chậm rõ từ khóa 'top up', 'Opal card', và 'twenty dollars'.",
+          "targetSpeechEn": "Yes, I would like to top up my Opal card with twenty dollars.",
+          "acceptedTranscripts": [
+            "Yes, I'd like to top up my Opal card with twenty dollars",
+            "I would like to top up my Opal card with twenty dollars please",
+            "Yes please top up my Opal card with 20 dollars"
+          ],
+          "expectedKeywords": ["top up", "opal", "twenty"],
+          "minMatchScore": 0.7,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Yes, I would like to ___ my Opal card with twenty dollars.",
+            "acceptedAnswers": ["top up", "recharge"]
+          },
+          "explanationVi": "Câu \"Yes, I would like to top up my Opal card with twenty dollars.\" rất lịch sự và đủ ý. Khi nói, hãy nhấn rõ cụm \"top up\" và số tiền \"twenty dollars\".",
+          "ttsText": "Yes, I would like to top up my Opal card with twenty dollars.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_top_up", "v_sy_opal_card"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sy_stage_2",
+      "order": 2,
+      "titleVi": "Đặt tour Opera House & Bondi",
+      "titleEn": "Booking Opera House & Bondi Tours",
+      "descriptionVi": "Hỏi giờ khởi hành phà Circular Quay, đặt tour có hướng dẫn và nghe lưu ý an toàn tại bãi biển Bondi.",
+      "sceneTheme": "street",
+      "level": "A2",
+      "isBossStage": false,
+      "rewardCoins": 60,
+      "questions": [
+        {
+          "id": "sy_s2_q1",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Chloe",
+            "npcRole": "Tour Agent",
+            "npcAvatar": "receptionist",
+            "location": "Circular Quay Visitor Centre",
+            "lineEn": "Welcome! Our Opera House guided tour runs every hour. When would you like to go?",
+            "lineVi": "Chào mừng bạn! Tour tham quan Nhà hát Opera có hướng dẫn viên chạy mỗi giờ một lượt. Bạn muốn đi lúc nào?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Ask if there are any spots left for the 2 PM tour today.",
+          "promptVi": "Hỏi xem còn chỗ trống cho chuyến tour lúc 2 giờ chiều hôm nay không.",
+          "hintVi": "Dùng mẫu câu 'Are there any spots left...' hoặc 'Is there space...'.",
+          "options": [
+            {
+              "textEn": "Do you have any spots left for the two o'clock tour today?",
+              "noteVi": "Tự nhiên nhất khi hỏi còn vé/chỗ trống cho tour."
+            },
+            {
+              "textEn": "How many houses are in the Opera?",
+              "noteVi": "Không đúng câu hỏi đặt chỗ."
+            },
+            {
+              "textEn": "I went to the tour yesterday at two.",
+              "noteVi": "Đang nói thì quá khứ, không phải đặt tour hôm nay."
+            },
+            {
+              "textEn": "Does the tour finish in two years?",
+              "noteVi": "Hỏi sai nghĩa hoàn toàn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Do you have any spots left for...?\" là câu hỏi thực tế cực kỳ phổ biến khi đặt tour, đặt lớp hoặc đăng ký sự kiện còn ít chỗ.",
+          "ttsText": "Do you have any spots left for the two o'clock tour today?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_guided_tour"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s2_q2",
+          "type": "listening",
+          "level": "A2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Lifeguard Sam",
+            "npcRole": "Bondi Beach Lifeguard",
+            "npcAvatar": "officer",
+            "location": "Bondi Beach Safety Desk",
+            "lineEn": "Please listen to the safety advice before swimming.",
+            "lineVi": "Hãy nghe lời khuyên an toàn trước khi xuống bơi nhé.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Type the missing phrase describing the safe swimming area.",
+          "promptVi": "Nghe và điền cụm từ chỉ vùng cờ an toàn được phép bơi tại bãi biển.",
+          "hintVi": "Cụm 3 từ: between ___ ___ (giữa các lá cờ).",
+          "audioScriptEn": "Hi everyone! The waves are strong today. Please wear plenty of sunscreen and always swim between the flags where lifeguards can see you.",
+          "audioScriptVi": "Chào mọi người! Hôm nay sóng khá mạnh. Hãy thoa nhiều kem chống nắng và luôn bơi giữa các lá cờ nơi nhân viên cứu hộ có thể nhìn thấy bạn.",
+          "responseMode": "cloze",
+          "sentenceWithBlank": "Always swim ___ where lifeguards can see you.",
+          "acceptedAnswers": ["between the flags", "between flags"],
+          "explanationVi": "Quy tắc an toàn nổi tiếng nhất ở biển Úc là \"swim between the flags\" (bơi giữa các lá cờ đỏ và vàng nơi cứu hộ dễ quan sát nhất).",
+          "ttsText": "Always swim between the flags where lifeguards can see you.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_between_the_flags", "v_sy_lifeguard", "v_sy_sunscreen"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s2_q3",
+          "type": "sentence_builder",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Chloe",
+            "npcRole": "Tour Agent",
+            "npcAvatar": "receptionist",
+            "location": "Circular Quay Wharf 3",
+            "lineEn": "You want to know what time the ferry leaves for Manly Beach.",
+            "lineVi": "Bạn muốn hỏi mấy giờ chuyến phà đi bãi biển Manly khởi hành.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Arrange the words to ask about the ferry departure time.",
+          "promptVi": "Sắp xếp các từ thành câu hỏi giờ phà rời bến.",
+          "hintVi": "Mở đầu bằng 'What time does...'.",
+          "tokens": ["What", "time", "does", "the", "next", "ferry", "leave?"],
+          "acceptedSentences": [
+            "What time does the next ferry leave?",
+            "What time does the next ferry leave"
+          ],
+          "explanationVi": "Để hỏi giờ khởi hành của tàu/xe/phà theo lịch cố định, ta dùng thì hiện tại đơn: \"What time does the next ferry leave?\".",
+          "ttsText": "What time does the next ferry leave?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_ferry", "v_sy_departure"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s2_q4",
+          "type": "cloze",
+          "level": "A2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Chloe",
+            "npcRole": "Tour Agent",
+            "npcAvatar": "receptionist",
+            "location": "Circular Quay Visitor Centre",
+            "lineEn": "Weekend tours sell out very quickly in summer.",
+            "lineVi": "Các tour cuối tuần bán hết vé rất nhanh vào mùa hè.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Fill in the verb to complete the phrase '___ in advance' (đặt trước).",
+          "promptVi": "Điền động từ thích hợp để hoàn thành cụm 'đặt vé trước'.",
+          "hintVi": "Bắt đầu bằng chữ 'b', vừa là danh từ 'quyển sách' vừa là động từ 'đặt chỗ'.",
+          "sentenceWithBlank": "It's a good idea to ___ your tickets in advance.",
+          "acceptedAnswers": ["book", "reserve", "buy"],
+          "wordBankHint": ["book", "sleep", "close", "drive"],
+          "explanationVi": "Cụm \"book in advance\" (hoặc \"book ahead\") có nghĩa là đặt vé/chỗ trước ngày đi. Rất hữu ích khi du lịch mùa cao điểm.",
+          "ttsText": "It's a good idea to book your tickets in advance.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_book_in_advance"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s2_q5",
+          "type": "error_id",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Chloe",
+            "npcRole": "Tour Agent",
+            "npcAvatar": "receptionist",
+            "location": "Circular Quay",
+            "lineEn": "Tell me about the best part of your trip yesterday.",
+            "lineVi": "Hãy kể về điểm nổi bật nhất trong chuyến đi hôm qua của bạn.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai dạng động từ trong câu kể về trải nghiệm hôm qua.",
+          "hintVi": "Câu có từ 'yesterday' nên động từ phải ở thì quá khứ.",
+          "segments": ["The harbour cruise", "was the highlight,", "and we see", "lots of sails."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "The harbour cruise was the highlight, and we saw lots of sails.",
+          "explanationVi": "Khi kể lại chuyến đi đã qua (có \"was\"), vế sau cũng cần chia quá khứ đơn: \"we saw\" thay vì \"we see\".",
+          "ttsText": "The harbour cruise was the highlight, and we saw lots of sails.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_highlight"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s2_q6",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Lifeguard Sam",
+            "npcRole": "Bondi Beach Lifeguard",
+            "npcAvatar": "officer",
+            "location": "Bondi Beach",
+            "lineEn": "The UV index is extreme today in Sydney.",
+            "lineVi": "Chỉ số tia UV hôm nay ở Sydney rất cao.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "What item should you put on before going to the beach?",
+          "promptVi": "Bạn nên thoa thứ gì lên da trước khi ra bãi biển nắng gắt?",
+          "hintVi": "Đồ dùng bảo vệ da khỏi tia UV.",
+          "options": [
+            { "textEn": "Sunscreen", "noteVi": "Kem chống nắng." },
+            { "textEn": "Timetable", "noteVi": "Lịch trình tàu xe." },
+            { "textEn": "Receipt", "noteVi": "Hóa đơn mua hàng." },
+            { "textEn": "Luggage", "noteVi": "Hành lý." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Sunscreen\" (kem chống nắng) là từ thiết yếu khi đi biển ở Úc, nơi có cường độ tia UV rất mạnh.",
+          "culturalTipVi": "Úc nổi tiếng với khẩu hiệu \"Slip, Slop, Slap\" — mặc áo chống nắng, thoa kem chống nắng và đội mũ.",
+          "ttsText": "Please remember to put on sunscreen.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_sunscreen"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s2_q7",
+          "type": "speaking",
+          "level": "A2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Chloe",
+            "npcRole": "Tour Agent",
+            "npcAvatar": "receptionist",
+            "location": "Circular Quay Visitor Centre",
+            "lineEn": "Ready to confirm your Harbour Bridge and Opera House tour?",
+            "lineVi": "Bạn sẵn sàng xác nhận tour cầu cảng và Nhà hát Opera chưa?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Say that you want to book a guided tour for two people tomorrow morning.",
+          "promptVi": "Nói rằng bạn muốn đặt một tour có hướng dẫn cho hai người vào sáng mai.",
+          "hintVi": "Đọc rõ 'book a guided tour', 'two people', 'tomorrow'.",
+          "targetSpeechEn": "I would like to book a guided tour for two people tomorrow morning.",
+          "acceptedTranscripts": [
+            "I'd like to book a guided tour for two people tomorrow morning",
+            "I want to book a guided tour for 2 people tomorrow morning",
+            "Please book a guided tour for two people tomorrow"
+          ],
+          "expectedKeywords": ["guided tour", "two", "tomorrow"],
+          "minMatchScore": 0.7,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "I would like to book a guided tour for two people tomorrow morning." },
+              { "textEn": "Yesterday I walked across the bridge alone." },
+              { "textEn": "Where is the luggage locker for my flight?" },
+              { "textEn": "Could I cancel my passport card please?" }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Cấu trúc \"I'd like to book [loại tour] for [số người] [thời gian]\" là công thức vàng khi đặt tour hay bàn ăn.",
+          "ttsText": "I would like to book a guided tour for two people tomorrow morning.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_guided_tour", "v_sy_book_in_advance"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sy_stage_3",
+      "order": 3,
+      "titleVi": "Mua sắm & Hỏi size/giá tại QVB",
+      "titleEn": "Shopping & Sizing at QVB",
+      "descriptionVi": "Hỏi kích cỡ, tìm phòng thử đồ, hỏi khuyến mãi và nhận hóa đơn hoàn thuế tại Queen Victoria Building.",
+      "sceneTheme": "shopping",
+      "level": "A2",
+      "isBossStage": false,
+      "rewardCoins": 60,
+      "questions": [
+        {
+          "id": "sy_s3_q1",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "Queen Victoria Building (QVB)",
+            "lineEn": "Hi there! Let me know if you need another size or want to try anything on.",
+            "lineVi": "Chào bạn! Cứ báo mình nếu bạn cần đổi size khác hoặc muốn thử đồ nhé.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "You want to try a denim jacket in a smaller size. What do you ask?",
+          "promptVi": "Bạn muốn thử chiếc áo khoác bò với cỡ nhỏ hơn. Bạn hỏi thế nào?",
+          "hintVi": "Dùng 'Do you have this in...' + cỡ áo.",
+          "options": [
+            {
+              "textEn": "Do you have this in a medium? This one is a bit too large.",
+              "noteVi": "Lịch sự và đúng cách hỏi cỡ quần áo."
+            },
+            {
+              "textEn": "Change this coat to small size immediately.",
+              "noteVi": "Giọng điệu mệnh lệnh thiếu lịch sự."
+            },
+            {
+              "textEn": "Where can I sleep in this jacket?",
+              "noteVi": "Không phù hợp ngữ cảnh."
+            },
+            {
+              "textEn": "Is this jacket free for tourists?",
+              "noteVi": "Không liên quan tới việc đổi size."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Mẫu câu \"Do you have this in [size/màu]?\" dùng cực kỳ phổ biến khi mua quần áo, giày dép ở nước ngoài.",
+          "ttsText": "Do you have this in a medium? This one is a bit too large.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_try_on", "v_sy_fitting_room"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q2",
+          "type": "cloze",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Fashion Boutique",
+            "lineEn": "Good news! All winter jumpers are thirty percent off this week.",
+            "lineVi": "Tin vui đây! Toàn bộ áo len mùa đông được giảm 30% trong tuần này.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Fill in the missing preposition in 'on ___' (đang giảm giá).",
+          "promptVi": "Điền từ còn thiếu để hoàn thành cụm 'đang giảm giá'.",
+          "hintVi": "Cụm từ bắt đầu bằng chữ 's': on ___.",
+          "sentenceWithBlank": "Excuse me, is this souvenir hoodie on ___?",
+          "acceptedAnswers": ["sale"],
+          "wordBankHint": ["sale", "time", "duty", "holiday"],
+          "explanationVi": "\"On sale\" nghĩa là đang được giảm giá/khuyến mãi. Đừng nhầm với \"for sale\" (đang rao bán nói chung).",
+          "ttsText": "Excuse me, is this souvenir hoodie on sale?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_on_sale", "v_sy_souvenir"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q3",
+          "type": "listening",
+          "level": "A2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Checkout Counter",
+            "lineEn": "Listen to what the assistant says about your purchase.",
+            "lineVi": "Nghe nhân viên nói về món hàng bạn vừa thanh toán.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Why should you keep the receipt?",
+          "promptVi": "Vì sao bạn nên giữ lại hóa đơn mua hàng?",
+          "hintVi": "Nghe phần 'in case you need...' và 'tax refund'.",
+          "audioScriptEn": "Here is your bag and your receipt. Please keep the receipt in case you want to claim a tax refund at the airport before flying home.",
+          "audioScriptVi": "Đây là túi đồ và hóa đơn của bạn. Vui lòng giữ hóa đơn trong trường hợp bạn muốn làm hoàn thuế tại sân bay trước khi bay về nước.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "To enter the Opera House for free" },
+            { "textEn": "To claim a tax refund at the airport" },
+            { "textEn": "To get a free Opal card top up" },
+            { "textEn": "To pay less for the hostel bed" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Claim a tax refund\" là làm thủ tục hoàn thuế (tại Úc gọi là Tourist Refund Scheme — TRS khi mua từ 300 AUD trở lên tại cùng một cửa hàng).",
+          "ttsText": "Please keep the receipt in case you want to claim a tax refund at the airport.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_receipt", "v_sy_tax_refund"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q4",
+          "type": "sentence_builder",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Clothing Store",
+            "lineEn": "You're holding two shirts and want to try them on.",
+            "lineVi": "Bạn đang cầm hai chiếc áo và muốn tìm phòng thử đồ.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Build a polite question asking where the fitting rooms are.",
+          "promptVi": "Ghép các từ thành câu hỏi lịch sự đường tới phòng thử đồ.",
+          "hintVi": "Lưu ý chủ ngữ số nhiều 'fitting rooms' đi với 'are'.",
+          "tokens": ["Excuse", "me,", "where", "are", "the", "fitting", "rooms?"],
+          "acceptedSentences": [
+            "Excuse me, where are the fitting rooms?",
+            "Excuse me where are the fitting rooms"
+          ],
+          "explanationVi": "Dùng \"fitting room(s)\" hoặc \"changing room(s)\" khi muốn hỏi phòng thử đồ. Vì \"rooms\" số nhiều nên đi kèm động từ \"are\".",
+          "ttsText": "Excuse me, where are the fitting rooms?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_fitting_room"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q5",
+          "type": "error_id",
+          "level": "A2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Gift Shop",
+            "lineEn": "Sorry, we sold the last koala magnet ten minutes ago.",
+            "lineVi": "Xin lỗi, chúng tôi vừa bán chiếc nam châm gấu koala cuối cùng cách đây 10 phút.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Tap the incorrect segment in the shop assistant's sentence.",
+          "promptVi": "Chạm vào phần dùng sai giới từ trong câu thông báo hết hàng.",
+          "hintVi": "Cụm từ đúng mang nghĩa 'hết hàng' là 'out ___ stock'.",
+          "segments": ["Sorry,", "that souvenir", "is out from stock", "until Friday."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "Sorry, that souvenir is out of stock until Friday.",
+          "explanationVi": "Cụm cố định mang nghĩa hết hàng là \"out of stock\" (trái nghĩa với \"in stock\" — còn hàng). Không dùng \"out from stock\".",
+          "ttsText": "Sorry, that souvenir is out of stock until Friday.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_out_of_stock", "v_sy_souvenir"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q6",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Checkout",
+            "lineEn": "How would you like to pay for your souvenirs?",
+            "lineVi": "Bạn muốn thanh toán quà lưu niệm bằng cách nào ạ?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Choose the most natural reply to pay by card.",
+          "promptVi": "Chọn câu trả lời tự nhiên nhất để thanh toán bằng thẻ.",
+          "hintVi": "Lưu ý giới từ đi với 'card' là 'by'.",
+          "options": [
+            { "textEn": "By card, please. Can I tap?", "noteVi": "Tự nhiên nhất ở Úc — nơi thanh toán chạm (tap) rất phổ biến." },
+            { "textEn": "In card, please.", "noteVi": "Sai giới từ." },
+            { "textEn": "With paying by my bag.", "noteVi": "Sai nghĩa và ngữ pháp." },
+            { "textEn": "I give money tomorrow.", "noteVi": "Không phù hợp lúc thanh toán." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Dùng \"by card\" (hoặc \"with a card\") và \"in cash\" (bằng tiền mặt). Tại Sydney, hầu hết cửa hàng đều hỗ trợ chạm thẻ/điện thoại (\"tap to pay\").",
+          "ttsText": "By card, please. Can I tap?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_receipt"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s3_q7",
+          "type": "speaking",
+          "level": "A2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Maya",
+            "npcRole": "Shop Assistant",
+            "npcAvatar": "cashier",
+            "location": "QVB Checkout",
+            "lineEn": "Your total comes to sixty-five dollars. Would you like a bag?",
+            "lineVi": "Tổng cộng của bạn là 65 đô la. Bạn có cần túi đựng không?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Ask politely if you can have a receipt for the tax refund.",
+          "promptVi": "Hỏi lịch sự xem bạn có thể xin hóa đơn để làm hoàn thuế không.",
+          "hintVi": "Đọc rõ từ khóa 'receipt' và 'tax refund'.",
+          "targetSpeechEn": "Could I please have a receipt for the tax refund?",
+          "acceptedTranscripts": [
+            "Could I have a receipt for the tax refund please",
+            "Can I get a receipt for tax refund",
+            "Please give me a receipt for the tax refund"
+          ],
+          "expectedKeywords": ["receipt", "tax", "refund"],
+          "minMatchScore": 0.7,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Could I please have a ___ for the tax refund?",
+            "acceptedAnswers": ["receipt", "tax invoice", "invoice"]
+          },
+          "explanationVi": "Dùng \"Could I please have a receipt for...?\" để xin hóa đơn một cách lịch sự. Phát âm rõ \"receipt\" (chữ 'p' bị câm: /rɪˈsiːt/).",
+          "ttsText": "Could I please have a receipt for the tax refund?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_receipt", "v_sy_tax_refund"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sy_stage_4",
+      "order": 4,
+      "titleVi": "Trò chuyện làm quen tại Hostel",
+      "titleEn": "Making Friends at a Sydney Hostel",
+      "descriptionVi": "Thử thách tổng hợp: nhận giường tầng, hiểu tiếng lóng thân thiện kiểu Úc và rủ bạn cùng phòng đi cà phê sáng.",
+      "sceneTheme": "hotel",
+      "level": "A2",
+      "isBossStage": true,
+      "rewardCoins": 80,
+      "questions": [
+        {
+          "id": "sy_s4_q1",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "The Rocks Hostel Lounge",
+            "lineEn": "Sorry I bumped your backpack! No worries, I'll grab it for you.",
+            "lineVi": "Xin lỗi mình vô tình va vào ba lô của bạn! Đừng lo nhé, để mình nhặt giúp cho.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "What is the most friendly Aussie-style reply?",
+          "promptVi": "Chọn câu đáp lại thân thiện và tự nhiên nhất khi ở hostel tại Úc.",
+          "hintVi": "Trong tiếng Anh Úc, 'No worries' được dùng rất thoải mái để bỏ qua chuyện nhỏ.",
+          "options": [
+            {
+              "textEn": "No worries, mate! Thanks a lot.",
+              "noteVi": "Siêu thân thiện và chuẩn phong cách Úc."
+            },
+            {
+              "textEn": "You must pay me a fine immediately.",
+              "noteVi": "Quá căng thẳng cho một sự cố nhỏ."
+            },
+            {
+              "textEn": "Never speak to me in this room.",
+              "noteVi": "Không lịch sự."
+            },
+            {
+              "textEn": "Where is the immigration counter?",
+              "noteVi": "Lạc đề hoàn toàn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"No worries, mate!\" là câu cửa miệng đặc trưng của người Úc, mang nghĩa \"Không sao đâu bạn ơi!\". Nó dùng được cả khi đáp lại lời xin lỗi lẫn lời cảm ơn.",
+          "culturalTipVi": "Người Úc hay rút gọn từ rất vui tai: \"arvo\" (afternoon), \"brekkie\" (breakfast), \"mate\" (bạn bè).",
+          "ttsText": "No worries, mate! Thanks a lot.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_no_worries", "v_sy_mate"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s4_q2",
+          "type": "listening",
+          "level": "A2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "Hostel Kitchen",
+            "lineEn": "Listen to Jack's plan for the afternoon.",
+            "lineVi": "Nghe kế hoạch buổi chiều của Jack.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "When does Jack want to head to Manly Beach?",
+          "promptVi": "Jack muốn đi ra bãi biển Manly vào lúc nào?",
+          "hintVi": "Chú ý từ lóng 'this arvo' của người Úc.",
+          "audioScriptEn": "A few of us are grabbing a flat white in the morning, and then we're catching the ferry to Manly Beach this arvo. Want to join?",
+          "audioScriptVi": "Mấy đứa tụi mình sẽ đi uống cà phê flat white vào buổi sáng, rồi chiều nay bắt phà sang bãi biển Manly. Bạn đi cùng không?",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Late tonight" },
+            { "textEn": "This afternoon" },
+            { "textEn": "Next Monday morning" },
+            { "textEn": "Yesterday evening" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Arvo\" là cách nói thân mật của người Úc cho \"afternoon\" (buổi chiều). Còn \"flat white\" là món cà phê sữa nóng trứ danh của Úc và New Zealand.",
+          "ttsText": "We're catching the ferry to Manly Beach this arvo.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_arvo", "v_sy_flat_white"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s4_q3",
+          "type": "cloze",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "Hostel Shared Dorm",
+            "lineEn": "Are you sleeping near the window tonight?",
+            "lineVi": "Tối nay bạn ngủ gần cửa sổ hả?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Complete the sentence describing the bottom bed of a double-decker bed.",
+          "promptVi": "Điền từ chỉ loại giường tầng phổ biến trong hostel.",
+          "hintVi": "___ bed (bắt đầu bằng chữ 'b').",
+          "sentenceWithBlank": "Yes, I booked the bottom ___ bed near the window.",
+          "acceptedAnswers": ["bunk"],
+          "wordBankHint": ["bunk", "desk", "flat", "sofa"],
+          "explanationVi": "\"Bunk bed\" là giường tầng (top bunk = tầng trên, bottom bunk = tầng dưới). Đây là từ vựng quen thuộc nhất khi ở ký túc xá du lịch (hostel).",
+          "ttsText": "Yes, I booked the bottom bunk bed near the window.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_bunk_bed"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s4_q4",
+          "type": "sentence_builder",
+          "level": "A2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "Hostel Lounge",
+            "lineEn": "You want Jack to suggest a good café nearby for breakfast.",
+            "lineVi": "Bạn muốn nhờ Jack gợi ý một quán cà phê ngon gần đó.",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Arrange the words to ask for a coffee shop recommendation.",
+          "promptVi": "Sắp xếp các từ để nhờ bạn gợi ý quán cà phê ngon gần đây.",
+          "hintVi": "Bắt đầu bằng 'Could you recommend...'.",
+          "tokens": ["Could", "you", "recommend", "a", "good", "cafe", "nearby?"],
+          "acceptedSentences": [
+            "Could you recommend a good cafe nearby?",
+            "Could you recommend a good cafe nearby"
+          ],
+          "explanationVi": "\"Could you recommend...?\" là câu hỏi vô cùng hữu ích khi muốn người bản xứ chỉ quán ăn, điểm tham quan hay quán cà phê chất lượng.",
+          "ttsText": "Could you recommend a good cafe nearby?",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_recommend", "v_sy_flat_white"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s4_q5",
+          "type": "error_id",
+          "level": "A2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "Hostel Front Yard",
+            "lineEn": "We had such a fun trip together in Sydney!",
+            "lineVi": "Tụi mình đã có một chuyến đi rất vui cùng nhau ở Sydney!",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Tap the incorrect segment in this farewell sentence.",
+          "promptVi": "Chạm vào phần dùng sai động từ trong câu chúc giữ liên lạc.",
+          "hintVi": "Cụm từ đúng là 'keep ___ touch' (giữ liên lạc).",
+          "segments": ["Let's add", "each other online", "and keep on touch", "after the trip!"],
+          "errorSegmentIndex": 2,
+          "correctionEn": "Let's add each other online and keep in touch after the trip!",
+          "explanationVi": "Cụm từ đúng là \"keep in touch\" (hoặc \"stay in touch\" — giữ liên lạc), không dùng \"keep on touch\".",
+          "ttsText": "Let's add each other online and keep in touch after the trip!",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_keep_in_touch"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sy_s4_q6",
+          "type": "mcq",
+          "level": "A2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Barista",
+            "npcRole": "Sydney Cafe Barista",
+            "npcAvatar": "cashier",
+            "location": "Surry Hills Cafe",
+            "lineEn": "Morning! What coffee can I make for you today?",
+            "lineVi": "Chào buổi sáng! Hôm nay mình pha món cà phê nào cho bạn?",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "You want Australia's famous espresso with silky steamed milk. What do you order?",
+          "promptVi": "Bạn muốn gọi món cà phê sữa nóng espresso đặc trưng của Úc. Bạn gọi gì?",
+          "hintVi": "Tên món gồm 2 từ: một màu sắc + 'flat'.",
+          "options": [
+            { "textEn": "A flat white, please.", "noteVi": "Món cà phê trứ danh của Úc." },
+            { "textEn": "A return ferry ticket, please.", "noteVi": "Đây là vé phà khứ hồi." },
+            { "textEn": "A bunk bed, please.", "noteVi": "Đây là giường tầng." },
+            { "textEn": "A sunscreen tube, please.", "noteVi": "Đây là tuýp kem chống nắng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Flat white\" là đồ uống cà phê phổ biến bậc nhất tại Sydney và Melbourne — espresso đậm vị pha với lớp sữa nóng mịn màng ít bọt.",
+          "ttsText": "A flat white, please.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_flat_white"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sy_s4_q7",
+          "type": "speaking",
+          "level": "A2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Jack",
+            "npcRole": "Backpackers Hostel Mate",
+            "npcAvatar": "traveler",
+            "location": "Hostel Exit",
+            "lineEn": "It was awesome meeting you in Sydney! Have a safe flight!",
+            "lineVi": "Rất vui được gặp bạn ở Sydney! Chúc bạn có chuyến bay an toàn nhé!",
+            "ttsLang": "en-AU"
+          },
+          "promptEn": "Thank Jack, say 'no worries' and promise to keep in touch!",
+          "promptVi": "Cảm ơn Jack, hẹn gặp lại và nói sẽ giữ liên lạc nhé!",
+          "hintVi": "Đọc rõ 'thanks', 'keep in touch', và 'Sydney'.",
+          "targetSpeechEn": "Thanks mate! Let's keep in touch after Sydney.",
+          "acceptedTranscripts": [
+            "Thanks mate let's keep in touch after Sydney",
+            "Thank you mate let's stay in touch after Sydney",
+            "Thanks let's keep in touch"
+          ],
+          "expectedKeywords": ["thanks", "keep in touch", "sydney"],
+          "minMatchScore": 0.7,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "Thanks mate! Let's keep in touch after Sydney." },
+              { "textEn": "My SIM card has no data plan left." },
+              { "textEn": "Please tap off your Opal card now." },
+              { "textEn": "This jacket is out of stock." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Tuyệt vời! Bạn đã hoàn thành thử thách Boss tại Sydney. Câu \"Thanks mate! Let's keep in touch after Sydney.\" vừa thân thiện vừa đúng phong cách giao tiếp thực tế tại Úc.",
+          "ttsText": "Thanks mate! Let's keep in touch after Sydney.",
+          "ttsLang": "en-AU",
+          "vocabIds": ["v_sy_mate", "v_sy_keep_in_touch", "v_sy_no_worries"],
+          "rewardCoins": 25
+        }
+      ]
+    }
+  ],
+  "vocabBank": [
+    {
+      "id": "v_sy_prepaid_sim",
+      "term": "prepaid SIM card",
+      "ipa": "/ˌpriːˈpeɪd sɪm kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "SIM trả trước",
+      "exampleEn": "I bought a prepaid SIM card at Sydney Airport.",
+      "exampleVi": "Tôi đã mua một chiếc SIM trả trước tại sân bay Sydney.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["connectivity", "transit"]
+    },
+    {
+      "id": "v_sy_data_plan",
+      "term": "data plan",
+      "ipa": "/ˈdeɪtə plæn/",
+      "partOfSpeech": "noun",
+      "meaningVi": "gói cước dữ liệu mạng (4G/5G)",
+      "exampleEn": "This weekly data plan includes 20 GB of internet.",
+      "exampleVi": "Gói mạng hàng tuần này bao gồm 20 GB internet.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["connectivity"]
+    },
+    {
+      "id": "v_sy_opal_card",
+      "term": "Opal card",
+      "ipa": "/ˈəʊpəl kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thẻ giao thông công cộng Opal (Sydney)",
+      "exampleEn": "You can use an Opal card on buses, trains, and ferries.",
+      "exampleVi": "Bạn có thể dùng thẻ Opal trên xe buýt, tàu lửa và phà.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit", "sydney"]
+    },
+    {
+      "id": "v_sy_top_up",
+      "term": "top up",
+      "ipa": "/tɒp ʌp/",
+      "partOfSpeech": "verb",
+      "meaningVi": "nạp thêm tiền (vào thẻ/điện thoại)",
+      "exampleEn": "I need to top up my travel card before heading out.",
+      "exampleVi": "Tôi cần nạp thêm tiền vào thẻ đi lại trước khi ra ngoài.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit", "money"]
+    },
+    {
+      "id": "v_sy_tap_on",
+      "term": "tap on",
+      "ipa": "/tæp ɒn/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "quẹt thẻ khi lên xe/tàu",
+      "exampleEn": "Please tap on as you enter the bus.",
+      "exampleVi": "Vui lòng quẹt thẻ khi bạn bước lên xe buýt.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_sy_tap_off",
+      "term": "tap off",
+      "ipa": "/tæp ɒf/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "quẹt thẻ khi xuống xe/tàu",
+      "exampleEn": "Don't forget to tap off at the reader by the exit door.",
+      "exampleVi": "Đừng quên quẹt thẻ tại máy đọc gần cửa xuống xe.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_sy_concession",
+      "term": "concession card",
+      "ipa": "/kənˈseʃən kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thẻ ưu đãi giảm giá (cho sinh viên/người cao tuổi)",
+      "exampleEn": "Students can apply for a concession card for cheaper fares.",
+      "exampleVi": "Sinh viên có thể đăng ký thẻ ưu đãi để mua vé rẻ hơn.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit", "money"]
+    },
+    {
+      "id": "v_sy_timetable",
+      "term": "timetable",
+      "ipa": "/ˈtaɪmteɪbəl/",
+      "partOfSpeech": "noun",
+      "meaningVi": "bảng giờ chạy (tàu, xe buýt, phà)",
+      "exampleEn": "Check the ferry timetable so we don't miss the last boat.",
+      "exampleVi": "Hãy xem lịch chạy phà để tụi mình không lỡ chuyến cuối.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_sy_guided_tour",
+      "term": "guided tour",
+      "ipa": "/ˈɡaɪdɪd tʊə/",
+      "partOfSpeech": "noun",
+      "meaningVi": "chuyến tham quan có hướng dẫn viên",
+      "exampleEn": "The guided tour of the Opera House lasts one hour.",
+      "exampleVi": "Chuyến tham quan có hướng dẫn tại Nhà hát Opera kéo dài 1 giờ.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["sightseeing"]
+    },
+    {
+      "id": "v_sy_departure",
+      "term": "departure",
+      "ipa": "/dɪˈpɑːtʃə/",
+      "partOfSpeech": "noun",
+      "meaningVi": "sự khởi hành / giờ xuất phát",
+      "exampleEn": "Our ferry departure is scheduled for 10:30 AM.",
+      "exampleVi": "Giờ khởi hành phà của chúng tôi dự kiến là 10:30 sáng.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit", "sightseeing"]
+    },
+    {
+      "id": "v_sy_ferry",
+      "term": "ferry",
+      "ipa": "/ˈferi/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phà chở khách",
+      "exampleEn": "Taking the ferry across Sydney Harbour is unforgettable.",
+      "exampleVi": "Đi phà băng qua cảng Sydney thật khó quên.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["transit", "sydney"]
+    },
+    {
+      "id": "v_sy_sunscreen",
+      "term": "sunscreen",
+      "ipa": "/ˈsʌnskriːn/",
+      "partOfSpeech": "noun",
+      "meaningVi": "kem chống nắng",
+      "exampleEn": "Remember to reapply sunscreen every two hours at the beach.",
+      "exampleVi": "Nhớ thoa lại kem chống nắng mỗi hai tiếng khi ở bãi biển.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["beach", "health"]
+    },
+    {
+      "id": "v_sy_lifeguard",
+      "term": "lifeguard",
+      "ipa": "/ˈlaɪfɡɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "nhân viên cứu hộ bãi biển",
+      "exampleEn": "Follow the instructions from the lifeguard at Bondi.",
+      "exampleVi": "Hãy tuân theo chỉ dẫn của nhân viên cứu hộ tại Bondi.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["beach", "safety"]
+    },
+    {
+      "id": "v_sy_between_the_flags",
+      "term": "swim between the flags",
+      "ipa": "/swɪm bɪˈtwiːn ðə flæɡz/",
+      "partOfSpeech": "expression",
+      "meaningVi": "bơi trong khu vực giữa các lá cờ an toàn",
+      "exampleEn": "In Australia, always swim between the flags for safety.",
+      "exampleVi": "Ở Úc, luôn bơi giữa các lá cờ để đảm bảo an toàn.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["beach", "safety"]
+    },
+    {
+      "id": "v_sy_highlight",
+      "term": "highlight",
+      "ipa": "/ˈhaɪlaɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "điểm nhấn / khoảnh khắc đáng nhớ nhất",
+      "exampleEn": "Watching the sunset at Opera House was the highlight of my trip.",
+      "exampleVi": "Ngắm hoàng hôn ở Nhà hát Opera là điểm nhấn của chuyến đi.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["sightseeing"]
+    },
+    {
+      "id": "v_sy_book_in_advance",
+      "term": "book in advance",
+      "ipa": "/bʊk ɪn ədˈvɑːns/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đặt vé/đặt chỗ trước",
+      "exampleEn": "We should book in advance for popular harbour cruises.",
+      "exampleVi": "Chúng ta nên đặt trước cho các tour du thuyền cảng nổi tiếng.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["sightseeing"]
+    },
+    {
+      "id": "v_sy_fitting_room",
+      "term": "fitting room",
+      "ipa": "/ˈfɪtɪŋ ruːm/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phòng thử đồ",
+      "exampleEn": "The fitting rooms are right next to the back wall.",
+      "exampleVi": "Phòng thử đồ nằm ngay sát bức tường phía sau.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_sy_try_on",
+      "term": "try on",
+      "ipa": "/traɪ ɒn/",
+      "partOfSpeech": "verb",
+      "meaningVi": "mặc thử / đi thử đồ",
+      "exampleEn": "Can I try on this jacket in size medium?",
+      "exampleVi": "Tôi có thể thử chiếc áo khoác này cỡ M không?",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_sy_on_sale",
+      "term": "on sale",
+      "ipa": "/ɒn seɪl/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đang giảm giá / khuyến mãi",
+      "exampleEn": "All summer caps are on sale this weekend.",
+      "exampleVi": "Tất cả mũ mùa hè đều đang giảm giá cuối tuần này.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping", "money"]
+    },
+    {
+      "id": "v_sy_receipt",
+      "term": "receipt",
+      "ipa": "/rɪˈsiːt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hóa đơn mua hàng",
+      "exampleEn": "Keep your receipt if you need to exchange the item.",
+      "exampleVi": "Hãy giữ hóa đơn nếu bạn cần đổi sản phẩm.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping", "money"]
+    },
+    {
+      "id": "v_sy_souvenir",
+      "term": "souvenir",
+      "ipa": "/ˌsuːvəˈnɪə/",
+      "partOfSpeech": "noun",
+      "meaningVi": "quà lưu niệm",
+      "exampleEn": "I picked up a cute kangaroo souvenir for my sister.",
+      "exampleVi": "Tôi đã mua một món quà lưu niệm chuột túi dễ thương cho em gái.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_sy_tax_refund",
+      "term": "tax refund",
+      "ipa": "/tæks ˈriːfʌnd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hoàn thuế (du khách quốc tế)",
+      "exampleEn": "Don't forget to apply for your tax refund at the airport.",
+      "exampleVi": "Đừng quên làm thủ tục hoàn thuế tại sân bay nhé.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping", "money"]
+    },
+    {
+      "id": "v_sy_out_of_stock",
+      "term": "out of stock",
+      "ipa": "/aʊt əv stɒk/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "hết hàng",
+      "exampleEn": "That T-shirt design is currently out of stock in small.",
+      "exampleVi": "Mẫu áo thun đó hiện đang hết hàng cỡ nhỏ.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_sy_no_worries",
+      "term": "No worries!",
+      "ipa": "/nəʊ ˈwʌriz/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Không sao đâu! / Không có gì!",
+      "exampleEn": "Thanks for helping me carry my bag. — No worries!",
+      "exampleVi": "Cảm ơn bạn đã giúp mình xách túi. — Không có gì đâu!",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["slang", "social"]
+    },
+    {
+      "id": "v_sy_mate",
+      "term": "mate",
+      "ipa": "/meɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "bạn ơi / anh bạn (thân mật kiểu Úc)",
+      "exampleEn": "Cheers, mate! See you at breakfast.",
+      "exampleVi": "Cảm ơn nhé bạn ơi! Gặp lại lúc ăn sáng.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["slang", "social"]
+    },
+    {
+      "id": "v_sy_arvo",
+      "term": "arvo",
+      "ipa": "/ˈɑːvəʊ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "buổi chiều (tiếng lóng Úc của afternoon)",
+      "exampleEn": "Let's head down to Bondi Beach this arvo.",
+      "exampleVi": "Chiều nay tụi mình ra bãi biển Bondi chơi đi.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["slang", "sydney"]
+    },
+    {
+      "id": "v_sy_bunk_bed",
+      "term": "bunk bed",
+      "ipa": "/bʌŋk bed/",
+      "partOfSpeech": "noun",
+      "meaningVi": "giường tầng (trong hostel)",
+      "exampleEn": "I prefer the bottom bunk bed because it's easier to get in.",
+      "exampleVi": "Tôi thích giường tầng dưới hơn vì dễ leo lên xuống.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["hotel", "hostel"]
+    },
+    {
+      "id": "v_sy_recommend",
+      "term": "recommend",
+      "ipa": "/ˌrekəˈmend/",
+      "partOfSpeech": "verb",
+      "meaningVi": "gợi ý / giới thiệu",
+      "exampleEn": "Can you recommend a cheap place to eat near the harbour?",
+      "exampleVi": "Bạn có thể gợi ý quán ăn giá rẻ gần cảng không?",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["social", "food"]
+    },
+    {
+      "id": "v_sy_flat_white",
+      "term": "flat white",
+      "ipa": "/flæt waɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "cà phê sữa nóng kiểu Úc (espresso & sữa mịn)",
+      "exampleEn": "Aussies love ordering a flat white in the morning.",
+      "exampleVi": "Người Úc rất thích gọi một ly flat white vào buổi sáng.",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["food", "sydney"]
+    },
+    {
+      "id": "v_sy_keep_in_touch",
+      "term": "keep in touch",
+      "ipa": "/kiːp ɪn tʌtʃ/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "giữ liên lạc",
+      "exampleEn": "Let's keep in touch after we fly back home!",
+      "exampleVi": "Hãy giữ liên lạc sau khi tụi mình bay về nhà nhé!",
+      "level": "A2",
+      "cityId": "sydney",
+      "tags": ["social"]
+    }
+  ]
+}

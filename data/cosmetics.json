@@ -126,6 +126,24 @@
       "cityOrigin": "global",
       "priceCoins": 150,
       "svgLayerId": "acc_coffee_cup"
+    },
+    {
+      "id": "hat_aussie_bucket",
+      "slot": "hat",
+      "nameVi": "Mũ Bucket Bãi biển Bondi",
+      "descriptionVi": "Mũ tai bèo xanh ngọc chống nắng chuẩn phong cách du lịch Sydney.",
+      "cityOrigin": "sydney",
+      "priceCoins": 95,
+      "svgLayerId": "hat_aussie_bucket"
+    },
+    {
+      "id": "outfit_surf_hoodie",
+      "slot": "outfit",
+      "nameVi": "Áo Hoodie Lướt sóng Sydney",
+      "descriptionVi": "Áo hoodie họa tiết sóng biển dịu nhẹ cho những chiều lộng gió ở Bondi.",
+      "cityOrigin": "sydney",
+      "priceCoins": 145,
+      "svgLayerId": "outfit_surf_hoodie"
     }
   ]
 }

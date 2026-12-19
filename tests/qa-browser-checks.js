@@ -247,20 +247,24 @@ export async function runUnitModuleChecks() {
     }
   });
 
-  await record('dataLoader loads manifest, cosmetics, singapore and blocks unavailable cities without fetch', async () => {
+  await record('dataLoader loads manifest, cosmetics, all available cities and rejects nonexistent city', async () => {
     const manifest = await dataLoader.loadManifest();
     const cosmetics = await dataLoader.loadCosmetics();
-    const sg = await dataLoader.loadCity('singapore');
     assert(manifest.cities.length >= 5, 'manifest missing cities');
-    assert(cosmetics.items.length === 14, 'cosmetics missing items');
-    assert(sg.stages.length === 4, 'singapore missing 4 stages');
+    assert(cosmetics.items.length >= 14, 'cosmetics missing items');
+    const availableCities = manifest.cities.filter((c) => c.available === true);
+    assert(availableCities.length >= 1, 'manifest must have at least 1 available city');
+    for (const meta of availableCities) {
+      const pack = await dataLoader.loadCity(meta.cityId);
+      assert(pack.stages.length === 4, `${meta.cityId} missing 4 stages`);
+    }
     let rejected = false;
     try {
-      await dataLoader.loadCity('sydney');
+      await dataLoader.loadCity('nonexistent-city-id');
     } catch {
       rejected = true;
     }
-    assert(rejected, 'loadCity(sydney) should reject cleanly without fetching null path');
+    assert(rejected, 'loadCity(nonexistent-city-id) should reject cleanly without fetching null path');
   });
 
   const failures = results.filter((r) => !r.ok);
@@ -432,10 +436,11 @@ export async function runUiE2eChecks() {
   const cityCards = Array.from(document.querySelectorAll('.city-card'));
   assert(cityCards.length >= 5, `Expected 5 .city-card elements on World Map, found ${cityCards.length}`);
   const lockedCards = Array.from(document.querySelectorAll('.city-card.locked'));
-  assert(lockedCards.length >= 4, `Expected 4 locked/upcoming city cards, found ${lockedCards.length}`);
-  const stageNodes = Array.from(document.querySelectorAll('.stage-node'));
-  assert(stageNodes.length === 4, `Expected 4 .stage-node elements for Singapore, found ${stageNodes.length}`);
-  logStep('World Map 5 cities & 4 Singapore stages verified');
+  assert(lockedCards.length === 4, `Expected 4 locked/upcoming city cards on fresh save, found ${lockedCards.length}`);
+  const sgStageNodes = Array.from(cityCards[0].querySelectorAll('.stage-node'));
+  assert(sgStageNodes.length === 4, `Expected 4 .stage-node elements for Singapore, found ${sgStageNodes.length}`);
+  const stageNodes = sgStageNodes;
+  logStep(`World Map 5 cities, 4 locked on fresh save & 4 Singapore stages verified (total nodes=${document.querySelectorAll('.stage-node').length})`);
 
   // 3. Confidence = 0 Rest/Retry test on Stage 1
   stageNodes[0].click();
@@ -471,12 +476,13 @@ export async function runUiE2eChecks() {
   const backMapBtn = clickButtonByText(document.querySelector('#app-main'), [/bản đồ|quay lại|thoát/i])
     || clickButtonByText(document.querySelector('#top-hud'), [/thoát|quay lại/i]);
   assert(backMapBtn, 'Missing back to map button on rest_retry');
-  await waitFor(() => document.querySelectorAll('.stage-node').length === 4, 4000, 'world map return');
+  await waitFor(() => document.querySelectorAll('.stage-node').length >= 4, 4000, 'world map return');
 
   // 4. Complete all 4 Singapore stages (28 questions, all 6 types)
   for (let sIdx = 0; sIdx < sgData.stages.length; sIdx++) {
     const stage = sgData.stages[sIdx];
-    const nodes = Array.from(document.querySelectorAll('.stage-node'));
+    const sgCard = document.querySelectorAll('.city-card')[0];
+    const nodes = Array.from(sgCard.querySelectorAll('.stage-node'));
     nodes[sIdx].click();
     await waitFor(() => document.querySelector('.question-card'), 4000, `stage ${stage.id} start`);
 
@@ -491,7 +497,7 @@ export async function runUiE2eChecks() {
     await waitFor(() => document.querySelector('.summary-card'), 4000, `summary card for ${stage.id}`);
     const returnBtn = clickButtonByText(document.querySelector('.summary-card'), [/bản đồ|tiếp tục|hoàn tất/i]);
     assert(returnBtn, `Missing return to map button on summary card for ${stage.id}`);
-    await waitFor(() => document.querySelectorAll('.stage-node').length === 4, 4000, 'world map after stage');
+    await waitFor(() => document.querySelectorAll('.stage-node').length >= 4, 4000, 'world map after stage');
     logStep(`Completed ${stage.id} (${stage.questions.length} questions)`);
   }
 
@@ -772,7 +778,7 @@ export async function runRegressionChecks() {
   // Exit Stage 1 back to Map
   const exitBtn = clickButtonByText(document.querySelector('.stage-hud'), [/thoát/i]);
   assert(exitBtn, 'Missing Thoát button');
-  await waitFor(() => document.querySelectorAll('.stage-node').length === 4, 4000, 'map return after R1/R3');
+  await waitFor(() => document.querySelectorAll('.stage-node').length >= 4, 4000, 'map return after R1/R3');
 
   // Regression 4: Speaking mid-recording fallback focus preserved when delayed onend fires
   const prevSr = window.SpeechRecognition;

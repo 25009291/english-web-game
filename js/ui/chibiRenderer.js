@@ -309,6 +309,45 @@ function buildOutfitLayer(outfitId) {
     return g;
   }
 
+  if (outfitId === 'outfit_surf_hoodie') {
+    g.appendChild(svgEl('path', {
+      d: 'M66 122 Q100 114 134 122 L137 167 Q100 173 63 167 Z',
+      fill: '#0891B2',
+      stroke: '#0E7490',
+      'stroke-width': '1.5',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M69 124 Q55 137 60 153',
+      fill: 'none',
+      stroke: '#06B6D4',
+      'stroke-width': '14',
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M131 124 Q145 137 140 153',
+      fill: 'none',
+      stroke: '#06B6D4',
+      'stroke-width': '14',
+      'stroke-linecap': 'round',
+    }));
+    // Wave stripe across chest
+    g.appendChild(svgEl('path', {
+      d: 'M68 144 Q84 136 100 144 Q116 152 132 144',
+      fill: 'none',
+      stroke: '#CFFAFE',
+      'stroke-width': '5',
+      'stroke-linecap': 'round',
+    }));
+    // Hoodie drawstrings
+    g.appendChild(svgEl('path', {
+      d: 'M92 120 L92 136 M108 120 L108 136',
+      stroke: '#FFFFFF',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+    }));
+    return g;
+  }
+
   // Default: outfit_traveler_tee (also fallback if null)
   g.appendChild(svgEl('path', {
     d: 'M68 122 Q100 115 132 122 L134 166 Q100 172 66 166 Z',
@@ -807,6 +846,24 @@ function buildHatLayer(hatId) {
       fill: '#0284C7',
       stroke: '#0F172A',
       'stroke-width': '2',
+    }));
+    return g;
+  }
+
+  if (hatId === 'hat_aussie_bucket') {
+    g.appendChild(svgEl('path', {
+      d: 'M62 46 Q66 22 100 22 Q134 22 138 46 Z',
+      fill: '#06B6D4',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M52 46 Q100 37 148 46 Q130 57 100 55 Q70 57 52 46 Z',
+      fill: '#0891B2',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M62 42 Q100 37 138 42',
+      fill: 'none',
+      stroke: '#FDE047',
+      'stroke-width': '3',
     }));
     return g;
   }

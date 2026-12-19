@@ -35,9 +35,9 @@
       "stampNameVi": "Dấu Nhà hát Opera Sydney",
       "taglineVi": "Mua SIM & vé xe buýt, đặt tour tham quan, mua sắm & làm quen tại hostel",
       "stageCount": 4,
-      "available": false,
-      "comingSoon": true,
-      "dataPath": null,
+      "available": true,
+      "comingSoon": false,
+      "dataPath": "./data/cities/sydney.json",
       "unlockRequirement": {
         "previousCityId": "singapore",
         "minCompletedStages": 3
