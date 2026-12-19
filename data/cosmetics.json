@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    {
+      "id": "outfit_traveler_tee",
+      "slot": "outfit",
+      "nameVi": "Áo thun Du lịch",
+      "descriptionVi": "Chiếc áo thun cotton thoáng mát dành cho những chuyến đi đầu tiên.",
+      "cityOrigin": "global",
+      "priceCoins": 0,
+      "svgLayerId": "outfit_traveler_tee"
+    },
+    {
+      "id": "hat_starter_cap",
+      "slot": "hat",
+      "nameVi": "Mũ lưỡi trai Năng động",
+      "descriptionVi": "Mũ lưỡi trai xanh gọn nhẹ giúp che nắng khi khám phá thành phố.",
+      "cityOrigin": "global",
+      "priceCoins": 0,
+      "svgLayerId": "hat_starter_cap"
+    },
+    {
+      "id": "acc_starter_backpack",
+      "slot": "accessory",
+      "nameVi": "Ba lô Du hành",
+      "descriptionVi": "Chiếc ba lô nhỏ gọn đựng hộ chiếu, bản đồ và chai nước.",
+      "cityOrigin": "global",
+      "priceCoins": 0,
+      "svgLayerId": "acc_starter_backpack"
+    },
+    {
+      "id": "hat_merlion_visor",
+      "slot": "hat",
+      "nameVi": "Mũ nửa đầu Merlion",
+      "descriptionVi": "Mũ nửa đầu màu ngọc bích in biểu tượng sư tử biển Singapore.",
+      "cityOrigin": "singapore",
+      "priceCoins": 70,
+      "svgLayerId": "hat_merlion_visor"
+    },
+    {
+      "id": "hat_pilot_cap",
+      "slot": "hat",
+      "nameVi": "Mũ Cơ trưởng",
+      "descriptionVi": "Mũ cơ trưởng thanh lịch dành cho những người bay thường xuyên.",
+      "cityOrigin": "global",
+      "priceCoins": 140,
+      "svgLayerId": "hat_pilot_cap"
+    },
+    {
+      "id": "hat_beret_classic",
+      "slot": "hat",
+      "nameVi": "Mũ Nồi Cổ điển",
+      "descriptionVi": "Mũ nồi phong cách châu Âu tinh tế và ấm áp.",
+      "cityOrigin": "global",
+      "priceCoins": 170,
+      "svgLayerId": "hat_beret_classic"
+    },
+    {
+      "id": "hat_headphones",
+      "slot": "hat",
+      "nameVi": "Tai nghe Chụp tai",
+      "descriptionVi": "Tai nghe không dây giúp luyện nghe tiếng Anh trên mọi chuyến bay.",
+      "cityOrigin": "global",
+      "priceCoins": 200,
+      "svgLayerId": "hat_headphones"
+    },
+    {
+      "id": "outfit_safari_vest",
+      "slot": "outfit",
+      "nameVi": "Áo gile Thám hiểm",
+      "descriptionVi": "Áo gile nhiều túi tiện lợi cho ngày dài dạo quanh đảo quốc sư tử.",
+      "cityOrigin": "singapore",
+      "priceCoins": 110,
+      "svgLayerId": "outfit_safari_vest"
+    },
+    {
+      "id": "outfit_trench_coat",
+      "slot": "outfit",
+      "nameVi": "Áo khoác Trench Coat",
+      "descriptionVi": "Áo khoác dáng dài cổ điển phù hợp những ngày mưa nhẹ.",
+      "cityOrigin": "global",
+      "priceCoins": 190,
+      "svgLayerId": "outfit_trench_coat"
+    },
+    {
+      "id": "outfit_diplomat_blazer",
+      "slot": "outfit",
+      "nameVi": "Áo Vest Ngoại giao",
+      "descriptionVi": "Trang phục lịch sự chuẩn mực cho hội thảo và gặp gỡ quốc tế.",
+      "cityOrigin": "global",
+      "priceCoins": 240,
+      "svgLayerId": "outfit_diplomat_blazer"
+    },
+    {
+      "id": "acc_camera",
+      "slot": "accessory",
+      "nameVi": "Máy ảnh Du lịch",
+      "descriptionVi": "Máy ảnh cổ điển sẵn sàng ghi lại từng khoảnh khắc đáng nhớ.",
+      "cityOrigin": "global",
+      "priceCoins": 80,
+      "svgLayerId": "acc_camera"
+    },
+    {
+      "id": "acc_sunglasses",
+      "slot": "accessory",
+      "nameVi": "Kính râm Thời trang",
+      "descriptionVi": "Kính râm chống chói cực chất dưới nắng nhiệt đới Singapore.",
+      "cityOrigin": "singapore",
+      "priceCoins": 100,
+      "svgLayerId": "acc_sunglasses"
+    },
+    {
+      "id": "acc_passport_bag",
+      "slot": "accessory",
+      "nameVi": "Túi đeo Hộ chiếu",
+      "descriptionVi": "Túi đeo chéo giữ hộ chiếu và thẻ lên máy bay an toàn.",
+      "cityOrigin": "global",
+      "priceCoins": 130,
+      "svgLayerId": "acc_passport_bag"
+    },
+    {
+      "id": "acc_coffee_cup",
+      "slot": "accessory",
+      "nameVi": "Ly Cà phê Sáng",
+      "descriptionVi": "Ly cà phê mang đi tiếp thêm năng lượng trước giờ khởi hành.",
+      "cityOrigin": "global",
+      "priceCoins": 150,
+      "svgLayerId": "acc_coffee_cup"
+    }
+  ]
+}

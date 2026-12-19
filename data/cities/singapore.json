@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "singapore",
+  "order": 1,
+  "nameEn": "Singapore",
+  "nameVi": "Singapore",
+  "countryEn": "Singapore",
+  "level": "A1",
+  "accentColor": "#10B981",
+  "defaultTtsLang": "en-SG",
+  "stampId": "stamp_sg_merlion",
+  "unlockRequirement": {
+    "previousCityId": null,
+    "minCompletedStages": 0
+  },
+  "stages": [
+    {
+      "id": "sg_stage_1",
+      "order": 1,
+      "titleVi": "Nhập cảnh & Sân bay Changi",
+      "titleEn": "Changi Airport Immigration",
+      "descriptionVi": "Làm thủ tục nhập cảnh, trả lời hải quan và tìm khu vực nhận hành lý tại sân bay Changi.",
+      "sceneTheme": "airport",
+      "level": "A1",
+      "isBossStage": false,
+      "rewardCoins": 50,
+      "questions": [
+        {
+          "id": "sg_s1_q1",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Terminal 3",
+            "lineEn": "Good afternoon. May I see your passport and arrival card, please?",
+            "lineVi": "Chào buổi chiều. Vui lòng cho tôi xem hộ chiếu và tờ khai nhập cảnh của bạn.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Choose the most natural reply when handing over your passport.",
+          "promptVi": "Chọn câu trả lời tự nhiên nhất khi đưa hộ chiếu cho nhân viên hải quan.",
+          "hintVi": "Khi đưa đồ vật cho người khác một cách lịch sự, người bản xứ thường nói ngắn gọn.",
+          "options": [
+            {
+              "textEn": "Sure, here you are.",
+              "noteVi": "Lịch sự và tự nhiên nhất khi đưa giấy tờ cho ai đó."
+            },
+            {
+              "textEn": "I am a passport.",
+              "noteVi": "Sai nghĩa: 'Tôi là một cuốn hộ chiếu'."
+            },
+            {
+              "textEn": "Yes, I see it.",
+              "noteVi": "Nghĩa là 'Tôi nhìn thấy nó rồi', không phù hợp ngữ cảnh."
+            },
+            {
+              "textEn": "No, thank you.",
+              "noteVi": "Từ chối xuất trình hộ chiếu là không đúng quy trình nhập cảnh."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Khi đưa hộ chiếu hoặc thẻ lên máy bay cho ai đó, hãy dùng \"Sure, here you are.\" (Vâng, của anh/chị đây ạ). Tránh trả lời \"Yes, I see\" vì đây là câu hỏi đề nghị lịch sự \"May I see...?\".",
+          "culturalTipVi": "Tại Singapore, bạn nên điền SG Arrival Card trực tuyến trước khi hạ cánh để qua quầy nhập cảnh nhanh hơn.",
+          "ttsText": "Sure, here you are.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_passport", "v_sg_arrival_card"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q2",
+          "type": "listening",
+          "level": "A1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Immigration Hall",
+            "lineEn": "Please listen carefully to the airport announcement.",
+            "lineVi": "Hãy nghe kỹ thông báo tại sân bay.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Where should passengers pick up their bags?",
+          "promptVi": "Hành khách cần đến đâu để nhận lại hành lý?",
+          "hintVi": "Nghe kỹ tên khu vực và số băng chuyền (Belt).",
+          "audioScriptEn": "Welcome to Singapore! After immigration, please follow the signs to Gate B4 and pick up your bags at Belt 5 in Baggage Claim.",
+          "audioScriptVi": "Chào mừng đến Singapore! Sau khi qua cửa nhập cảnh, vui lòng đi theo biển chỉ dẫn tới Cổng B4 và nhận hành lý tại Băng chuyền số 5 ở khu vực Nhận hành lý.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Gate B4 at Departure" },
+            { "textEn": "Belt 5 in Baggage Claim" },
+            { "textEn": "Immigration Counter 5" },
+            { "textEn": "Belt 4 near the Exit" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Thông báo nói rõ \"pick up your bags at Belt 5 in Baggage Claim\" (nhận túi tại băng chuyền số 5 ở khu vực nhận hành lý). \"Gate B4\" chỉ là hướng biển chỉ dẫn bạn đi ngang qua.",
+          "ttsText": "Welcome to Singapore! After immigration, please follow the signs to Gate B4 and pick up your bags at Belt 5 in Baggage Claim.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_immigration", "v_sg_baggage_claim", "v_sg_gate"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q3",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Terminal 3",
+            "lineEn": "How long will you stay in Singapore?",
+            "lineVi": "Bạn sẽ ở lại Singapore bao lâu?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Complete the reply with the missing verb.",
+          "promptVi": "Điền động từ thích hợp để trả lời thời gian lưu trú.",
+          "hintVi": "Động từ có nghĩa là 'ở lại' đi với 'for four days'.",
+          "sentenceWithBlank": "I will ___ here for four days.",
+          "acceptedAnswers": ["stay", "be"],
+          "wordBankHint": ["stay", "go", "take", "live"],
+          "explanationVi": "Dùng động từ \"stay\" (I will stay here for four days) để nói thời gian lưu trú ngắn ngày khi đi du lịch. Không dùng \"live\" vì \"live\" mang nghĩa sinh sống lâu dài.",
+          "ttsText": "I will stay here for four days.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_stay_for"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q4",
+          "type": "sentence_builder",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Arrival Concourse",
+            "lineEn": "You just passed immigration and want to find your suitcase.",
+            "lineVi": "Bạn vừa qua cửa nhập cảnh và muốn hỏi đường tới nơi lấy hành lý.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Arrange the words to ask politely where baggage claim is.",
+          "promptVi": "Sắp xếp các từ để hỏi đường tới khu nhận hành lý một cách lịch sự.",
+          "hintVi": "Mở đầu bằng cụm 'Excuse me,' rồi đến từ để hỏi 'where is...'.",
+          "tokens": ["Excuse", "me,", "where", "is", "baggage", "claim?"],
+          "acceptedSentences": [
+            "Excuse me, where is baggage claim?",
+            "Excuse me where is baggage claim"
+          ],
+          "explanationVi": "Mẫu câu \"Excuse me, where is + [địa điểm]?\" cực kỳ thông dụng khi cần hỏi đường ở sân bay. Hãy luôn thêm \"Excuse me\" ở đầu để tạo thiện cảm.",
+          "ttsText": "Excuse me, where is baggage claim?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_baggage_claim"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q5",
+          "type": "error_id",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Terminal 3",
+            "lineEn": "Are you visiting Singapore for business or leisure?",
+            "lineVi": "Bạn đến thăm Singapore để công tác hay du lịch?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai giới từ trong câu trả lời bên dưới.",
+          "hintVi": "Chú ý giới từ đứng trước danh từ 'holiday'.",
+          "segments": ["I am", "here", "for holiday", "with my family."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "I am here on holiday with my family.",
+          "explanationVi": "Cụm từ đúng là \"on holiday\" (đi nghỉ mát/du lịch), không dùng \"for holiday\". Nhiều người Việt hay dịch từng chữ 'cho kỳ nghỉ' thành 'for holiday', cần tránh lỗi này.",
+          "ttsText": "I am here on holiday with my family.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_on_holiday"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q6",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Arrival Hall",
+            "lineEn": "All done! Keep your boarding pass for tax-free shopping, and follow the green signs to the exit.",
+            "lineVi": "Xong rồi! Hãy giữ thẻ lên máy bay nếu bạn mua sắm miễn thuế, và đi theo biển màu xanh ra lối ra nhé.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Choose the most polite and accurate response before leaving the counter.",
+          "promptVi": "Chọn câu đáp lại lịch sự và đúng ngữ cảnh trước khi rời quầy.",
+          "hintVi": "Bạn cần cảm ơn nhân viên và xác nhận sẽ đi theo biển chỉ dẫn.",
+          "options": [
+            {
+              "textEn": "Thank you! I will follow the exit signs.",
+              "noteVi": "Lịch sự, rõ ràng và khớp với hướng dẫn của nhân viên."
+            },
+            {
+              "textEn": "Thank you! I throw away my boarding pass.",
+              "noteVi": "Ngược lại lời dặn giữ thẻ lên máy bay."
+            },
+            {
+              "textEn": "You're welcome! See you yesterday.",
+              "noteVi": "Dùng sai vai đáp cảm ơn và sai thì ('yesterday')."
+            },
+            {
+              "textEn": "No problem, please give me my exit.",
+              "noteVi": "Diễn đạt thiếu tự nhiên ('hãy đưa lối ra cho tôi')."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Câu \"Thank you! I will follow the exit signs.\" thể hiện sự lịch sự và xác nhận đúng hướng đi. Trong tiếng Anh, \"exit\" là lối ra, còn \"boarding pass\" là thẻ lên máy bay.",
+          "ttsText": "Thank you! I will follow the exit signs.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_boarding_pass", "v_sg_exit"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s1_q7",
+          "type": "speaking",
+          "level": "A1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Officer Tan",
+            "npcRole": "Immigration Officer",
+            "npcAvatar": "officer",
+            "location": "Changi Airport, Immigration Counter",
+            "lineEn": "What is the purpose of your visit, and how long are you staying?",
+            "lineVi": "Mục đích chuyến đi của bạn là gì và bạn sẽ ở lại bao lâu?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Speak this answer aloud to complete immigration check.",
+          "promptVi": "Đọc to câu trả lời để hoàn tất thủ tục nhập cảnh.",
+          "hintVi": "Nhấn rõ các từ khóa: 'here', 'holiday', 'four days'.",
+          "targetSpeechEn": "I am here on holiday for four days.",
+          "acceptedTranscripts": [
+            "I am here on holiday for four days",
+            "I'm here on holiday for four days",
+            "I am here on holiday"
+          ],
+          "expectedKeywords": ["here", "holiday", "days"],
+          "minMatchScore": 0.66,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "I am here on holiday for four days." },
+              { "textEn": "I am here for holiday since four days." },
+              { "textEn": "I go to holiday four days ago." },
+              { "textEn": "My holiday is at the passport." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Câu \"I am here on holiday for four days.\" gộp trọn hai thông tin hải quan thường hỏi: mục đích (on holiday) và thời gian lưu trú (for four days).",
+          "ttsText": "I am here on holiday for four days.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_on_holiday", "v_sg_stay_for"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sg_stage_2",
+      "order": 2,
+      "titleVi": "Hỏi đường & Đi tàu MRT",
+      "titleEn": "MRT Transit & Directions",
+      "descriptionVi": "Mua vé tàu điện ngầm MRT, hỏi đường tới ga trung tâm và nghe thông báo trạm dừng.",
+      "sceneTheme": "transit",
+      "level": "A1",
+      "isBossStage": false,
+      "rewardCoins": 55,
+      "questions": [
+        {
+          "id": "sg_s2_q1",
+          "type": "listening",
+          "level": "A1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "Changi Airport MRT Station",
+            "lineEn": "Let me explain the train route to Marina Bay for you.",
+            "lineVi": "Để tôi giải thích tuyến tàu đi Marina Bay cho bạn nhé.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "How much is the train ticket to Marina Bay?",
+          "promptVi": "Giá vé tàu đến ga Marina Bay là bao nhiêu?",
+          "hintVi": "Nghe số tiền ở cuối câu nói của Mei Lin.",
+          "audioScriptEn": "To go to Marina Bay, take the green line to Tanah Merah, then change trains. A single ticket costs two dollars.",
+          "audioScriptVi": "Để đi Marina Bay, bạn đi tuyến xanh lá tới Tanah Merah rồi đổi tàu. Một vé một lượt giá hai đô la.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Two dollars" },
+            { "textEn": "Five dollars" },
+            { "textEn": "Ten dollars" },
+            { "textEn": "Twelve dollars" }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Mei Lin nói \"A single ticket costs two dollars\" (một vé lượt giá 2 đô la Singapore). Khi nghe thông tin giá vé, hãy chú ý động từ \"cost\" hoặc \"is\".",
+          "culturalTipVi": "Ở Singapore, bạn có thể quẹt thẳng thẻ Visa/Mastercard không tiếp xúc tại cổng tàu MRT mà không cần mua vé giấy.",
+          "ttsText": "To go to Marina Bay, take the green line to Tanah Merah, then change trains. A single ticket costs two dollars.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_how_much"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q2",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "MRT Ticket Hall",
+            "lineEn": "You look a bit lost near the ticket kiosk.",
+            "lineVi": "Trông bạn có vẻ hơi lúng túng ở gần máy bán vé.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "How do you politely ask Mei Lin for help with the ticket machine?",
+          "promptVi": "Bạn sẽ hỏi nhờ Mei Lin chỉ cách dùng máy bán vé như thế nào cho lịch sự?",
+          "hintVi": "Bắt đầu bằng 'Excuse me' và dùng 'can you help me...'.",
+          "options": [
+            {
+              "textEn": "Excuse me, can you help me use the ticket machine?",
+              "noteVi": "Lịch sự, rõ ý và rất tự nhiên."
+            },
+            {
+              "textEn": "Hey you, teach me machine right now.",
+              "noteVi": "Ra lệnh quá suồng sã và thiếu lịch sự."
+            },
+            {
+              "textEn": "Excuse me, how old is this ticket machine?",
+              "noteVi": "Hỏi tuổi máy bán vé không đúng mục đích."
+            },
+            {
+              "textEn": "Sorry, I am a ticket machine.",
+              "noteVi": "Sai nghĩa hoàn toàn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Dùng \"Excuse me, can you help me + [động từ]...\" là cách nhờ người lạ giúp đỡ lịch sự và dễ hiểu nhất. Không nên dùng \"Hey you\" vì nghe rất thiếu tôn trọng.",
+          "ttsText": "Excuse me, can you help me use the ticket machine?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_ticket_machine"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q3",
+          "type": "sentence_builder",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "MRT Concourse",
+            "lineEn": "You bought your ticket and need to find Platform B.",
+            "lineVi": "Bạn đã mua vé và cần tìm lối xuống sân ga B.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Build the question to ask how to reach Platform B.",
+          "promptVi": "Ghép thành câu hỏi cách đi tới Sân ga B.",
+          "hintVi": "Dùng cấu trúc 'How do I get to + [nơi chốn]?'.",
+          "tokens": ["How", "do", "I", "get", "to", "Platform", "B?"],
+          "acceptedSentences": [
+            "How do I get to Platform B?",
+            "How do I get to Platform B"
+          ],
+          "explanationVi": "\"How do I get to...?\" nghĩa là \"Làm sao để tôi đi tới...?\", là cụm từ vàng khi hỏi đường đến sân ga (platform), khách sạn hay điểm tham quan.",
+          "ttsText": "How do I get to Platform B?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_get_to", "v_sg_platform"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q4",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "MRT Escalator",
+            "lineEn": "It's very easy to find the platform.",
+            "lineVi": "Tìm sân ga rất dễ thôi.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Fill in the verb meaning 'rẽ' in English.",
+          "promptVi": "Điền động từ có nghĩa là 'rẽ' để hoàn thành câu chỉ đường.",
+          "hintVi": "Cụm 'rẽ trái' bắt đầu bằng chữ 't'.",
+          "sentenceWithBlank": "Walk past the shop, then ___ left at the sign.",
+          "acceptedAnswers": ["turn"],
+          "wordBankHint": ["turn", "stay", "come", "open"],
+          "explanationVi": "Cụm cố định để chỉ hướng là \"turn left\" (rẽ trái) và \"turn right\" (rẽ phải). Không dùng \"go left\" trong văn phong chỉ đường chuẩn mực.",
+          "ttsText": "Walk past the shop, then turn left at the sign.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_turn_left"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q5",
+          "type": "error_id",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "Marina Bay MRT Station",
+            "lineEn": "Where is the exit to the hotel?",
+            "lineVi": "Lối ra đi tới khách sạn ở đâu vậy?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Find the unnatural/incorrect word in this direction.",
+          "promptVi": "Chọn phân đoạn viết sai trong câu chỉ đường dưới đây.",
+          "hintVi": "Từ 'straight' vừa là tính từ vừa là trạng từ, không thêm đuôi -ly.",
+          "segments": ["Excuse me,", "go straightly", "and take", "Exit A."],
+          "errorSegmentIndex": 1,
+          "correctionEn": "Excuse me, go straight and take Exit A.",
+          "explanationVi": "Cụm đúng là \"go straight\" (đi thẳng), tuyệt đối không có từ \"straightly\" trong tiếng Anh giao tiếp hiện đại. Đây là lỗi rất phổ biến khi tự thêm đuôi \"-ly\".",
+          "ttsText": "Excuse me, go straight and take Exit A.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_go_straight", "v_sg_exit"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q6",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "MRT Ticket Counter",
+            "lineEn": "You want to know the price of a ticket to Bugis station.",
+            "lineVi": "Bạn muốn hỏi giá vé đi ga Bugis.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Fill in the question phrase for asking the price.",
+          "promptVi": "Điền cụm từ để hỏi giá tiền vào chỗ trống.",
+          "hintVi": "Hỏi giá tiền dùng 'How...' đi với danh từ không đếm được.",
+          "sentenceWithBlank": "___ is a ticket to Bugis station?",
+          "acceptedAnswers": ["How much"],
+          "wordBankHint": ["How much", "How many", "What time", "How long"],
+          "explanationVi": "Dùng \"How much is...?\" để hỏi giá tiền. Không dùng \"How many\" vì \"How many\" chỉ dùng để hỏi số lượng (ví dụ: bao nhiêu chiếc vé).",
+          "ttsText": "How much is a ticket to Bugis station?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_how_much"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s2_q7",
+          "type": "speaking",
+          "level": "A1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Mei Lin",
+            "npcRole": "Friendly Commuter",
+            "npcAvatar": "commuter",
+            "location": "Inside the MRT Train",
+            "lineEn": "This train is really fast! Which station are you getting off at?",
+            "lineVi": "Tàu chạy nhanh thật đấy! Bạn định xuống ở ga nào vậy?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Ask Mei Lin if Marina Bay is the next stop.",
+          "promptVi": "Đọc to câu hỏi xem Marina Bay có phải trạm dừng tiếp theo không.",
+          "hintVi": "Phát âm rõ các từ khóa: 'Marina Bay', 'next', 'stop'.",
+          "targetSpeechEn": "Excuse me, is Marina Bay the next stop?",
+          "acceptedTranscripts": [
+            "Excuse me is Marina Bay the next stop",
+            "Is Marina Bay the next stop"
+          ],
+          "expectedKeywords": ["Marina Bay", "next", "stop"],
+          "minMatchScore": 0.66,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Excuse me, is Marina Bay the ___ stop?",
+            "acceptedAnswers": ["next"]
+          },
+          "explanationVi": "Khi ngồi trên tàu hoặc xe buýt và muốn xác nhận trạm sắp tới, hãy hỏi \"Is [Tên trạm] the next stop?\". Cách hỏi ngắn gọn, lịch sự và dễ nghe.",
+          "ttsText": "Excuse me, is Marina Bay the next stop?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_next_stop"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sg_stage_3",
+      "order": 3,
+      "titleVi": "Nhận phòng Khách sạn",
+      "titleEn": "Hotel Check-in",
+      "descriptionVi": "Làm thủ tục nhận phòng, hỏi mật khẩu Wi-Fi, giờ ăn sáng và tìm thang máy tại khách sạn.",
+      "sceneTheme": "hotel",
+      "level": "A1",
+      "isBossStage": false,
+      "rewardCoins": 60,
+      "questions": [
+        {
+          "id": "sg_s3_q1",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Lobby",
+            "lineEn": "Good evening! Welcome to Marina Bay Hotel. How can I help you?",
+            "lineVi": "Chào buổi tối! Chào mừng đến Khách sạn Marina Bay. Tôi có thể giúp gì cho bạn?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Choose the right sentence to start checking in.",
+          "promptVi": "Chọn câu nói phù hợp nhất để bắt đầu làm thủ tục nhận phòng.",
+          "hintVi": "Bạn đã đặt phòng trước (reservation) và muốn nhận phòng (check in).",
+          "options": [
+            {
+              "textEn": "Hi, I'd like to check in. I have a reservation.",
+              "noteVi": "Lịch sự và đúng ngữ cảnh nhận phòng."
+            },
+            {
+              "textEn": "Hi, I'd like to check out before sleeping.",
+              "noteVi": "'check out' là trả phòng khi rời đi, không phải nhận phòng."
+            },
+            {
+              "textEn": "Give me the room key right now.",
+              "noteVi": "Thiếu lịch sự khi giao tiếp ở quầy lễ tân."
+            },
+            {
+              "textEn": "Yes, I am a hotel reservation.",
+              "noteVi": "Sai ngữ pháp: 'Tôi là một đặt phòng khách sạn'."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"I'd like to check in\" (Tôi muốn làm thủ tục nhận phòng) kết hợp với \"I have a reservation\" (Tôi có đặt phòng trước) là mẫu câu chuẩn mực nhất ở lễ tân khách sạn.",
+          "ttsText": "Hi, I'd like to check in. I have a reservation.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_check_in", "v_sg_reservation"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q2",
+          "type": "listening",
+          "level": "A1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Reception",
+            "lineEn": "Listen to Daniel's check-in instructions.",
+            "lineVi": "Nghe hướng dẫn nhận phòng của Daniel.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Listen and type the floor number of your room.",
+          "promptVi": "Nghe và điền số tầng phòng của bạn vào chỗ trống.",
+          "hintVi": "Số thứ tự từ 1 đến 10: 'fifth' hoặc '5th'.",
+          "audioScriptEn": "Here is your key card. Your room is on the fifth floor. Breakfast starts at seven o'clock tomorrow morning.",
+          "audioScriptVi": "Đây là thẻ từ phòng của bạn. Phòng bạn ở tầng năm. Bữa sáng bắt đầu lúc bảy giờ sáng mai.",
+          "responseMode": "cloze",
+          "sentenceWithBlank": "Your room is on the ___ floor.",
+          "acceptedAnswers": ["fifth", "5th", "5"],
+          "explanationVi": "Daniel nói \"Your room is on the fifth floor\" (Phòng của bạn ở tầng 5). Với số tầng, tiếng Anh dùng số thứ tự (first, second, third, fourth, fifth...).",
+          "ttsText": "Here is your key card. Your room is on the fifth floor. Breakfast starts at seven o'clock tomorrow morning.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_key_card", "v_sg_breakfast"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q3",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Reception",
+            "lineEn": "You want to know if morning meal is free with your room booking.",
+            "lineVi": "Bạn muốn hỏi bữa ăn sáng đã bao gồm trong giá phòng chưa.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Complete the question with the missing meal name.",
+          "promptVi": "Điền tên bữa ăn phù hợp vào chỗ trống.",
+          "hintVi": "Bữa ăn buổi sáng trong tiếng Anh.",
+          "sentenceWithBlank": "Excuse me, is ___ included in the room price?",
+          "acceptedAnswers": ["breakfast"],
+          "wordBankHint": ["breakfast", "passport", "baggage", "elevator"],
+          "explanationVi": "\"Is breakfast included?\" nghĩa là \"Bữa sáng đã được bao gồm chưa?\". Động từ \"included\" ở đây mang nghĩa được tính sẵn trong giá phòng.",
+          "ttsText": "Excuse me, is breakfast included in the room price?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_breakfast", "v_sg_included"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q4",
+          "type": "error_id",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Reception",
+            "lineEn": "You need to connect your phone to the hotel internet.",
+            "lineVi": "Bạn cần kết nối điện thoại vào mạng internet của khách sạn.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Tap the incorrect segment in this question.",
+          "promptVi": "Chạm vào phần dùng sai từ để hỏi trong câu dưới đây.",
+          "hintVi": "Hỏi mật khẩu là gì dùng 'What is...', không dùng 'How is...'.",
+          "segments": ["Excuse me,", "how is", "the Wi-Fi password", "for guests?"],
+          "errorSegmentIndex": 1,
+          "correctionEn": "Excuse me, what is the Wi-Fi password for guests?",
+          "explanationVi": "Để hỏi tên hoặc mật khẩu, luôn dùng \"What is the Wi-Fi password?\". \"How is...\" chỉ dùng để hỏi tình trạng/cảm giác (như 'How is the Wi-Fi?' = Mạng có mạnh không?).",
+          "ttsText": "Excuse me, what is the Wi-Fi password for guests?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_wifi_password"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q5",
+          "type": "sentence_builder",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Lobby",
+            "lineEn": "You have heavy luggage and want to go up to the 5th floor.",
+            "lineVi": "Bạn mang hành lý nặng và muốn tìm thang máy lên tầng 5.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Arrange the words to ask where the elevator is.",
+          "promptVi": "Sắp xếp thành câu hỏi vị trí thang máy một cách lịch sự.",
+          "hintVi": "Bắt đầu bằng 'Where is...' và kết thúc bằng 'please?'.",
+          "tokens": ["Where", "is", "the", "elevator,", "please?"],
+          "acceptedSentences": [
+            "Where is the elevator, please?",
+            "Where is the elevator please"
+          ],
+          "explanationVi": "\"Where is the elevator, please?\" rất ngắn gọn và lịch sự. Ở Singapore, bạn có thể nghe người địa phương dùng cả \"elevator\" (tiếng Anh-Mỹ) hoặc \"lift\" (tiếng Anh-Anh).",
+          "culturalTipVi": "Tại Singapore, người dân nói tiếng Anh khá đa dạng: biển báo thường ghi 'Lift', nhưng họ hoàn toàn hiểu khi bạn hỏi 'Elevator'.",
+          "ttsText": "Where is the elevator, please?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_elevator"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q6",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Reception",
+            "lineEn": "The elevators are right around the corner. Do you need anything else?",
+            "lineVi": "Thang máy ở ngay góc rẽ kia. Bạn có cần thêm thông tin gì không?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "How do you ask what time you must leave the room tomorrow?",
+          "promptVi": "Bạn hỏi giờ phải trả phòng vào ngày mai như thế nào?",
+          "hintVi": "Cụm động từ 'trả phòng' là 'check-out'.",
+          "options": [
+            {
+              "textEn": "What time is check-out tomorrow?",
+              "noteVi": "Chính xác, tự nhiên để hỏi giờ trả phòng."
+            },
+            {
+              "textEn": "What time do I check in yesterday?",
+              "noteVi": "Sai nghĩa ('check in' = nhận phòng) và sai thời gian ('yesterday')."
+            },
+            {
+              "textEn": "Where is the breakfast password?",
+              "noteVi": "Ghép từ vô nghĩa ('mật khẩu bữa sáng')."
+            },
+            {
+              "textEn": "How many key card is the elevator?",
+              "noteVi": "Sai ngữ pháp và không đúng câu hỏi."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Dùng \"What time is check-out tomorrow?\" để hỏi giờ trả phòng (thường là 11:00 hoặc 12:00 trưa). Ngược lại với \"check-in\" là \"check-out\".",
+          "ttsText": "What time is check-out tomorrow?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_check_out"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s3_q7",
+          "type": "speaking",
+          "level": "A1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Daniel",
+            "npcRole": "Hotel Receptionist",
+            "npcAvatar": "receptionist",
+            "location": "Marina Bay Hotel Reception",
+            "lineEn": "Before you go up, would you like to confirm anything about your stay?",
+            "lineVi": "Trước khi lên phòng, bạn có muốn xác nhận thêm gì về kỳ nghỉ không?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Ask Daniel aloud if breakfast is included with your room.",
+          "promptVi": "Đọc to câu hỏi xem bữa sáng có được bao gồm cùng phòng không.",
+          "hintVi": "Phát âm rõ các từ: 'breakfast', 'included', 'room'.",
+          "targetSpeechEn": "Is breakfast included with my room, please?",
+          "acceptedTranscripts": [
+            "Is breakfast included with my room please",
+            "Is breakfast included in my room please",
+            "Is breakfast included with my room"
+          ],
+          "expectedKeywords": ["breakfast", "included", "room"],
+          "minMatchScore": 0.66,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "Is breakfast included with my room, please?" },
+              { "textEn": "Is breakfast include my room yesterday?" },
+              { "textEn": "Does breakfast check out with my room?" },
+              { "textEn": "Where breakfast included in elevator?" }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Câu \"Is breakfast included with my room, please?\" rất rõ ràng và lịch sự. Chú ý phát âm âm /d/ cuối từ \"included\" và từ \"breakfast\".",
+          "ttsText": "Is breakfast included with my room, please?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_breakfast", "v_sg_included"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "sg_stage_4",
+      "order": 4,
+      "titleVi": "Gọi món ở Hawker Centre",
+      "titleEn": "Hawker Centre Ordering",
+      "descriptionVi": "Chặng Boss: Tự tin gọi cơm gà Hải Nam, chọn ăn tại chỗ hay mang đi, chỉnh độ cay/đường và thanh toán.",
+      "sceneTheme": "restaurant",
+      "level": "A1",
+      "isBossStage": true,
+      "rewardCoins": 75,
+      "questions": [
+        {
+          "id": "sg_s4_q1",
+          "type": "listening",
+          "level": "A1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Singapore",
+            "lineEn": "Listen to Auntie Lim introducing today's menu.",
+            "lineVi": "Nghe cô Lim giới thiệu thực đơn hôm nay.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "How much is one plate of chicken rice?",
+          "promptVi": "Một đĩa cơm gà giá bao nhiêu?",
+          "hintVi": "Phân biệt giá của cơm gà và trà đá trong đoạn nghe.",
+          "audioScriptEn": "Hello! Today we have Hainanese chicken rice for five dollars and iced tea for two dollars. Would you like to have it here or takeaway?",
+          "audioScriptVi": "Chào con! Hôm nay quán có cơm gà Hải Nam giá 5 đô và trà đá giá 2 đô. Con muốn ăn tại chỗ hay mang đi?",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Two dollars" },
+            { "textEn": "Five dollars" },
+            { "textEn": "Seven dollars" },
+            { "textEn": "Ten dollars" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Cô Lim nói \"chicken rice for five dollars\" (5 đô) và \"iced tea for two dollars\" (2 đô). Đừng nhầm với tổng tiền 7 đô nếu gọi cả hai món nhé.",
+          "culturalTipVi": "Tại các Hawker Centre ở Singapore, 'Auntie' và 'Uncle' là cách gọi thân thiện dành cho cô chú bán hàng.",
+          "ttsText": "Hello! Today we have Hainanese chicken rice for five dollars and iced tea for two dollars. Would you like to have it here or takeaway?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_have_here", "v_sg_takeaway"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s4_q2",
+          "type": "mcq",
+          "level": "A1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "Yes dear, what would you like to order?",
+            "lineVi": "Ừ con, con muốn gọi món gì nào?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "You want to look at the dish list first. What is the best thing to say?",
+          "promptVi": "Bạn muốn xin xem thực đơn trước khi chọn món. Nói câu nào lịch sự nhất?",
+          "hintVi": "Dùng 'May I see...' kết hợp với từ 'menu'.",
+          "options": [
+            {
+              "textEn": "Excuse me, may I see the menu, please?",
+              "noteVi": "Rất lịch sự và đúng ngữ cảnh gọi món."
+            },
+            {
+              "textEn": "Give me menu fast.",
+              "noteVi": "Cộc lốc và thiếu mạo từ 'the'."
+            },
+            {
+              "textEn": "I want eat menu now.",
+              "noteVi": "Sai nghĩa ('ăn thực đơn')."
+            },
+            {
+              "textEn": "Where is your passport, Auntie?",
+              "noteVi": "Sai hoàn cảnh hoàn toàn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"May I see the menu, please?\" (Cho cháu xem thực đơn được không ạ?) là câu mở đầu lịch sự tại bất kỳ quán ăn hay nhà hàng nào.",
+          "ttsText": "Excuse me, may I see the menu, please?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_excuse_me", "v_sg_menu"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s4_q3",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "Are you ready to order now?",
+            "lineVi": "Con sẵn sàng gọi món chưa?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Fill in the polite phrase for ordering food.",
+          "promptVi": "Điền cụm từ lịch sự mang nghĩa 'Tôi muốn gọi...' vào chỗ trống.",
+          "hintVi": "Dạng viết tắt của 'I would' hoặc viết đầy đủ đều được.",
+          "sentenceWithBlank": "___ like one plate of chicken rice, please.",
+          "acceptedAnswers": ["I'd", "I would"],
+          "wordBankHint": ["I'd", "I'm", "You'd", "He's"],
+          "explanationVi": "Khi gọi món, luôn dùng \"I'd like...\" (viết tắt của \"I would like...\") thay cho \"I want...\" để câu nói nhẹ nhàng và lịch sự hơn với người bán hàng.",
+          "ttsText": "I'd like one plate of chicken rice, please.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_id_like"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s4_q4",
+          "type": "error_id",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "Do you want chili with your chicken rice?",
+            "lineVi": "Con có muốn cho ớt vào cơm gà không?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Tap the segment with a grammar mistake when asking for no chili.",
+          "promptVi": "Chạm vào phần diễn đạt sai khi yêu cầu không cho ớt.",
+          "hintVi": "Người Việt hay dịch 'không có ớt' thành 'no have chili', nhưng trong tiếng Anh chỉ cần nói ngắn gọn.",
+          "segments": ["One chicken rice,", "no have chili,", "and one iced tea", "with less sugar."],
+          "errorSegmentIndex": 1,
+          "correctionEn": "One chicken rice, no chili, and one iced tea with less sugar.",
+          "explanationVi": "Đừng nói \"no have chili\" vì từ \"no\" không đứng trước động từ \"have\" theo kiểu dịch từng chữ tiếng Việt. Chỉ cần nói ngắn gọn \"no chili\" hoặc \"without chili\" (không ớt), hoặc \"not spicy\" (không cay).",
+          "ttsText": "One chicken rice, no chili, and one iced tea with less sugar.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_no_chili", "v_sg_spicy", "v_sg_less_sugar"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "sg_s4_q5",
+          "type": "sentence_builder",
+          "level": "A1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "You want to bring your drink back to the hotel and prefer it not too sweet.",
+            "lineVi": "Bạn muốn mang nước về khách sạn và dặn pha ít đường.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Arrange the words to order takeaway with less sugar.",
+          "promptVi": "Ghép thành câu gọi đồ mang đi và dặn ít đường.",
+          "hintVi": "Bắt đầu bằng 'Can I have...' và kết thúc bằng 'less sugar?'.",
+          "tokens": ["Can", "I", "have", "takeaway", "with", "less", "sugar?"],
+          "acceptedSentences": [
+            "Can I have takeaway with less sugar?",
+            "Can I have takeaway with less sugar"
+          ],
+          "explanationVi": "Cấu trúc \"Can I have + [món/hình thức] + with [tùy chỉnh]?\" cực kỳ hữu ích khi gọi đồ ăn uống. \"Takeaway\" là mang đi, còn \"less sugar\" là ít đường.",
+          "culturalTipVi": "Ở Singapore, khi gọi trà/cà phê địa phương (Kopi/Teh), nói thêm 'Siu Dai' cũng có nghĩa là ít đường!",
+          "ttsText": "Can I have takeaway with less sugar?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_takeaway", "v_sg_less_sugar"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sg_s4_q6",
+          "type": "cloze",
+          "level": "A1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "Are you eating here or taking it away?",
+            "lineVi": "Con ăn ở đây hay mang đi?",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Fill in the verb to say you are eating at the food centre.",
+          "promptVi": "Điền động từ phù hợp để nói bạn sẽ dùng bữa tại chỗ.",
+          "hintVi": "Cụm 'have it here' hoặc 'eat it here' đều tự nhiên.",
+          "sentenceWithBlank": "I will ___ it here, thank you.",
+          "acceptedAnswers": ["have", "eat"],
+          "wordBankHint": ["have", "take", "buy", "pay"],
+          "explanationVi": "Cụm \"I will have it here\" (hoặc \"eat it here\") dùng để trả lời khi được hỏi ăn tại chỗ hay mang đi. Tránh dùng \"take\" vì \"take\" dễ bị hiểu là mang đi.",
+          "ttsText": "I will have it here, thank you.",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_have_here"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "sg_s4_q7",
+          "type": "speaking",
+          "level": "A1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Auntie Lim",
+            "npcRole": "Hawker Stall Owner",
+            "npcAvatar": "vendor",
+            "location": "Maxwell Food Centre, Stall 12",
+            "lineEn": "Your chicken rice is ready! That will be seven dollars in total.",
+            "lineVi": "Cơm gà của con xong rồi! Tổng cộng hết bảy đô la nhé.",
+            "ttsLang": "en-SG"
+          },
+          "promptEn": "Ask Auntie Lim aloud if you can pay for the bill by card.",
+          "promptVi": "Đọc to câu hỏi xem bạn có thể thanh toán hóa đơn bằng thẻ được không.",
+          "hintVi": "Nhấn rõ các từ khóa: 'pay', 'card', 'bill'.",
+          "targetSpeechEn": "Can I pay by card for the bill, please?",
+          "acceptedTranscripts": [
+            "Can I pay by card for the bill please",
+            "Can I pay by card please",
+            "I would like to pay by card for the bill please"
+          ],
+          "expectedKeywords": ["pay", "card", "bill"],
+          "minMatchScore": 0.66,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Can I ___ by card for the bill, please?",
+            "acceptedAnswers": ["pay"]
+          },
+          "explanationVi": "Chúc mừng bạn đã vượt qua Chặng Boss! Dùng \"Can I pay by card...?\" (trả bằng thẻ) hoặc \"pay in cash\" (trả tiền mặt). Lưu ý giới từ đi với \"card\" là \"by card\".",
+          "ttsText": "Can I pay by card for the bill, please?",
+          "ttsLang": "en-SG",
+          "vocabIds": ["v_sg_pay_by_card", "v_sg_the_bill"],
+          "rewardCoins": 25
+        }
+      ]
+    }
+  ],
+  "vocabBank": [
+    {
+      "id": "v_sg_passport",
+      "term": "passport",
+      "ipa": "/ˈpɑːspɔːt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hộ chiếu",
+      "exampleEn": "May I see your passport, please?",
+      "exampleVi": "Vui lòng cho tôi xem hộ chiếu của bạn.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "immigration", "documents"]
+    },
+    {
+      "id": "v_sg_arrival_card",
+      "term": "arrival card",
+      "ipa": "/əˈraɪvəl kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "tờ khai nhập cảnh",
+      "exampleEn": "I filled out my arrival card online.",
+      "exampleVi": "Tôi đã điền tờ khai nhập cảnh trực tuyến.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "immigration", "documents"]
+    },
+    {
+      "id": "v_sg_boarding_pass",
+      "term": "boarding pass",
+      "ipa": "/ˈbɔːdɪŋ pɑːs/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thẻ lên máy bay",
+      "exampleEn": "Please keep your boarding pass ready.",
+      "exampleVi": "Vui lòng chuẩn bị sẵn thẻ lên máy bay của bạn.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "flight"]
+    },
+    {
+      "id": "v_sg_immigration",
+      "term": "immigration",
+      "ipa": "/ˌɪmɪˈɡreɪʃən/",
+      "partOfSpeech": "noun",
+      "meaningVi": "cửa kiểm tra nhập cảnh",
+      "exampleEn": "Go straight to the immigration counter.",
+      "exampleVi": "Hãy đi thẳng tới quầy làm thủ tục nhập cảnh.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "immigration"]
+    },
+    {
+      "id": "v_sg_baggage_claim",
+      "term": "baggage claim",
+      "ipa": "/ˈbæɡɪdʒ kleɪm/",
+      "partOfSpeech": "noun",
+      "meaningVi": "khu vực nhận hành lý",
+      "exampleEn": "Excuse me, where is baggage claim?",
+      "exampleVi": "Xin lỗi, khu vực nhận hành lý ở đâu vậy ạ?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "luggage"]
+    },
+    {
+      "id": "v_sg_gate",
+      "term": "gate",
+      "ipa": "/ɡeɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "cổng (ra máy bay / sân bay)",
+      "exampleEn": "Follow the signs to Gate B4.",
+      "exampleVi": "Đi theo biển chỉ dẫn tới Cổng B4.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "directions"]
+    },
+    {
+      "id": "v_sg_on_holiday",
+      "term": "on holiday",
+      "ipa": "/ɒn ˈhɒlɪdeɪ/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đi du lịch / nghỉ mát",
+      "exampleEn": "I am here on holiday with my family.",
+      "exampleVi": "Tôi đến đây đi du lịch cùng gia đình.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "travel"]
+    },
+    {
+      "id": "v_sg_stay_for",
+      "term": "stay for",
+      "ipa": "/steɪ fɔːr/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "ở lại trong (khoảng thời gian)",
+      "exampleEn": "I will stay here for four days.",
+      "exampleVi": "Tôi sẽ ở lại đây trong bốn ngày.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "hotel", "time"]
+    },
+    {
+      "id": "v_sg_exit",
+      "term": "exit",
+      "ipa": "/ˈeksɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "lối ra",
+      "exampleEn": "Take Exit A to reach the hotel.",
+      "exampleVi": "Hãy đi Lối ra A để tới khách sạn.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["airport", "transit", "directions"]
+    },
+    {
+      "id": "v_sg_excuse_me",
+      "term": "Excuse me",
+      "ipa": "/ɪkˈskjuːz miː/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Xin lỗi (để bắt chuyện hoặc nhờ giúp)",
+      "exampleEn": "Excuse me, can you help me?",
+      "exampleVi": "Xin lỗi, bạn có thể giúp tôi một chút không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["polite", "essential"]
+    },
+    {
+      "id": "v_sg_ticket_machine",
+      "term": "ticket machine",
+      "ipa": "/ˈtɪkɪt məˈʃiːn/",
+      "partOfSpeech": "noun",
+      "meaningVi": "máy bán vé tự động",
+      "exampleEn": "You can buy a train pass at the ticket machine.",
+      "exampleVi": "Bạn có thể mua vé tàu ở máy bán vé tự động.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "mrt"]
+    },
+    {
+      "id": "v_sg_platform",
+      "term": "platform",
+      "ipa": "/ˈplætfɔːm/",
+      "partOfSpeech": "noun",
+      "meaningVi": "sân ga tàu",
+      "exampleEn": "The train to the city leaves from Platform B.",
+      "exampleVi": "Chuyến tàu vào trung tâm khởi hành từ Sân ga B.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "mrt"]
+    },
+    {
+      "id": "v_sg_get_to",
+      "term": "get to",
+      "ipa": "/ɡet tuː/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đi tới, đến được (một nơi)",
+      "exampleEn": "How do I get to Platform B?",
+      "exampleVi": "Làm sao để tôi đi tới Sân ga B?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "directions"]
+    },
+    {
+      "id": "v_sg_turn_left",
+      "term": "turn left",
+      "ipa": "/tɜːn left/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "rẽ trái",
+      "exampleEn": "Turn left at the green sign.",
+      "exampleVi": "Hãy rẽ trái ở chỗ biển báo màu xanh.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "directions"]
+    },
+    {
+      "id": "v_sg_go_straight",
+      "term": "go straight",
+      "ipa": "/ɡəʊ streɪt/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đi thẳng",
+      "exampleEn": "Go straight and take Exit A.",
+      "exampleVi": "Đi thẳng rồi rẽ vào Lối ra A.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "directions"]
+    },
+    {
+      "id": "v_sg_next_stop",
+      "term": "next stop",
+      "ipa": "/nekst stɒp/",
+      "partOfSpeech": "noun",
+      "meaningVi": "trạm dừng tiếp theo",
+      "exampleEn": "Is Marina Bay the next stop?",
+      "exampleVi": "Marina Bay có phải trạm dừng tiếp theo không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "mrt"]
+    },
+    {
+      "id": "v_sg_how_much",
+      "term": "How much",
+      "ipa": "/haʊ mʌtʃ/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "Bao nhiêu tiền",
+      "exampleEn": "How much is a ticket to Bugis station?",
+      "exampleVi": "Vé đi ga Bugis giá bao nhiêu tiền?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["transit", "shopping", "essential"]
+    },
+    {
+      "id": "v_sg_check_in",
+      "term": "check in",
+      "ipa": "/tʃek ɪn/",
+      "partOfSpeech": "verb",
+      "meaningVi": "làm thủ tục nhận phòng (hoặc chuyến bay)",
+      "exampleEn": "Hi, I'd like to check in.",
+      "exampleVi": "Chào bạn, tôi muốn làm thủ tục nhận phòng.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "airport"]
+    },
+    {
+      "id": "v_sg_reservation",
+      "term": "reservation",
+      "ipa": "/ˌrezəˈveɪʃən/",
+      "partOfSpeech": "noun",
+      "meaningVi": "việc đặt phòng / đặt chỗ trước",
+      "exampleEn": "I have a reservation under my name.",
+      "exampleVi": "Tôi có đặt phòng trước dưới tên của mình.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "restaurant"]
+    },
+    {
+      "id": "v_sg_key_card",
+      "term": "key card",
+      "ipa": "/kiː kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thẻ từ mở phòng",
+      "exampleEn": "Here is your room key card.",
+      "exampleVi": "Đây là thẻ từ mở phòng của bạn.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_sg_breakfast",
+      "term": "breakfast",
+      "ipa": "/ˈbrekfəst/",
+      "partOfSpeech": "noun",
+      "meaningVi": "bữa sáng",
+      "exampleEn": "Breakfast starts at seven o'clock.",
+      "exampleVi": "Bữa sáng bắt đầu phục vụ lúc bảy giờ.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "food"]
+    },
+    {
+      "id": "v_sg_included",
+      "term": "included",
+      "ipa": "/ɪnˈkluːdɪd/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "được bao gồm sẵn",
+      "exampleEn": "Is breakfast included in the room price?",
+      "exampleVi": "Bữa sáng đã được bao gồm trong giá phòng chưa?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "money"]
+    },
+    {
+      "id": "v_sg_wifi_password",
+      "term": "Wi-Fi password",
+      "ipa": "/ˈwaɪfaɪ ˈpɑːswɜːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "mật khẩu Wi-Fi",
+      "exampleEn": "What is the Wi-Fi password for guests?",
+      "exampleVi": "Mật khẩu Wi-Fi dành cho khách là gì vậy ạ?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "essential"]
+    },
+    {
+      "id": "v_sg_elevator",
+      "term": "elevator",
+      "ipa": "/ˈelɪveɪtər/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thang máy",
+      "exampleEn": "Where is the elevator, please?",
+      "exampleVi": "Xin hỏi thang máy ở đâu vậy ạ?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel", "directions"]
+    },
+    {
+      "id": "v_sg_check_out",
+      "term": "check out",
+      "ipa": "/tʃek aʊt/",
+      "partOfSpeech": "verb",
+      "meaningVi": "làm thủ tục trả phòng",
+      "exampleEn": "What time is check-out tomorrow?",
+      "exampleVi": "Ngày mai mấy giờ phải trả phòng ạ?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_sg_menu",
+      "term": "menu",
+      "ipa": "/ˈmenjuː/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thực đơn",
+      "exampleEn": "Excuse me, may I see the menu, please?",
+      "exampleVi": "Xin lỗi, cho tôi xem thực đơn được không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_sg_id_like",
+      "term": "I'd like",
+      "ipa": "/aɪd laɪk/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Tôi muốn (gọi / dùng)...",
+      "exampleEn": "I'd like one plate of chicken rice, please.",
+      "exampleVi": "Cho tôi gọi một đĩa cơm gà nhé.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "polite"]
+    },
+    {
+      "id": "v_sg_spicy",
+      "term": "spicy",
+      "ipa": "/ˈspaɪsi/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "cay",
+      "exampleEn": "Is this noodle dish spicy?",
+      "exampleVi": "Món mì này có cay không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_sg_no_chili",
+      "term": "no chili",
+      "ipa": "/nəʊ ˈtʃɪli/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "không ớt",
+      "exampleEn": "One chicken rice, no chili, please.",
+      "exampleVi": "Cho một phần cơm gà không ớt nhé.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_sg_less_sugar",
+      "term": "less sugar",
+      "ipa": "/les ˈʃʊɡər/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "ít đường",
+      "exampleEn": "One iced tea with less sugar, please.",
+      "exampleVi": "Cho một ly trà đá ít đường ạ.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "drink"]
+    },
+    {
+      "id": "v_sg_have_here",
+      "term": "have here",
+      "ipa": "/hæv hɪər/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "ăn tại chỗ",
+      "exampleEn": "I will have it here, thank you.",
+      "exampleVi": "Tôi sẽ ăn tại chỗ, cảm ơn bạn.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant"]
+    },
+    {
+      "id": "v_sg_takeaway",
+      "term": "takeaway",
+      "ipa": "/ˈteɪkəweɪ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "đồ ăn mang đi",
+      "exampleEn": "Can I have takeaway with less sugar?",
+      "exampleVi": "Cho tôi mang đi và ít đường được không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant"]
+    },
+    {
+      "id": "v_sg_the_bill",
+      "term": "the bill",
+      "ipa": "/ðə bɪl/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hóa đơn thanh toán",
+      "exampleEn": "Can we have the bill, please?",
+      "exampleVi": "Cho chúng tôi xin hóa đơn tính tiền ạ.",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "money"]
+    },
+    {
+      "id": "v_sg_pay_by_card",
+      "term": "pay by card",
+      "ipa": "/peɪ baɪ kɑːd/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "thanh toán bằng thẻ",
+      "exampleEn": "Can I pay by card for the bill, please?",
+      "exampleVi": "Tôi có thể thanh toán hóa đơn bằng thẻ được không?",
+      "level": "A1",
+      "cityId": "singapore",
+      "tags": ["restaurant", "money"]
+    }
+  ]
+}

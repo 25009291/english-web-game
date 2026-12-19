@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chibi-passport.local/schemas/data-schema.v1.json",
+  "title": "Chibi Passport Data Schema",
+  "description": "Chuẩn dữ liệu JSON cho game học tiếng Anh giao tiếp thực tế Chibi Passport (CityPack, 6 dạng câu hỏi + Voice Fallback, Sổ tay Từ vựng, Tủ đồ Chibi và File Lưu Tiến Độ).",
+  "oneOf": [
+    { "$ref": "#/$defs/CityPack" },
+    { "$ref": "#/$defs/CosmeticsCatalog" },
+    { "$ref": "#/$defs/SaveData" }
+  ],
+  "$defs": {
+    "CefrLevel": {
+      "type": "string",
+      "enum": ["A1", "A2", "B1", "B2", "C1"]
+    },
+    "LocaleCode": {
+      "type": "string",
+      "enum": ["en-US", "en-GB", "en-AU", "en-SG"],
+      "description": "Mã giọng ưu tiên cho Web Speech API (TTS & STT)."
+    },
+    "DialogueContext": {
+      "type": "object",
+      "required": ["npcName", "npcRole", "location", "lineEn", "lineVi"],
+      "additionalProperties": false,
+      "properties": {
+        "npcName": { "type": "string", "minLength": 1 },
+        "npcRole": { "type": "string", "minLength": 1 },
+        "npcAvatar": {
+          "type": "string",
+          "description": "ID biểu tượng/SVG NPC (vd: officer, barista, receptionist)."
+        },
+        "location": { "type": "string", "minLength": 1 },
+        "lineEn": { "type": "string", "minLength": 1 },
+        "lineVi": { "type": "string", "minLength": 1 },
+        "ttsLang": { "$ref": "#/$defs/LocaleCode" }
+      }
+    },
+    "VocabItem": {
+      "type": "object",
+      "required": ["id", "term", "meaningVi", "exampleEn", "exampleVi", "level", "cityId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "term": { "type": "string", "minLength": 1 },
+        "ipa": { "type": "string" },
+        "partOfSpeech": {
+          "type": "string",
+          "enum": ["noun", "verb", "adjective", "adverb", "phrase", "idiom", "expression"]
+        },
+        "meaningVi": { "type": "string", "minLength": 1 },
+        "exampleEn": { "type": "string", "minLength": 1 },
+        "exampleVi": { "type": "string", "minLength": 1 },
+        "level": { "$ref": "#/$defs/CefrLevel" },
+        "cityId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "QuestionBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "level",
+        "promptEn",
+        "promptVi",
+        "explanationVi",
+        "vocabIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "level": { "$ref": "#/$defs/CefrLevel" },
+        "skill": {
+          "type": "string",
+          "enum": ["vocabulary", "grammar", "speaking", "listening", "pragmatics", "collocation"]
+        },
+        "context": { "$ref": "#/$defs/DialogueContext" },
+        "promptEn": { "type": "string", "minLength": 1 },
+        "promptVi": { "type": "string", "minLength": 1 },
+        "hintVi": { "type": "string" },
+        "explanationVi": { "type": "string", "minLength": 10 },
+        "culturalTipVi": { "type": "string" },
+        "ttsText": {
+          "type": "string",
+          "description": "Đoạn tiếng Anh chuẩn phát âm sau khi trả lời (hoặc đề nghe)."
+        },
+        "ttsLang": { "$ref": "#/$defs/LocaleCode" },
+        "vocabIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9_-]+$" }
+        },
+        "rewardCoins": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 50,
+          "default": 15
+        }
+      }
+    },
+    "McqQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "options", "correctIndex"],
+          "properties": {
+            "type": { "const": "mcq" },
+            "options": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["textEn"],
+                "additionalProperties": false,
+                "properties": {
+                  "textEn": { "type": "string", "minLength": 1 },
+                  "noteVi": { "type": "string" }
+                }
+              }
+            },
+            "correctIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        }
+      ]
+    },
+    "ClozeQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "sentenceWithBlank", "acceptedAnswers"],
+          "properties": {
+            "type": { "const": "cloze" },
+            "sentenceWithBlank": {
+              "type": "string",
+              "description": "Dùng ký hiệu ___ để đánh dấu chỗ trống."
+            },
+            "acceptedAnswers": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "wordBankHint": {
+              "type": "array",
+              "description": "Tùy chọn danh sách từ gợi ý nếu ở cấp độ A1–A2.",
+              "items": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "SentenceBuilderQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "tokens", "acceptedSentences"],
+          "properties": {
+            "type": { "const": "sentence_builder" },
+            "tokens": {
+              "type": "array",
+              "minItems": 3,
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Danh sách mảnh từ/cụm từ (có thể gồm cả từ gây nhiễu nhẹ ở cấp B2–C1)."
+            },
+            "acceptedSentences": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "ErrorIdQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "segments", "errorSegmentIndex", "correctionEn"],
+          "properties": {
+            "type": { "const": "error_id" },
+            "segments": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Câu chia thành các phân đoạn để người chơi chạm chọn đoạn sai/thiếu tự nhiên."
+            },
+            "errorSegmentIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "correctionEn": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "ListeningQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "audioScriptEn", "audioScriptVi", "responseMode"],
+          "properties": {
+            "type": { "const": "listening" },
+            "audioScriptEn": { "type": "string", "minLength": 1 },
+            "audioScriptVi": { "type": "string", "minLength": 1 },
+            "responseMode": {
+              "type": "string",
+              "enum": ["mcq", "cloze"]
+            },
+            "options": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "required": ["textEn"],
+                "additionalProperties": false,
+                "properties": {
+                  "textEn": { "type": "string", "minLength": 1 }
+                }
+              }
+            },
+            "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+            "sentenceWithBlank": { "type": "string" },
+            "acceptedAnswers": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "SpeakingQuestion": {
+      "allOf": [
+        { "$ref": "#/$defs/QuestionBase" },
+        {
+          "type": "object",
+          "required": ["type", "targetSpeechEn", "expectedKeywords", "minMatchScore", "fallback"],
+          "properties": {
+            "type": { "const": "speaking" },
+            "targetSpeechEn": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Câu mẫu tiếng Anh người chơi cần đọc to."
+            },
+            "acceptedTranscripts": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "expectedKeywords": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 },
+              "description": "Từ khóa bắt buộc cần phát âm rõ để tính đạt."
+            },
+            "minMatchScore": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.0,
+              "default": 0.75
+            },
+            "fallback": {
+              "type": "object",
+              "description": "Bắt buộc có chế độ dự phòng khi người chơi không tiện nói hoặc thiết bị không hỗ trợ SpeechRecognition.",
+              "required": ["mode"],
+              "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": ["mcq", "cloze"]
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": ["textEn"],
+                    "additionalProperties": false,
+                    "properties": {
+                      "textEn": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                "correctIndex": { "type": "integer", "minimum": 0, "maximum": 3 },
+                "sentenceWithBlank": { "type": "string" },
+                "acceptedAnswers": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Question": {
+      "oneOf": [
+        { "$ref": "#/$defs/McqQuestion" },
+        { "$ref": "#/$defs/ClozeQuestion" },
+        { "$ref": "#/$defs/SentenceBuilderQuestion" },
+        { "$ref": "#/$defs/ErrorIdQuestion" },
+        { "$ref": "#/$defs/ListeningQuestion" },
+        { "$ref": "#/$defs/SpeakingQuestion" }
+      ]
+    },
+    "Stage": {
+      "type": "object",
+      "required": ["id", "order", "titleVi", "titleEn", "sceneTheme", "level", "questions"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "titleVi": { "type": "string", "minLength": 1 },
+        "titleEn": { "type": "string", "minLength": 1 },
+        "descriptionVi": { "type": "string" },
+        "sceneTheme": {
+          "type": "string",
+          "enum": ["airport", "transit", "hotel", "restaurant", "shopping", "hospital", "conference", "street"]
+        },
+        "level": { "$ref": "#/$defs/CefrLevel" },
+        "isBossStage": { "type": "boolean", "default": false },
+        "rewardCoins": { "type": "integer", "minimum": 20, "default": 50 },
+        "questions": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/Question" }
+        }
+      }
+    },
+    "CityPack": {
+      "type": "object",
+      "required": ["schemaVersion", "cityId", "nameEn", "nameVi", "countryEn", "level", "defaultTtsLang", "stampId", "stages", "vocabBank"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "cityId": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "order": { "type": "integer", "minimum": 1 },
+        "nameEn": { "type": "string", "minLength": 1 },
+        "nameVi": { "type": "string", "minLength": 1 },
+        "countryEn": { "type": "string", "minLength": 1 },
+        "level": { "$ref": "#/$defs/CefrLevel" },
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "defaultTtsLang": { "$ref": "#/$defs/LocaleCode" },
+        "stampId": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "unlockRequirement": {
+          "type": "object",
+          "properties": {
+            "previousCityId": { "type": ["string", "null"] },
+            "minCompletedStages": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Stage" }
+        },
+        "vocabBank": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/VocabItem" }
+        }
+      }
+    },
+    "CosmeticItem": {
+      "type": "object",
+      "required": ["id", "slot", "nameVi", "priceCoins", "svgLayerId"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "slot": { "type": "string", "enum": ["hat", "outfit", "accessory"] },
+        "nameVi": { "type": "string", "minLength": 1 },
+        "descriptionVi": { "type": "string" },
+        "cityOrigin": { "type": "string" },
+        "priceCoins": { "type": "integer", "minimum": 0 },
+        "svgLayerId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CosmeticsCatalog": {
+      "type": "object",
+      "required": ["schemaVersion", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CosmeticItem" }
+        }
+      }
+    },
+    "CustomVocabEntry": {
+      "type": "object",
+      "required": ["id", "term", "meaningVi", "status", "correctCount", "wrongCount", "createdAt", "lastSeenAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+        "term": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "meaningVi": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "exampleEn": { "type": "string", "maxLength": 240 },
+        "exampleVi": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "level": { "$ref": "#/$defs/CefrLevel" },
+        "status": { "type": "string", "enum": ["new", "review", "mastered"] },
+        "correctCount": { "type": "integer", "minimum": 0 },
+        "wrongCount": { "type": "integer", "minimum": 0 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastSeenAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "SaveData": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "exportedAt",
+        "player",
+        "progress",
+        "wardrobe",
+        "phrasebook",
+        "settings"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "exportedAt": { "type": "string", "format": "date-time" },
+        "player": {
+          "type": "object",
+          "required": ["name", "xp", "coins", "dailyStreak", "lastActiveDate"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+            "xp": { "type": "integer", "minimum": 0 },
+            "coins": { "type": "integer", "minimum": 0 },
+            "dailyStreak": { "type": "integer", "minimum": 0 },
+            "lastActiveDate": { "type": ["string", "null"] }
+          }
+        },
+        "progress": {
+          "type": "object",
+          "required": ["unlockedCityIds", "passportStamps", "stageResults"],
+          "additionalProperties": false,
+          "properties": {
+            "unlockedCityIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "passportStamps": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "stageResults": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "required": ["completed", "bestStars", "bestAccuracy"],
+                "additionalProperties": false,
+                "properties": {
+                  "completed": { "type": "boolean" },
+                  "bestStars": { "type": "integer", "minimum": 0, "maximum": 3 },
+                  "bestAccuracy": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            }
+          }
+        },
+        "wardrobe": {
+          "type": "object",
+          "required": ["ownedIds", "equipped"],
+          "additionalProperties": false,
+          "properties": {
+            "ownedIds": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "equipped": {
+              "type": "object",
+              "required": ["hat", "outfit", "accessory"],
+              "additionalProperties": false,
+              "properties": {
+                "hat": { "type": ["string", "null"] },
+                "outfit": { "type": ["string", "null"] },
+                "accessory": { "type": ["string", "null"] }
+              }
+            }
+          }
+        },
+        "phrasebook": {
+          "type": "object",
+          "description": "Map từ vocabId sang trạng thái học tập của người chơi.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "correctCount", "wrongCount", "lastSeenAt"],
+            "additionalProperties": false,
+            "properties": {
+              "status": { "type": "string", "enum": ["new", "review", "mastered"] },
+              "correctCount": { "type": "integer", "minimum": 0 },
+              "wrongCount": { "type": "integer", "minimum": 0 },
+              "lastSeenAt": { "type": "string" }
+            }
+          }
+        },
+        "customPhrasebook": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CustomVocabEntry" }
+        },
+        "settings": {
+          "type": "object",
+          "required": ["theme", "soundFx", "ttsRate", "preferTypingOverVoice"],
+          "additionalProperties": false,
+          "properties": {
+            "theme": { "type": "string", "enum": ["light", "dark", "system"] },
+            "soundFx": { "type": "boolean" },
+            "ttsRate": { "type": "number", "minimum": 0.6, "maximum": 1.25 },
+            "preferTypingOverVoice": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

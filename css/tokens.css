@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Design Tokens — Chibi Passport: World Travel English
+   Tuân thủ DESIGN_SYSTEM.md §2, §3, §4
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface & Canvas */
+  --bg-canvas: #F7F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #EEF2F7;
+  --border-default: #DCE3EC;
+
+  /* Text */
+  --text-primary: #162032;
+  --text-secondary: #4A5B73;
+  --text-muted: #74849B;
+
+  /* Brand & Accent */
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-primary-soft: rgba(37, 99, 235, 0.12);
+  --brand-accent: #F59E0B;
+  --brand-accent-soft: rgba(245, 158, 11, 0.14);
+
+  /* Semantic */
+  --semantic-success: #16A34A;
+  --semantic-success-bg: #ECFDF3;
+  --semantic-error: #DC2626;
+  --semantic-error-bg: #FEF2F2;
+  --semantic-info: #0284C7;
+  --semantic-info-bg: rgba(2, 132, 199, 0.1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 10px 28px rgba(15, 23, 42, 0.12);
+  --backdrop-overlay: rgba(15, 23, 42, 0.45);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface & Canvas */
+  --bg-canvas: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-surface-subtle: #273449;
+  --border-default: #334155;
+
+  /* Text */
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  /* Brand & Accent */
+  --brand-primary: #3B82F6;
+  --brand-primary-hover: #60A5FA;
+  --brand-primary-soft: rgba(59, 130, 246, 0.18);
+  --brand-accent: #FBBF24;
+  --brand-accent-soft: rgba(251, 191, 36, 0.16);
+
+  /* Semantic */
+  --semantic-success: #22C55E;
+  --semantic-success-bg: #052E16;
+  --semantic-error: #F87171;
+  --semantic-error-bg: #450A0A;
+  --semantic-info: #38BDF8;
+  --semantic-info-bg: rgba(56, 189, 248, 0.14);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --backdrop-overlay: rgba(2, 6, 23, 0.7);
+}
+
+:root {
+  /* CEFR Level Badge Colors */
+  --cefr-a1: #10B981;
+  --cefr-a2: #06B6D4;
+  --cefr-b1: #3B82F6;
+  --cefr-b2: #8B5CF6;
+  --cefr-c1: #EC4899;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --header-height: 64px;
+  --mobile-nav-height: 64px;
+  --container-max: 1040px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-normal: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

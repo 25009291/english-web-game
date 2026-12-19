@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "cities": [
+    {
+      "cityId": "singapore",
+      "order": 1,
+      "nameEn": "Singapore",
+      "nameVi": "Singapore",
+      "countryEn": "Singapore",
+      "level": "A1",
+      "accentColor": "#10B981",
+      "defaultTtsLang": "en-SG",
+      "stampId": "stamp_sg_merlion",
+      "stampNameVi": "Dấu Merlion Singapore",
+      "taglineVi": "Nhập cảnh Changi, tàu MRT, nhận phòng khách sạn & gọi món Hawker",
+      "stageCount": 4,
+      "available": true,
+      "comingSoon": false,
+      "dataPath": "./data/cities/singapore.json",
+      "unlockRequirement": {
+        "previousCityId": null,
+        "minCompletedStages": 0
+      }
+    },
+    {
+      "cityId": "sydney",
+      "order": 2,
+      "nameEn": "Sydney",
+      "nameVi": "Sydney",
+      "countryEn": "Australia",
+      "level": "A2",
+      "accentColor": "#06B6D4",
+      "defaultTtsLang": "en-AU",
+      "stampId": "stamp_au_opera",
+      "stampNameVi": "Dấu Nhà hát Opera Sydney",
+      "taglineVi": "Mua SIM & vé xe buýt, đặt tour tham quan, mua sắm & làm quen tại hostel",
+      "stageCount": 4,
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
+      "unlockRequirement": {
+        "previousCityId": "singapore",
+        "minCompletedStages": 3
+      }
+    },
+    {
+      "cityId": "london",
+      "order": 3,
+      "nameEn": "London",
+      "nameVi": "London",
+      "countryEn": "United Kingdom",
+      "level": "B1",
+      "accentColor": "#3B82F6",
+      "defaultTtsLang": "en-GB",
+      "stampId": "stamp_uk_bigben",
+      "stampNameVi": "Dấu Tháp Big Ben London",
+      "taglineVi": "Đặt bàn & lưu ý dị ứng, đổi trả hàng hóa, tìm đồ thất lạc & giao tiếp lịch sự",
+      "stageCount": 4,
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
+      "unlockRequirement": {
+        "previousCityId": "sydney",
+        "minCompletedStages": 3
+      }
+    },
+    {
+      "cityId": "new-york",
+      "order": 4,
+      "nameEn": "New York",
+      "nameVi": "New York",
+      "countryEn": "United States",
+      "level": "B2",
+      "accentColor": "#8B5CF6",
+      "defaultTtsLang": "en-US",
+      "stampId": "stamp_us_liberty",
+      "stampNameVi": "Dấu Nữ thần Tự do New York",
+      "taglineVi": "Xử lý hủy chuyến bay, mua thuốc, khiếu nại dịch vụ & kết nối sự kiện",
+      "stageCount": 4,
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
+      "unlockRequirement": {
+        "previousCityId": "london",
+        "minCompletedStages": 3
+      }
+    },
+    {
+      "cityId": "oxford",
+      "order": 5,
+      "nameEn": "Oxford",
+      "nameVi": "Oxford",
+      "countryEn": "United Kingdom",
+      "level": "C1",
+      "accentColor": "#EC4899",
+      "defaultTtsLang": "en-GB",
+      "stampId": "stamp_uk_oxford",
+      "stampNameVi": "Dấu Thư viện Oxford",
+      "taglineVi": "Thuyết trình học thuật, tranh luận lịch sự, thành ngữ thực tế & họp đối tác",
+      "stageCount": 4,
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
+      "unlockRequirement": {
+        "previousCityId": "new-york",
+        "minCompletedStages": 3
+      }
+    }
+  ]
+}
