@@ -159,6 +159,8 @@ export function renderExplore3dView(container, ctx) {
 
   joystick.addEventListener('pointerup', resetJoy);
   joystick.addEventListener('pointercancel', resetJoy);
+  joystick.addEventListener('lostpointercapture', resetJoy);
+  window.addEventListener('blur', resetJoy);
 
   shell.append(canvasHost, labelsLayer, topHud, hintBar, joystick, interactBtn, overlayHost);
   container.appendChild(shell);
@@ -937,6 +939,7 @@ export function renderExplore3dView(container, ctx) {
 
   return () => {
     unsub();
+    window.removeEventListener('blur', resetJoy);
     closeOverlay();
     engine?.dispose();
     engine = null;

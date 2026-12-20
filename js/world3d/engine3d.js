@@ -92,10 +92,32 @@ export function createWorld3DEngine({
   let isInputLocked = false;
   let elapsedTime = 0;
   let lastFrameTs = performance.now();
+  let stuckTimer = 0;
+  let ignoreClicksUntil = 0;
+  let pointerDownPos = null;
 
   // Keyboard & virtual joystick input state
   const keys = new Set();
   const joyVec = { x: 0, y: 0 }; // x = right, y = down
+  const MOVE_CODES = new Set([
+    'KeyW', 'KeyA', 'KeyS', 'KeyD',
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+  ]);
+
+  function clearWalkTarget() {
+    walkTarget = null;
+    pendingInteractObj = null;
+    stuckTimer = 0;
+    targetRing.visible = false;
+  }
+
+  function resetAllInputs() {
+    keys.clear();
+    joyVec.x = 0;
+    joyVec.y = 0;
+    pointerDownPos = null;
+    clearWalkTarget();
+  }
 
   function loadZone(zone) {
     if (zoneBuilt?.group) {
@@ -110,6 +132,7 @@ export function createWorld3DEngine({
     walkTarget = null;
     pendingInteractObj = null;
     dialogueFocusObj = null;
+    stuckTimer = 0;
     targetRing.visible = false;
     nearestObj = null;
     updateNearest();
@@ -205,7 +228,24 @@ export function createWorld3DEngine({
   const pointer = new THREE.Vector2();
 
   function onCanvasPointerDown(e) {
-    if (!renderer || isInputLocked || e.button !== 0) return;
+    if (!renderer || isInputLocked || e.button !== 0) {
+      pointerDownPos = null;
+      return;
+    }
+    pointerDownPos = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+  }
+
+  function onCanvasPointerUp(e) {
+    if (!renderer || isInputLocked || !pointerDownPos) {
+      pointerDownPos = null;
+      return;
+    }
+    const start = pointerDownPos;
+    pointerDownPos = null;
+    if (e.pointerId !== start.pointerId || e.button !== 0) return;
+    if (performance.now() < ignoreClicksUntil) return;
+    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) return;
+
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -228,6 +268,7 @@ export function createWorld3DEngine({
         const tz = Math.max(b.minZ + PLAYER_RADIUS, Math.min(b.maxZ - PLAYER_RADIUS, hit.point.z));
         walkTarget = { x: tx, z: tz };
         pendingInteractObj = null;
+        stuckTimer = 0;
         targetRing.position.set(tx, 0.06, tz);
         targetRing.visible = true;
         return;
@@ -237,22 +278,22 @@ export function createWorld3DEngine({
 
   if (renderer) {
     renderer.domElement.addEventListener('pointerdown', onCanvasPointerDown);
+    renderer.domElement.addEventListener('pointerup', onCanvasPointerUp);
   }
 
-  // Keyboard listeners
+  // Keyboard listeners (uses physical e.code so Vietnamese Telex/VNI IME never traps keys!)
   function onKeyDown(e) {
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    const k = e.key.toLowerCase();
-    if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+    const code = e.code;
+    if (MOVE_CODES.has(code)) {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
       if (!isInputLocked) {
-        keys.add(k);
-        walkTarget = null;
-        pendingInteractObj = null;
-        targetRing.visible = false;
+        keys.add(code);
+        clearWalkTarget();
       }
       e.preventDefault();
-    } else if ((k === 'e' || k === 'enter' || k === ' ') && !isInputLocked && nearestObj) {
+    } else if ((code === 'KeyE' || code === 'Enter' || code === 'Space') && !isInputLocked && nearestObj) {
       if (tag === 'BUTTON') return;
       e.preventDefault();
       triggerInteract(nearestObj);
@@ -260,11 +301,22 @@ export function createWorld3DEngine({
   }
 
   function onKeyUp(e) {
-    keys.delete(e.key.toLowerCase());
+    if (e.code) {
+      keys.delete(e.code);
+    }
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      resetAllInputs();
+    }
   }
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', resetAllInputs);
+  window.addEventListener('contextmenu', resetAllInputs);
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
   // ResizeObserver for crisp PC/Mobile sizing
   function handleResize() {
@@ -368,24 +420,24 @@ export function createWorld3DEngine({
     const worldState = getWorldState?.() || {};
     const completed = new Set(worldState.completedObjectives || []);
 
-    // Movement vector
+    // Movement vector (physical e.code)
     let ix = 0;
     let iz = 0;
+    let usingWalkTarget = false;
     if (!isInputLocked) {
-      if (keys.has('w') || keys.has('arrowup')) iz -= 1;
-      if (keys.has('s') || keys.has('arrowdown')) iz += 1;
-      if (keys.has('a') || keys.has('arrowleft')) ix -= 1;
-      if (keys.has('d') || keys.has('arrowright')) ix += 1;
+      if (keys.has('KeyW') || keys.has('ArrowUp')) iz -= 1;
+      if (keys.has('KeyS') || keys.has('ArrowDown')) iz += 1;
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) ix -= 1;
+      if (keys.has('KeyD') || keys.has('ArrowRight')) ix += 1;
 
       if (Math.hypot(joyVec.x, joyVec.y) > 0.12) {
         ix = joyVec.x;
         iz = joyVec.y;
-        walkTarget = null;
-        pendingInteractObj = null;
-        targetRing.visible = false;
+        clearWalkTarget();
       }
 
       if (ix === 0 && iz === 0 && walkTarget) {
+        usingWalkTarget = true;
         const dx = walkTarget.x - player.position.x;
         const dz = walkTarget.z - player.position.z;
         const dist = Math.hypot(dx, dz);
@@ -393,14 +445,17 @@ export function createWorld3DEngine({
           const objDist = Math.hypot(pendingInteractObj.x - player.position.x, pendingInteractObj.z - player.position.z);
           if (objDist <= (pendingInteractObj.radius || 2.8) * 0.85) {
             triggerInteract(pendingInteractObj);
+            usingWalkTarget = false;
           }
         }
-        if (dist < 0.25) {
-          walkTarget = null;
-          targetRing.visible = false;
-        } else {
-          ix = dx / dist;
-          iz = dz / dist;
+        if (walkTarget) {
+          if (dist < 0.25) {
+            clearWalkTarget();
+            usingWalkTarget = false;
+          } else {
+            ix = dx / dist;
+            iz = dz / dist;
+          }
         }
       }
     }
@@ -408,9 +463,23 @@ export function createWorld3DEngine({
     const len = Math.hypot(ix, iz);
     let isMoving = false;
     if (len > 0.01) {
+      const prevX = player.position.x;
+      const prevZ = player.position.z;
       const nx = ix / Math.max(1, len);
       const nz = iz / Math.max(1, len);
       isMoving = tryMovePlayer(nx * MOVE_SPEED * dt, nz * MOVE_SPEED * dt);
+      const movedDist = Math.hypot(player.position.x - prevX, player.position.z - prevZ);
+      if (usingWalkTarget) {
+        if (movedDist < MOVE_SPEED * dt * 0.2) {
+          stuckTimer += dt;
+          if (stuckTimer > 0.22) {
+            clearWalkTarget();
+            isMoving = false;
+          }
+        } else {
+          stuckTimer = 0;
+        }
+      }
       const targetAngle = Math.atan2(nx, nz);
       let diff = targetAngle - player.rotation.y;
       while (diff > Math.PI) diff -= Math.PI * 2;
@@ -506,12 +575,14 @@ export function createWorld3DEngine({
       joyVec.y = Math.max(-1, Math.min(1, y));
     },
     setInputLocked(locked, focusObj = null) {
+      const wasLocked = isInputLocked;
       isInputLocked = Boolean(locked);
       dialogueFocusObj = focusObj;
       if (locked) {
-        keys.clear();
-        joyVec.x = 0;
-        joyVec.y = 0;
+        resetAllInputs();
+      } else if (wasLocked) {
+        resetAllInputs();
+        ignoreClicksUntil = performance.now() + 260;
       }
     },
     updateEquipped(nextEquipped) {
@@ -548,10 +619,14 @@ export function createWorld3DEngine({
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', resetAllInputs);
+      window.removeEventListener('contextmenu', resetAllInputs);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', handleResize);
       if (resizeObserver) resizeObserver.disconnect();
       if (renderer) {
         renderer.domElement.removeEventListener('pointerdown', onCanvasPointerDown);
+        renderer.domElement.removeEventListener('pointerup', onCanvasPointerUp);
         renderer.dispose();
         renderer.domElement.remove();
       }

@@ -212,11 +212,23 @@ try {
     $flowCheck = Eval-Js @'
 (async () => {
   const startState = window.__chibi3d.getDebugState();
-  // Walk slightly north toward Arrival Card stand using keyboard simulation
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'w' }));
+  // Walk slightly north using physical KeyW and simulate Vietnamese Telex IME keyup ('ư')
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'w', code: 'KeyW' }));
   await new Promise(r => setTimeout(r, 350));
-  window.dispatchEvent(new KeyboardEvent('keyup', { key: 'w' }));
+  window.dispatchEvent(new KeyboardEvent('keyup', { key: 'ư', code: 'KeyW' }));
   const movedState = window.__chibi3d.getDebugState();
+  await new Promise(r => setTimeout(r, 350));
+  const settledAfterTelex = window.__chibi3d.getDebugState();
+  const telexDrift = Number(Math.abs(settledAfterTelex.playerZ - movedState.playerZ).toFixed(3));
+
+  // Verify blur resets stuck KeyS immediately
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 's', code: 'KeyS' }));
+  await new Promise(r => setTimeout(r, 120));
+  window.dispatchEvent(new Event('blur'));
+  const atBlur = window.__chibi3d.getDebugState();
+  await new Promise(r => setTimeout(r, 350));
+  const afterBlur = window.__chibi3d.getDebugState();
+  const blurDrift = Number(Math.abs(afterBlur.playerZ - atBlur.playerZ).toFixed(3));
 
   // Interact with Arrival Card stand
   window.__chibi3d.interactById('prop_sg_arrival_stand');
@@ -237,6 +249,8 @@ try {
     startZ: startState.playerZ,
     movedZ: movedState.playerZ,
     movedDelta: Number((startState.playerZ - movedState.playerZ).toFixed(2)),
+    telexDrift,
+    blurDrift,
     gotArrivalCard: cardOverlay.includes('SG Arrival Card') || cardOverlay.includes('Tờ khai'),
     officerDlgOpened: dlgText.includes('Officer Tan') && hasMcq
   };
@@ -408,7 +422,7 @@ try {
     foreach ($e in $split800.issues) { Write-Host "  [OVERLAP-800] $e" -ForegroundColor Red }
     foreach ($e in $desk980.issues) { Write-Host "  [OVERLAP-980] $e" -ForegroundColor Red }
 
-    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or $split800.overflowX -or $desk980.overflowX -or $split800.issues.Count -gt 0 -or $desk980.issues.Count -gt 0 -or -not $gateCheck.gateUnlocked) {
+    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or $split800.overflowX -or $desk980.overflowX -or $split800.issues.Count -gt 0 -or $desk980.issues.Count -gt 0 -or -not $gateCheck.gateUnlocked -or $flowCheck.telexDrift -gt 0 -or $flowCheck.blurDrift -gt 0) {
         exit 1
     }
     Write-Host "ALL 3D QA SMOKE CHECKS PASSED!" -ForegroundColor Green
