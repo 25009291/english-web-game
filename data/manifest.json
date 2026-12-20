@@ -56,9 +56,9 @@
       "stampNameVi": "Dấu Tháp Big Ben London",
       "taglineVi": "Đặt bàn & lưu ý dị ứng, đổi trả hàng hóa, tìm đồ thất lạc & giao tiếp lịch sự",
       "stageCount": 4,
-      "available": false,
-      "comingSoon": true,
-      "dataPath": null,
+      "available": true,
+      "comingSoon": false,
+      "dataPath": "./data/cities/london.json",
       "unlockRequirement": {
         "previousCityId": "sydney",
         "minCompletedStages": 3

@@ -144,6 +144,24 @@
       "cityOrigin": "sydney",
       "priceCoins": 145,
       "svgLayerId": "outfit_surf_hoodie"
+    },
+    {
+      "id": "hat_london_bowler",
+      "slot": "hat",
+      "nameVi": "Mũ Quả dưa London",
+      "descriptionVi": "Chiếc mũ bowler lịch lãm đậm chất quý ông đường phố London.",
+      "cityOrigin": "london",
+      "priceCoins": 160,
+      "svgLayerId": "hat_london_bowler"
+    },
+    {
+      "id": "acc_red_umbrella",
+      "slot": "accessory",
+      "nameVi": "Ô Đỏ Cổ điển London",
+      "descriptionVi": "Chiếc ô đỏ nổi bật sẵn sàng cho những cơn mưa bất chợt bên sông Thames.",
+      "cityOrigin": "london",
+      "priceCoins": 135,
+      "svgLayerId": "acc_red_umbrella"
     }
   ]
 }

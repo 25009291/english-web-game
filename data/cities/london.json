@@ -1,0 +1,1307 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "london",
+  "order": 3,
+  "nameEn": "London",
+  "nameVi": "London",
+  "countryEn": "United Kingdom",
+  "level": "B1",
+  "accentColor": "#3B82F6",
+  "defaultTtsLang": "en-GB",
+  "stampId": "stamp_uk_bigben",
+  "unlockRequirement": {
+    "previousCityId": "sydney",
+    "minCompletedStages": 3
+  },
+  "stages": [
+    {
+      "id": "ld_stage_1",
+      "order": 1,
+      "titleVi": "Đặt bàn & Lưu ý dị ứng thực phẩm",
+      "titleEn": "Booking a Table & Food Allergies",
+      "descriptionVi": "Đặt bàn ăn tối, trao đổi rõ về dị ứng thực phẩm, chọn nước uống và kiểm tra phí phục vụ tại London.",
+      "sceneTheme": "restaurant",
+      "level": "B1",
+      "isBossStage": false,
+      "rewardCoins": 60,
+      "questions": [
+        {
+          "id": "ld_s1_q1",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Good evening! Welcome in. Do you have a reservation with us tonight?",
+            "lineVi": "Chào buổi tối! Chào mừng quý khách. Quý khách có đặt bàn trước tối nay không ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "You didn't book ahead, so you'd like to ask if a table for two is available.",
+          "promptVi": "Bạn chưa đặt trước, hãy hỏi lịch sự xem có còn bàn trống cho 2 người không.",
+          "hintVi": "Người Anh hay hỏi nhẹ nhàng với 'I'm afraid not...' hoặc 'Any chance of...'.",
+          "options": [
+            {
+              "textEn": "I'm afraid not. Do you happen to have a table for two?",
+              "noteVi": "Lịch sự và chuẩn văn phong Anh ('I'm afraid not' + 'Do you happen to...')."
+            },
+            {
+              "textEn": "No. Give me one table right now.",
+              "noteVi": "Quá cụt lủn và thiếu lịch sự."
+            },
+            {
+              "textEn": "I reserved no tables tomorrow morning.",
+              "noteVi": "Sai thì và tối nghĩa."
+            },
+            {
+              "textEn": "Where is the luggage counter?",
+              "noteVi": "Lạc đề."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Người Anh dùng \"I'm afraid not\" để nói \"rất tiếc là không\" một cách mềm mỏng, sau đó nối bằng \"Do you happen to have a table for two?\" nghe rất tự nhiên.",
+          "culturalTipVi": "Trong nhà hàng ở Anh, từ \"bill\" (hóa đơn thanh toán) phổ biến hơn từ \"check\" (kiểu Mỹ).",
+          "ttsText": "I'm afraid not. Do you happen to have a table for two?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_book_a_table", "v_ld_bill"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s1_q2",
+          "type": "listening",
+          "level": "B1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Listen to the waiter explain the dinner options and charges.",
+            "lineVi": "Nghe nhân viên giải thích thực đơn bữa tối và phí phục vụ.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What is included on the final bill automatically?",
+          "promptVi": "Khoản nào sẽ được cộng tự động vào hóa đơn cuối cùng?",
+          "hintVi": "Nghe kỹ con số phần trăm đi kèm cụm từ 'service charge'.",
+          "audioScriptEn": "Our evening set menu is twenty-eight pounds per person, and we can easily prepare dairy-free or gluten-free options. Just so you know, a twelve point five percent discretionary service charge is added to the bill.",
+          "audioScriptVi": "Thực đơn set bữa tối là 28 bảng mỗi người, và chúng tôi có thể chuẩn bị món không sữa hoặc không gluten. Xin lưu ý rằng phí phục vụ tự chọn 12,5% được cộng vào hóa đơn.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "A free bottle of sparkling water" },
+            { "textEn": "A 12.5% discretionary service charge" },
+            { "textEn": "A mandatory 25% kitchen fee" },
+            { "textEn": "Tax for Oyster card travel" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Ở London, nhiều nhà hàng cộng sẵn \"discretionary service charge\" khoảng 12.5% vào hóa đơn. \"Discretionary\" nghĩa là không bắt buộc nếu dịch vụ chưa làm bạn hài lòng.",
+          "ttsText": "A twelve point five percent discretionary service charge is added to the bill.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_set_menu", "v_ld_service_charge", "v_ld_dairy_free", "v_ld_gluten_free"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s1_q3",
+          "type": "cloze",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Does anyone at your table have any dietary requirements?",
+            "lineVi": "Có ai ở bàn mình có yêu cầu ăn kiêng hay dị ứng đặc biệt nào không ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Complete the sentence to explain a peanut allergy.",
+          "promptVi": "Điền tính từ diễn tả việc bạn bị dị ứng với đậu phộng.",
+          "hintVi": "Tính từ đi với giới từ 'to': be ___ to peanuts.",
+          "sentenceWithBlank": "Yes, I'm ___ to peanuts, so could you double-check the sauce?",
+          "acceptedAnswers": ["allergic"],
+          "explanationVi": "Cấu trúc chuẩn là \"be allergic to + [thực phẩm/tác nhân]\" (dị ứng với). Luôn chủ động báo rõ với nhân viên để nhà bếp tách riêng nguyên liệu.",
+          "ttsText": "Yes, I'm allergic to peanuts, so could you double-check the sauce?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_allergic_to"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s1_q4",
+          "type": "sentence_builder",
+          "level": "B1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "You're ready to pay after finishing your meal.",
+            "lineVi": "Bạn đã dùng bữa xong và muốn xin hóa đơn để thanh toán.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Build a polite British request asking for the bill.",
+          "promptVi": "Sắp xếp các từ thành câu xin hóa đơn lịch sự kiểu Anh.",
+          "hintVi": "Bắt đầu bằng 'Could we have...'.",
+          "tokens": ["Could", "we", "have", "the", "bill,", "please?"],
+          "acceptedSentences": [
+            "Could we have the bill, please?",
+            "Could we have the bill please"
+          ],
+          "explanationVi": "Ở Anh, \"Could we have the bill, please?\" (cho chúng tôi xin hóa đơn nhé) là cách nói chuẩn xác và lịch sự nhất ở cuối bữa ăn.",
+          "ttsText": "Could we have the bill, please?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_bill"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s1_q5",
+          "type": "error_id",
+          "level": "B1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Would you like still or sparkling water for the table?",
+            "lineVi": "Quý khách muốn dùng nước lọc không ga hay nước có ga cho bàn ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect phrase in the customer's reply.",
+          "promptVi": "Chạm vào phần dùng sai từ trong câu gọi nước lọc.",
+          "hintVi": "Từ chỉ nước không ga trong tiếng Anh là 'still water' (không phải 'silent water').",
+          "segments": ["We'd prefer", "a bottle of", "silent water", "for the table, please."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "We'd prefer a bottle of still water for the table, please.",
+          "explanationVi": "Nước lọc không ga là \"still water\" (trái với \"sparkling water\" — có ga), không dùng \"silent water\" hay \"quiet water\".",
+          "ttsText": "We'd prefer a bottle of still water for the table, please.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_still_water"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s1_q6",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Our risotto is completely dairy-free if you avoid milk and butter.",
+            "lineVi": "Món risotto của chúng tôi hoàn toàn không chứa sữa nếu bạn tránh sữa và bơ.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Which ingredient is NOT in a 'dairy-free' dish?",
+          "promptVi": "Nguyên liệu nào KHÔNG có trong một món ăn 'dairy-free'?",
+          "hintVi": "'Dairy' là các chế phẩm từ sữa động vật.",
+          "options": [
+            { "textEn": "Milk, butter, and cheese", "noteVi": "Chính xác: nhóm chế phẩm từ sữa." },
+            { "textEn": "Rice and mushrooms", "noteVi": "Ngũ cốc và nấm không thuộc nhóm dairy." },
+            { "textEn": "Salt and black pepper", "noteVi": "Gia vị cơ bản." },
+            { "textEn": "Carrots and peas", "noteVi": "Rau củ." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Dairy-free\" nghĩa là không chứa sữa và chế phẩm từ sữa (milk, butter, cream, cheese). Rất hữu ích cho người không dung nạp lactose hoặc bị dị ứng sữa.",
+          "ttsText": "Our risotto is completely dairy-free.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_dairy_free"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s1_q7",
+          "type": "speaking",
+          "level": "B1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Oliver",
+            "npcRole": "Restaurant Host",
+            "npcAvatar": "waiter",
+            "location": "Covent Garden Bistro",
+            "lineEn": "Are you ready to order your drinks and starters?",
+            "lineVi": "Quý khách đã sẵn sàng gọi đồ uống và món khai vị chưa ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tell the waiter you are allergic to dairy and ask for still water.",
+          "promptVi": "Nói với nhân viên rằng bạn bị dị ứng sữa và gọi nước lọc không ga.",
+          "hintVi": "Đọc rõ 'allergic to dairy' và 'still water'.",
+          "targetSpeechEn": "I am allergic to dairy, so could I have a glass of still water?",
+          "acceptedTranscripts": [
+            "I'm allergic to dairy so could I have a glass of still water",
+            "I am allergic to dairy could I have still water please",
+            "I'm allergic to dairy and still water please"
+          ],
+          "expectedKeywords": ["allergic", "dairy", "still water"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "I am ___ to dairy, so could I have a glass of still water?",
+            "acceptedAnswers": ["allergic"]
+          },
+          "explanationVi": "Một câu nói cực kỳ chuẩn xác khi ăn nhà hàng ở London: nêu rõ \"I'm allergic to dairy\" rồi đề nghị lịch sự \"could I have a glass of still water?\".",
+          "ttsText": "I am allergic to dairy, so could I have a glass of still water?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_allergic_to", "v_ld_dairy_free", "v_ld_still_water"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "ld_stage_2",
+      "order": 2,
+      "titleVi": "Đổi trả hàng hóa tại Oxford Street",
+      "titleEn": "Returns & Exchanges on Oxford Street",
+      "descriptionVi": "Thương lượng đổi size, báo hàng lỗi, xuất trình hóa đơn và hỏi chính sách hoàn tiền tại cửa hàng.",
+      "sceneTheme": "shopping",
+      "level": "B1",
+      "isBossStage": false,
+      "rewardCoins": 65,
+      "questions": [
+        {
+          "id": "ld_s2_q1",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Oxford Street Department Store",
+            "lineEn": "Hello! How can I help you at the returns desk today?",
+            "lineVi": "Xin chào! Tôi có thể hỗ trợ gì cho bạn tại quầy đổi trả hôm nay?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "The jumper you bought yesterday has a broken zip. How do you explain politely?",
+          "promptVi": "Chiếc áo bạn mua hôm qua bị hỏng khóa kéo. Hãy trình bày lịch sự để xin hoàn tiền hoặc đổi chiếc mới.",
+          "hintVi": "Dùng tính từ 'faulty' (bị lỗi sản xuất) hoặc 'broken'.",
+          "options": [
+            {
+              "textEn": "I bought this jumper yesterday, but the zip is faulty. Could I exchange it?",
+              "noteVi": "Lịch sự, súc tích và dùng đúng thuật ngữ mua sắm Anh ('jumper', 'faulty', 'exchange')."
+            },
+            {
+              "textEn": "Your shop sells terrible garbage. Pay me double!",
+              "noteVi": "Thái độ gây hấn không giúp giải quyết vấn đề."
+            },
+            {
+              "textEn": "My zip broke when I went to sleep yesterday night.",
+              "noteVi": "Không nói rõ bạn muốn đổi hay trả hàng."
+            },
+            {
+              "textEn": "Could I possibly buy another faulty jumper?",
+              "noteVi": "Sai nghĩa hoàn toàn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Từ \"faulty\" (bị lỗi kỹ thuật/sản xuất) là từ chuẩn khi khiếu nại sản phẩm ở Anh. \"Exchange\" nghĩa là đổi sang chiếc khác, còn \"refund\" là hoàn tiền.",
+          "ttsText": "I bought this jumper yesterday, but the zip is faulty. Could I exchange it?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_faulty", "v_ld_exchange"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s2_q2",
+          "type": "listening",
+          "level": "B1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Oxford Street Department Store",
+            "lineEn": "Listen to the store's return policy.",
+            "lineVi": "Nghe chính sách đổi trả hàng của cửa hàng.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "How many days do customers have to return unworn items for a refund?",
+          "promptVi": "Khách hàng có bao nhiêu ngày để trả lại hàng chưa qua sử dụng và nhận hoàn tiền?",
+          "hintVi": "Nghe kỹ số ngày đi với cụm 'within ___ days'.",
+          "audioScriptEn": "As long as you have proof of purchase and the original label is still attached, you can return unworn items for a full refund within twenty-eight days.",
+          "audioScriptVi": "Miễn là bạn có bằng chứng mua hàng và mác gốc vẫn còn gắn trên sản phẩm, bạn có thể trả lại hàng chưa mặc để nhận hoàn tiền toàn bộ trong vòng 28 ngày.",
+          "responseMode": "cloze",
+          "sentenceWithBlank": "You can return unworn items within ___ days.",
+          "acceptedAnswers": ["28", "twenty-eight", "twenty eight"],
+          "explanationVi": "Thông tin chính là \"within twenty-eight days\" (trong vòng 28 ngày) — chính sách đổi trả phổ biến tại các chuỗi cửa hàng lớn ở Anh.",
+          "ttsText": "You can return unworn items for a full refund within twenty-eight days.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_proof_of_purchase", "v_ld_label", "v_ld_refund", "v_ld_within_days"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s2_q3",
+          "type": "cloze",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Oxford Street Department Store",
+            "lineEn": "Do you have the receipt or bank confirmation for this purchase?",
+            "lineVi": "Bạn có hóa đơn hoặc xác nhận ngân hàng cho giao dịch này không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Fill in the word meaning getting your money back (hoàn tiền).",
+          "promptVi": "Điền danh từ mang nghĩa 'khoản tiền hoàn lại'.",
+          "hintVi": "Bắt đầu bằng chữ 'r': a full ___.",
+          "sentenceWithBlank": "If the coat isn't in stock in a larger size, I'd prefer a full ___.",
+          "acceptedAnswers": ["refund"],
+          "explanationVi": "\"A full refund\" là hoàn lại 100% số tiền đã trả (trái với \"partial refund\" hoặc \"store credit\" — phiếu mua hàng).",
+          "ttsText": "If the coat isn't in stock in a larger size, I'd prefer a full refund.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_refund"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s2_q4",
+          "type": "sentence_builder",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Oxford Street Department Store",
+            "lineEn": "You want to switch this jacket for one size bigger.",
+            "lineVi": "Bạn muốn hỏi xem có thể đổi áo khoác sang một cỡ lớn hơn không.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Build a polite request to size up.",
+          "promptVi": "Sắp xếp các từ để hỏi đổi sang cỡ lớn hơn một size.",
+          "hintVi": "Bắt đầu bằng 'Could I exchange this for...'.",
+          "tokens": ["Could", "I", "exchange", "this", "for", "a", "size", "up?"],
+          "acceptedSentences": [
+            "Could I exchange this for a size up?",
+            "Could I exchange this for a size up"
+          ],
+          "explanationVi": "Cụm \"a size up\" nghĩa là lớn hơn một cỡ (ngược lại với \"a size down\" — nhỏ hơn một cỡ). Nghe rất tự nhiên như người bản xứ!",
+          "ttsText": "Could I exchange this for a size up?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_exchange", "v_ld_size_up"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s2_q5",
+          "type": "error_id",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Returns Counter",
+            "lineEn": "Here is your refund receipt for your card.",
+            "lineVi": "Đây là biên lai hoàn tiền vào thẻ của bạn.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai thì/dạng động từ trong câu thông báo.",
+          "hintVi": "Sau động từ khuyết thiếu 'should' phải dùng động từ nguyên mẫu không 'to'.",
+          "segments": ["The money", "should to appear", "in your account", "within five days."],
+          "errorSegmentIndex": 1,
+          "correctionEn": "The money should appear in your account within five days.",
+          "explanationVi": "Sau các động từ khuyết thiếu (modal verbs) như \"should / can / must\", luôn dùng động từ nguyên mẫu không \"to\": \"should appear\".",
+          "ttsText": "The money should appear in your account within five days.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_within_days", "v_ld_refund"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s2_q6",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Returns Desk",
+            "lineEn": "No paper receipt? Don't worry, an email confirmation counts as proof of purchase.",
+            "lineVi": "Không có hóa đơn giấy à? Đừng lo, email xác nhận cũng được tính là bằng chứng mua hàng.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What is 'proof of purchase'?",
+          "promptVi": "Cụm từ 'proof of purchase' có nghĩa là gì?",
+          "hintVi": "Vật chứng minh bạn đã mua món hàng đó tại cửa hàng.",
+          "options": [
+            { "textEn": "A receipt or email confirming you bought the item", "noteVi": "Chính xác!" },
+            { "textEn": "A passport stamp from Heathrow Airport", "noteVi": "Không phải." },
+            { "textEn": "A discount coupon for next month", "noteVi": "Đó là mã giảm giá." },
+            { "textEn": "The price written on the shop window", "noteVi": "Không phải bằng chứng giao dịch." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Proof of purchase\" bao gồm hóa đơn giấy (receipt), hóa đơn điện tử (e-receipt) hoặc sao kê giao dịch ngân hàng xác nhận bạn đã mua hàng.",
+          "ttsText": "An email confirmation counts as proof of purchase.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_proof_of_purchase"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s2_q7",
+          "type": "speaking",
+          "level": "B1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Sophie",
+            "npcRole": "Customer Service Advisor",
+            "npcAvatar": "cashier",
+            "location": "Returns Desk",
+            "lineEn": "Would you prefer an exchange or a refund today?",
+            "lineVi": "Hôm nay bạn muốn đổi hàng hay nhận hoàn tiền ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Say that you have your receipt and would like a full refund.",
+          "promptVi": "Nói rằng bạn có giữ hóa đơn và muốn được hoàn tiền toàn bộ.",
+          "hintVi": "Đọc rõ 'receipt' và 'full refund'.",
+          "targetSpeechEn": "I have the receipt here, and I would like a full refund please.",
+          "acceptedTranscripts": [
+            "I have the receipt here and I'd like a full refund please",
+            "Here is my receipt I would like a full refund",
+            "I have the receipt and I want a full refund"
+          ],
+          "expectedKeywords": ["receipt", "full refund"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "I have the receipt here, and I would like a full refund please." },
+              { "textEn": "I'm afraid I'm allergic to nuts." },
+              { "textEn": "Please mind the gap on Platform 4." },
+              { "textEn": "I'd love to book a table for two." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Cụm \"I have the receipt here, and I would like a full refund, please.\" lịch sự, rành mạch và rất hiệu quả khi giải quyết đổi trả tại quầy.",
+          "ttsText": "I have the receipt here, and I would like a full refund please.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_refund", "v_ld_proof_of_purchase"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "ld_stage_3",
+      "order": 3,
+      "titleVi": "Tìm đồ thất lạc ở ga Underground",
+      "titleEn": "Lost Property at King's Cross",
+      "descriptionVi": "Mô tả vật dụng bỏ quên trên toa tàu, hỏi phòng đồ thất lạc và hiểu các thông báo tại tàu điện ngầm London.",
+      "sceneTheme": "transit",
+      "level": "B1",
+      "isBossStage": false,
+      "rewardCoins": 65,
+      "questions": [
+        {
+          "id": "ld_s3_q1",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "King's Cross Underground Station",
+            "lineEn": "Alright there? You look worried — did you lose something on the Tube?",
+            "lineVi": "Bạn ổn chứ? Trông bạn hơi lo — bạn vừa làm mất đồ trên tàu điện ngầm hả?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What is the British English name for the office where lost items are kept?",
+          "promptVi": "Trong tiếng Anh Anh, văn phòng giữ đồ thất lạc ở nhà ga gọi là gì?",
+          "hintVi": "Gồm 'Lost' + danh từ chỉ tài sản/đồ đạc.",
+          "options": [
+            { "textEn": "Lost Property Office", "noteVi": "Chuẩn Anh Anh (ở Mỹ hay gọi 'Lost and Found')." },
+            { "textEn": "Baggage Delay Shop", "noteVi": "Không có tên này." },
+            { "textEn": "Platform Queue Desk", "noteVi": "Không đúng." },
+            { "textEn": "Ticket Refund Hall", "noteVi": "Chỉ dành cho hoàn vé." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Ở Anh, dùng \"Lost Property Office\" (Văn phòng Đồ thất lạc), còn ở Mỹ thường dùng \"Lost and Found\". Cả hai đều nên biết khi đi du lịch!",
+          "culturalTipVi": "Người London thường gọi tàu điện ngầm (London Underground) bằng biệt danh thân mật là \"the Tube\".",
+          "ttsText": "Could you direct me to the Lost Property Office, please?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_lost_property", "v_ld_underground"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s3_q2",
+          "type": "listening",
+          "level": "B1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "Piccadilly Line Platform",
+            "lineEn": "Listen to the Tube announcement.",
+            "lineVi": "Nghe thông báo tại sân ga tàu điện ngầm.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Which carriage should you look in and what safety reminder is given?",
+          "promptVi": "Thông báo nhắc hành khách chú ý điều gì về sân ga và toa tàu?",
+          "hintVi": "Nghe kỹ số sân ga và câu nhắc nổi tiếng nhất ở London.",
+          "audioScriptEn": "The next Piccadilly Line train arrives at Platform four. Please stand behind the yellow line and mind the gap between the train and the platform. Check the front carriage for any bags left behind.",
+          "audioScriptVi": "Chuyến tàu tuyến Piccadilly tiếp theo sẽ đến Sân ga số 4. Vui lòng đứng sau vạch vàng và chú ý khe hở giữa tàu và sân ga. Hãy kiểm tra toa đầu tiên nếu có túi xách bị bỏ quên.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Platform 2, rear carriage, stand on the yellow line" },
+            { "textEn": "Platform 4, front carriage, mind the gap" },
+            { "textEn": "Platform 5, middle carriage, run quickly" },
+            { "textEn": "Platform 4, exit gate, tap your Oyster card twice" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Mind the gap\" (chú ý khe hở giữa tàu và sân ga) là câu thông báo biểu tượng của London Underground! \"Front carriage\" là toa đầu tiên.",
+          "ttsText": "Please mind the gap between the train and the platform.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_platform", "v_ld_carriage", "v_ld_mind_the_gap"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s3_q3",
+          "type": "cloze",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "Lost Property Office",
+            "lineEn": "Can you tell me what happened to your umbrella?",
+            "lineVi": "Bạn có thể kể chuyện gì đã xảy ra với chiếc ô của mình không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Fill in the past participle to complete 'left ___' (bỏ quên lại).",
+          "promptVi": "Điền giới từ/trạng từ hoàn thành cụm 'bỏ quên trên tàu'.",
+          "hintVi": "Cụm động từ: leave something ___ (bắt đầu bằng chữ 'b').",
+          "sentenceWithBlank": "I accidentally left my red umbrella ___ on the Victoria Line.",
+          "acceptedAnswers": ["behind"],
+          "explanationVi": "\"Leave something behind\" nghĩa là vô tình bỏ quên đồ ở lại phía sau (trên tàu, taxi, khách sạn). Cụm này cực kỳ tự nhiên trong giao tiếp thực tế.",
+          "ttsText": "I accidentally left my red umbrella behind on the Victoria Line.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_left_behind"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s3_q4",
+          "type": "sentence_builder",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "King's Cross Ticket Hall",
+            "lineEn": "You want to know if you can use a contactless card instead of an Oyster card.",
+            "lineVi": "Bạn muốn hỏi xem có dùng thẻ thanh toán chạm thay cho thẻ Oyster được không.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Arrange the words to ask about paying on the Underground.",
+          "promptVi": "Ghép các từ thành câu hỏi về việc dùng thẻ ngân hàng thay thẻ Oyster.",
+          "hintVi": "Mở đầu bằng 'Can I use...'.",
+          "tokens": ["Can", "I", "use", "my", "card", "instead", "of", "Oyster?"],
+          "acceptedSentences": [
+            "Can I use my card instead of Oyster?",
+            "Can I use my card instead of Oyster"
+          ],
+          "explanationVi": "Cấu trúc \"instead of + [danh từ/V-ing]\" nghĩa là \"thay vì\". Trên London Underground, bạn hoàn toàn có thể chạm thẻ Visa/Mastercard không tiếp xúc thay cho thẻ Oyster.",
+          "ttsText": "Can I use my card instead of Oyster?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_oyster_card", "v_ld_underground"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s3_q5",
+          "type": "error_id",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "Lost Property Office",
+            "lineEn": "What time did you realise your scarf was missing?",
+            "lineVi": "Bạn phát hiện bị mất khăn quàng lúc mấy giờ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai cấu trúc ngữ pháp trong câu trả lời.",
+          "hintVi": "Động từ 'suggest' hay 'think' — ở đây chú ý cách chia thì quá khứ sau 'didn't'.",
+          "segments": ["I'm sorry,", "I didn't realised", "I left it", "on the carriage seat."],
+          "errorSegmentIndex": 1,
+          "correctionEn": "I'm sorry, I didn't realise I left it on the carriage seat.",
+          "explanationVi": "Sau trợ động từ phủ định \"didn't\", động từ chính phải trở về nguyên mẫu: \"didn't realise\" (chính tả Anh Anh dùng -ise), không thêm \"-ed\".",
+          "ttsText": "I'm sorry, I didn't realise I left it on the carriage seat.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_carriage", "v_ld_left_behind"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s3_q6",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "King's Cross",
+            "lineEn": "Take the stairs down to Platform 9 for the northbound train.",
+            "lineVi": "Đi cầu thang xuống Sân ga số 9 để đón chuyến tàu hướng bắc.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What is the 'platform' at a train station?",
+          "promptVi": "Từ 'platform' ở nhà ga có nghĩa là gì?",
+          "hintVi": "Nơi hành khách đứng chờ tàu đến.",
+          "options": [
+            { "textEn": "The raised area beside the track where you wait for trains", "noteVi": "Chính xác: sân ga/ke ga." },
+            { "textEn": "The seat inside the train carriage", "noteVi": "Không phải ghế trên tàu." },
+            { "textEn": "The lost umbrella office", "noteVi": "Đó là phòng đồ thất lạc." },
+            { "textEn": "A travel adapter for UK plugs", "noteVi": "Không liên quan." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Platform\" là ke ga/sân ga nơi bạn đứng lên xuống tàu. Mỗi tuyến tàu có thể đi qua nhiều platform khác nhau nên hãy luôn kiểm tra bảng điện tử.",
+          "ttsText": "Take the stairs down to Platform 9.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_platform"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s3_q7",
+          "type": "speaking",
+          "level": "B1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Arthur",
+            "npcRole": "Station Staff",
+            "npcAvatar": "officer",
+            "location": "Lost Property Office",
+            "lineEn": "Describe what you lost and where you think it is.",
+            "lineVi": "Hãy mô tả món đồ bạn bị mất và nơi bạn nghĩ đã để quên.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Report that you left your backpack behind on the Underground platform.",
+          "promptVi": "Báo với nhân viên rằng bạn đã bỏ quên ba lô ở sân ga tàu điện ngầm.",
+          "hintVi": "Đọc rõ 'left', 'backpack', 'behind', 'platform'.",
+          "targetSpeechEn": "I think I left my backpack behind on the platform.",
+          "acceptedTranscripts": [
+            "I think I left my backpack behind on the platform",
+            "I left my backpack behind on the platform",
+            "I believe I left my backpack on the platform"
+          ],
+          "expectedKeywords": ["left", "backpack", "platform"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "I think I left my backpack ___ on the platform.",
+            "acceptedAnswers": ["behind"]
+          },
+          "explanationVi": "Khi báo mất đồ, cấu trúc \"I think I left my [đồ vật] behind on/in [nơi chốn]\" giúp nhân viên khoanh vùng tìm kiếm nhanh nhất.",
+          "ttsText": "I think I left my backpack behind on the platform.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_left_behind", "v_ld_platform", "v_ld_lost_property"],
+          "rewardCoins": 20
+        }
+      ]
+    },
+    {
+      "id": "ld_stage_4",
+      "order": 4,
+      "titleVi": "Giao tiếp lịch sự kiểu Anh",
+      "titleEn": "British Politeness & Queuing",
+      "descriptionVi": "Chặng Boss: Làm chủ nghệ thuật nhờ vả mềm mỏng, văn hóa xếp hàng và câu giao tiếp tinh tế chuẩn Anh.",
+      "sceneTheme": "street",
+      "level": "B1",
+      "isBossStage": true,
+      "rewardCoins": 85,
+      "questions": [
+        {
+          "id": "ld_s4_q1",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Borough Market Coffee Queue",
+            "lineEn": "Excuse me, is this the back of the queue for the bakery?",
+            "lineVi": "Xin lỗi, đây có phải là cuối hàng xếp chờ mua bánh không ạ?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What is the most polite British way to ask a stranger to take a quick photo?",
+          "promptVi": "Đâu là cách nói lịch sự chuẩn Anh nhất khi nhờ người lạ chụp giúp bức ảnh?",
+          "hintVi": "Cấu trúc 'Would you mind + V-ing...?' rất được ưa chuộng ở Anh.",
+          "options": [
+            {
+              "textEn": "Sorry to bother you, would you mind taking a quick photo of us?",
+              "noteVi": "Tinh tế, lịch sự và đúng văn hóa Anh nhất."
+            },
+            {
+              "textEn": "Take a photo of me now.",
+              "noteVi": "Nghe như ra lệnh."
+            },
+            {
+              "textEn": "Would you mind to take a photo?",
+              "noteVi": "Sai ngữ pháp: sau 'mind' phải dùng V-ing, không dùng 'to V'."
+            },
+            {
+              "textEn": "Jump the queue and hold my phone.",
+              "noteVi": "Không phù hợp ngữ cảnh và thiếu lịch sự."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Cấu trúc \"Sorry to bother you, would you mind + V-ing?\" (xin lỗi đã làm phiền, bạn có phiền... không?) là tuyệt chiêu giao tiếp lịch sự hàng đầu tại Anh.",
+          "ttsText": "Sorry to bother you, would you mind taking a quick photo of us?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_sorry_to_bother", "v_ld_would_you_mind"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s4_q2",
+          "type": "listening",
+          "level": "B1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Borough Market",
+            "lineEn": "Listen to how Charlotte handles someone trying to cut in line.",
+            "lineVi": "Nghe cách Charlotte nhắc nhở khéo léo khi có người chen hàng.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What did Charlotte politely tell the person?",
+          "promptVi": "Charlotte đã lịch sự nhắc người kia điều gì?",
+          "hintVi": "Nghe kỹ cụm 'back of the queue'.",
+          "audioScriptEn": "Oh, sorry, I think there's actually a queue forming here. Could I possibly ask you to join at the back, lovely? Cheers!",
+          "audioScriptVi": "Ồ, xin lỗi, tôi nghĩ mọi người đang xếp hàng ở đây ạ. Liệu tôi có thể nhờ bạn xếp ở phía cuối hàng được không? Cảm ơn nhiều nhé!",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "To leave the market immediately" },
+            { "textEn": "To join the back of the queue politely" },
+            { "textEn": "To buy bread for everyone in line" },
+            { "textEn": "To go to the Lost Property Office" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Văn hóa xếp hàng (queuing) cực kỳ thiêng liêng ở Anh! Ngay cả khi nhắc nhở người chen ngang, họ vẫn mở đầu bằng \"sorry\" và dùng \"Could I possibly...\" cực nhẹ nhàng.",
+          "ttsText": "Could I possibly ask you to join at the back of the queue? Cheers!",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_queue", "v_ld_could_i_possibly", "v_ld_cheers", "v_ld_lovely"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s4_q3",
+          "type": "cloze",
+          "level": "B1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Westminster Bridge",
+            "lineEn": "Everyone in London waits patiently in line for the bus.",
+            "lineVi": "Mọi người ở London đều kiên nhẫn xếp hàng chờ xe buýt.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Fill in the verb in '___ the queue' (chen hàng).",
+          "promptVi": "Điền động từ hoàn thành cụm Anh Anh mang nghĩa 'chen ngang hàng'.",
+          "hintVi": "Động từ có nghĩa là 'nhảy': ___ the queue.",
+          "sentenceWithBlank": "It's considered very rude in Britain to ___ the queue.",
+          "acceptedAnswers": ["jump", "skip", "cut"],
+          "explanationVi": "Ở Anh, cụm thành ngữ là \"jump the queue\" (chen hàng). Trong tiếng Anh Mỹ hay nói \"cut in line\".",
+          "ttsText": "It's considered very rude in Britain to jump the queue.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_jump_the_queue", "v_ld_queue"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s4_q4",
+          "type": "sentence_builder",
+          "level": "B1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Natural History Museum Entrance",
+            "lineEn": "You want to ask extra politely if you can step past someone in a crowded aisle.",
+            "lineVi": "Bạn muốn xin phép đi ngang qua ai đó ở lối đi đông người.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Build a polite request to pass by someone.",
+          "promptVi": "Ghép các từ thành câu xin phép đi nhờ qua lối hẹp.",
+          "hintVi": "Mở đầu bằng 'Excuse me, could I just...'.",
+          "tokens": ["Excuse", "me,", "could", "I", "just", "squeeze", "past?"],
+          "acceptedSentences": [
+            "Excuse me, could I just squeeze past?",
+            "Excuse me could I just squeeze past"
+          ],
+          "explanationVi": "\"Could I just squeeze past?\" (hoặc \"get past\") là câu người London dùng suốt ngày trên tàu Tube đông đúc và bảo tàng.",
+          "ttsText": "Excuse me, could I just squeeze past?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_excuse_me_getting_past"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s4_q5",
+          "type": "error_id",
+          "level": "B1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Tea Room in Kensington",
+            "lineEn": "Could I ask you to move your bag onto the spare chair?",
+            "lineVi": "Tôi có thể nhờ bạn đặt túi sang chiếc ghế trống bên cạnh không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect segment in this polite request.",
+          "promptVi": "Chạm vào phần dùng sai dạng động từ sau 'Would you mind'.",
+          "hintVi": "Sau 'Would you mind' luôn là danh động từ V-ing.",
+          "segments": ["Excuse me,", "would you mind", "to move", "your suitcase slightly?"],
+          "errorSegmentIndex": 2,
+          "correctionEn": "Excuse me, would you mind moving your suitcase slightly?",
+          "explanationVi": "Cấu trúc đúng là \"Would you mind + V-ing?\" (moving), tuyệt đối không dùng \"to move\". Trả lời \"Not at all\" nghĩa là \"Tôi không phiền đâu, cứ tự nhiên\".",
+          "ttsText": "Excuse me, would you mind moving your suitcase slightly?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_would_you_mind"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ld_s4_q6",
+          "type": "mcq",
+          "level": "B1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Thames River Walk",
+            "lineEn": "Cheers for holding the door open for me! Have a lovely afternoon.",
+            "lineVi": "Cảm ơn bạn đã giữ cửa giúp nhé! Chúc bạn một buổi chiều tuyệt vời.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What does 'Cheers!' commonly mean in everyday British English?",
+          "promptVi": "Trong giao tiếp hàng ngày ở Anh, 'Cheers!' thường có nghĩa là gì?",
+          "hintVi": "Không chỉ dùng khi nâng ly chúc mừng đâu nhé!",
+          "options": [
+            { "textEn": "Thanks / Goodbye (friendly everyday use)", "noteVi": "Chính xác! Rất phổ biến trong đời sống." },
+            { "textEn": "Be careful of the train gap", "noteVi": "Đó là 'mind the gap'." },
+            { "textEn": "Please jump the queue", "noteVi": "Sai nghĩa." },
+            { "textEn": "I would like a refund", "noteVi": "Sai nghĩa." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Ở Anh và Úc, ngoài lúc cụng ly, \"Cheers!\" được dùng mỗi ngày thay cho \"Thanks!\" (cảm ơn) hoặc lời chào tạm biệt thân mật.",
+          "ttsText": "Cheers for holding the door open! Have a lovely afternoon.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_cheers", "v_ld_lovely"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ld_s4_q7",
+          "type": "speaking",
+          "level": "B1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Charlotte",
+            "npcRole": "London Local",
+            "npcAvatar": "traveler",
+            "location": "Big Ben Viewpoint",
+            "lineEn": "Do you need any help finding the right bus back to your hotel?",
+            "lineVi": "Bạn có cần giúp tìm tuyến xe buýt đúng để về khách sạn không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Politely ask if Charlotte could possibly show you the nearest Tube station.",
+          "promptVi": "Hỏi cực kỳ lịch sự kiểu Anh xem Charlotte có thể chỉ ga tàu điện ngầm gần nhất không.",
+          "hintVi": "Đọc rõ 'could you possibly', 'nearest', và 'station'.",
+          "targetSpeechEn": "Sorry to bother you, could you possibly point me to the nearest station?",
+          "acceptedTranscripts": [
+            "Sorry to bother you could you possibly point me to the nearest station",
+            "Excuse me could you possibly show me the nearest station",
+            "Could you possibly tell me where the nearest station is"
+          ],
+          "expectedKeywords": ["possibly", "nearest", "station"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "Sorry to bother you, could you possibly point me to the nearest station?" },
+              { "textEn": "I'm afraid the zip on this jumper is faulty." },
+              { "textEn": "We'd like a bottle of still water please." },
+              { "textEn": "Please do not jump the queue." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Xuất sắc! Bạn đã chinh phục London (B1). Cụm \"Sorry to bother you, could you possibly...\" thể hiện đỉnh cao phép lịch sự trong giao tiếp Anh Quốc.",
+          "ttsText": "Sorry to bother you, could you possibly point me to the nearest station?",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ld_sorry_to_bother", "v_ld_could_i_possibly", "v_ld_underground"],
+          "rewardCoins": 25
+        }
+      ]
+    }
+  ],
+  "vocabBank": [
+    {
+      "id": "v_ld_book_a_table",
+      "term": "book a table",
+      "ipa": "/bʊk ə ˈteɪbəl/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "đặt bàn trước (ở nhà hàng)",
+      "exampleEn": "I'd like to book a table for four at seven o'clock.",
+      "exampleVi": "Tôi muốn đặt một bàn cho 4 người lúc 7 giờ.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant"]
+    },
+    {
+      "id": "v_ld_allergic_to",
+      "term": "allergic to",
+      "ipa": "/əˈlɜːdʒɪk tuː/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "bị dị ứng với",
+      "exampleEn": "My sister is allergic to shellfish and peanuts.",
+      "exampleVi": "Chị gái tôi bị dị ứng với hải sản có vỏ và đậu phộng.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "health"]
+    },
+    {
+      "id": "v_ld_dairy_free",
+      "term": "dairy-free",
+      "ipa": "/ˈdeəri friː/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "không chứa sữa và chế phẩm từ sữa",
+      "exampleEn": "Do you have any dairy-free desserts on the menu?",
+      "exampleVi": "Thực đơn có món tráng miệng nào không chứa sữa không?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_ld_gluten_free",
+      "term": "gluten-free",
+      "ipa": "/ˈɡluːtən friː/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "không chứa gluten",
+      "exampleEn": "They offer freshly baked gluten-free bread upon request.",
+      "exampleVi": "Họ có phục vụ bánh mì không gluten mới nướng khi yêu cầu.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_ld_set_menu",
+      "term": "set menu",
+      "ipa": "/set ˈmenjuː/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thực đơn trọn gói cố định giá",
+      "exampleEn": "The lunchtime set menu is great value in Soho.",
+      "exampleVi": "Thực đơn set bữa trưa ở khu Soho rất đáng tiền.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant"]
+    },
+    {
+      "id": "v_ld_service_charge",
+      "term": "service charge",
+      "ipa": "/ˈsɜːvɪs tʃɑːdʒ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phí phục vụ (thường cộng sẵn trong hóa đơn Anh)",
+      "exampleEn": "A 12.5% service charge is added to most London restaurant bills.",
+      "exampleVi": "Phí phục vụ 12,5% được cộng vào hầu hết hóa đơn nhà hàng London.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "money"]
+    },
+    {
+      "id": "v_ld_still_water",
+      "term": "still water",
+      "ipa": "/stɪl ˈwɔːtə/",
+      "partOfSpeech": "noun",
+      "meaningVi": "nước lọc không ga",
+      "exampleEn": "Could we have a jug of still water, please?",
+      "exampleVi": "Cho chúng tôi xin một bình nước lọc không ga nhé.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "food"]
+    },
+    {
+      "id": "v_ld_bill",
+      "term": "the bill",
+      "ipa": "/ðə bɪl/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hóa đơn thanh toán (Anh Anh; Mỹ gọi 'the check')",
+      "exampleEn": "Whenever you're ready, could we have the bill please?",
+      "exampleVi": "Lúc nào tiện, cho chúng tôi xin hóa đơn nhé.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["restaurant", "money"]
+    },
+    {
+      "id": "v_ld_exchange",
+      "term": "exchange",
+      "ipa": "/ɪksˈtʃeɪndʒ/",
+      "partOfSpeech": "verb",
+      "meaningVi": "đổi hàng sang mẫu/size khác",
+      "exampleEn": "Can I exchange this shirt for a medium?",
+      "exampleVi": "Tôi có thể đổi chiếc áo này sang cỡ M không?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_refund",
+      "term": "full refund",
+      "ipa": "/fʊl ˈriːfʌnd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hoàn tiền toàn bộ 100%",
+      "exampleEn": "Customers are entitled to a full refund for faulty goods.",
+      "exampleVi": "Khách hàng có quyền được hoàn tiền toàn bộ đối với hàng lỗi.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping", "money"]
+    },
+    {
+      "id": "v_ld_faulty",
+      "term": "faulty",
+      "ipa": "/ˈfɔːlti/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "bị lỗi kỹ thuật / bị hỏng từ nhà sản xuất",
+      "exampleEn": "The zip on this bag is faulty, so I brought it back.",
+      "exampleVi": "Khóa kéo trên chiếc túi này bị lỗi nên tôi mang trả lại.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_proof_of_purchase",
+      "term": "proof of purchase",
+      "ipa": "/pruːf əv ˈpɜːtʃəs/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "bằng chứng mua hàng (hóa đơn/sao kê)",
+      "exampleEn": "Please bring proof of purchase when returning any item.",
+      "exampleVi": "Vui lòng mang theo bằng chứng mua hàng khi đổi trả.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_within_days",
+      "term": "within 28 days",
+      "ipa": "/wɪˈðɪn ˈtwenti eɪt deɪz/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "trong vòng 28 ngày",
+      "exampleEn": "You may return unworn clothes within 28 days.",
+      "exampleVi": "Bạn có thể trả quần áo chưa mặc trong vòng 28 ngày.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_label",
+      "term": "original label",
+      "ipa": "/əˈrɪdʒənəl ˈleɪbəl/",
+      "partOfSpeech": "noun",
+      "meaningVi": "nhãn mác gốc của sản phẩm",
+      "exampleEn": "Keep the original label attached until you're sure it fits.",
+      "exampleVi": "Hãy giữ nguyên nhãn mác gốc cho tới khi bạn chắc là mặc vừa.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_size_up",
+      "term": "a size up",
+      "ipa": "/ə saɪz ʌp/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "lớn hơn một cỡ",
+      "exampleEn": "These boots feel snug — could I try a size up?",
+      "exampleVi": "Đôi bốt này hơi chật — tôi thử cỡ lớn hơn một size nhé?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["shopping"]
+    },
+    {
+      "id": "v_ld_underground",
+      "term": "the Underground / Tube",
+      "ipa": "/ði ˈʌndəɡraʊnd / tjuːb/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hệ thống tàu điện ngầm London",
+      "exampleEn": "Taking the Underground is the fastest way across central London.",
+      "exampleVi": "Đi tàu điện ngầm là cách nhanh nhất để đi xuyên trung tâm London.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit", "london"]
+    },
+    {
+      "id": "v_ld_lost_property",
+      "term": "Lost Property Office",
+      "ipa": "/lɒst ˈprɒpəti ˈɒfɪs/",
+      "partOfSpeech": "noun",
+      "meaningVi": "văn phòng tiếp nhận đồ thất lạc",
+      "exampleEn": "Check at the Lost Property Office if you forget a bag on the Tube.",
+      "exampleVi": "Hãy kiểm tra ở văn phòng đồ thất lạc nếu bạn quên túi trên tàu.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit", "london"]
+    },
+    {
+      "id": "v_ld_left_behind",
+      "term": "leave behind",
+      "ipa": "/liːv bɪˈhaɪnd/",
+      "partOfSpeech": "verb",
+      "meaningVi": "bỏ quên lại phía sau",
+      "exampleEn": "Oh no, I left my umbrella behind on the train!",
+      "exampleVi": "Ôi không, tôi bỏ quên chiếc ô trên tàu mất rồi!",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_ld_platform",
+      "term": "platform",
+      "ipa": "/ˈplætfɔːm/",
+      "partOfSpeech": "noun",
+      "meaningVi": "sân ga / ke ga",
+      "exampleEn": "Our train departs from Platform 4 in three minutes.",
+      "exampleVi": "Tàu của chúng ta rời Sân ga số 4 trong ba phút nữa.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_ld_carriage",
+      "term": "carriage",
+      "ipa": "/ˈkærɪdʒ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "toa tàu (Anh Anh)",
+      "exampleEn": "I was sitting in the front carriage near the doors.",
+      "exampleVi": "Tôi đã ngồi ở toa đầu tiên ngay gần cửa.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit"]
+    },
+    {
+      "id": "v_ld_oyster_card",
+      "term": "Oyster card",
+      "ipa": "/ˈɔɪstə kɑːd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thẻ giao thông công cộng London",
+      "exampleEn": "An Oyster card offers cheaper fares on buses and trains.",
+      "exampleVi": "Thẻ Oyster giúp giá vé xe buýt và tàu điện rẻ hơn.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit", "london"]
+    },
+    {
+      "id": "v_ld_mind_the_gap",
+      "term": "Mind the gap",
+      "ipa": "/maɪnd ðə ɡæp/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Chú ý khe hở giữa tàu và sân ga",
+      "exampleEn": "Every visitor remembers hearing 'Mind the gap' in London.",
+      "exampleVi": "Mọi du khách đều nhớ câu thông báo 'Mind the gap' ở London.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["transit", "london"]
+    },
+    {
+      "id": "v_ld_could_i_possibly",
+      "term": "Could I possibly...?",
+      "ipa": "/kʊd aɪ ˈpɒsəbli/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Liệu tôi có thể... được không? (siêu lịch sự kiểu Anh)",
+      "exampleEn": "Could I possibly ask you to repeat the platform number?",
+      "exampleVi": "Liệu tôi có thể nhờ bạn nhắc lại số sân ga được không ạ?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["pragmatics", "london"]
+    },
+    {
+      "id": "v_ld_would_you_mind",
+      "term": "Would you mind + V-ing?",
+      "ipa": "/wʊd juː maɪnd/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Bạn có phiền... không? (cấu trúc nhờ vả lịch sự)",
+      "exampleEn": "Would you mind taking a quick picture for us?",
+      "exampleVi": "Bạn có phiền chụp giúp tụi mình một tấm hình không?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["pragmatics", "grammar"]
+    },
+    {
+      "id": "v_ld_queue",
+      "term": "queue",
+      "ipa": "/kjuː/",
+      "partOfSpeech": "noun",
+      "meaningVi": "hàng người xếp chờ",
+      "exampleEn": "Is this the end of the queue for museum tickets?",
+      "exampleVi": "Đây có phải cuối hàng xếp chờ mua vé bảo tàng không?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["culture", "london"]
+    },
+    {
+      "id": "v_ld_jump_the_queue",
+      "term": "jump the queue",
+      "ipa": "/dʒʌmp ðə kjuː/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "chen ngang hàng",
+      "exampleEn": "Please don't jump the queue — everyone has been waiting.",
+      "exampleVi": "Vui lòng đừng chen hàng — ai cũng đã chờ đợi cả.",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["culture", "london"]
+    },
+    {
+      "id": "v_ld_cheers",
+      "term": "Cheers!",
+      "ipa": "/tʃɪəz/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Cảm ơn! / Tạm biệt! (cũng dùng khi nâng ly)",
+      "exampleEn": "Cheers for the directions, that really helped!",
+      "exampleVi": "Cảm ơn bạn đã chỉ đường, giúp ích lắm luôn!",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["slang", "social"]
+    },
+    {
+      "id": "v_ld_sorry_to_bother",
+      "term": "Sorry to bother you",
+      "ipa": "/ˈsɒri tə ˈbɒðə juː/",
+      "partOfSpeech": "expression",
+      "meaningVi": "Xin lỗi đã làm phiền bạn",
+      "exampleEn": "Sorry to bother you, is this seat taken?",
+      "exampleVi": "Xin lỗi đã làm phiền, ghế này có ai ngồi chưa ạ?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["pragmatics"]
+    },
+    {
+      "id": "v_ld_excuse_me_getting_past",
+      "term": "squeeze past",
+      "ipa": "/skwiːz pɑːst/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "lách qua / đi nhờ qua chỗ hẹp",
+      "exampleEn": "Excuse me, could I just squeeze past to get off the train?",
+      "exampleVi": "Xin lỗi, cho tôi lách qua một chút để xuống tàu nhé?",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["pragmatics", "transit"]
+    },
+    {
+      "id": "v_ld_lovely",
+      "term": "lovely",
+      "ipa": "/ˈlʌvli/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "tuyệt vời / dễ thương (từ yêu thích kiểu Anh)",
+      "exampleEn": "That's lovely, thank you so much!",
+      "exampleVi": "Tuyệt quá, cảm ơn bạn rất nhiều!",
+      "level": "B1",
+      "cityId": "london",
+      "tags": ["social", "london"]
+    }
+  ]
+}

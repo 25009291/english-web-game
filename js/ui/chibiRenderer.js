@@ -868,6 +868,28 @@ function buildHatLayer(hatId) {
     return g;
   }
 
+  if (hatId === 'hat_london_bowler') {
+    g.appendChild(svgEl('path', {
+      d: 'M60 46 Q62 16 100 16 Q138 16 140 46 Z',
+      fill: '#1E293B',
+    }));
+    g.appendChild(svgEl('rect', {
+      x: 61,
+      y: 41,
+      width: 78,
+      height: 5,
+      fill: '#3B82F6',
+    }));
+    g.appendChild(svgEl('ellipse', {
+      cx: 100,
+      cy: 47,
+      rx: 48,
+      ry: 6.5,
+      fill: '#0F172A',
+    }));
+    return g;
+  }
+
   return g;
 }
 
@@ -1050,6 +1072,25 @@ function buildAccessoryLayer(accessoryId) {
       stroke: '#94A3B8',
       'stroke-width': '1.6',
       'stroke-linecap': 'round',
+    }));
+    return g;
+  }
+
+  if (accessoryId === 'acc_red_umbrella') {
+    // Umbrella shaft & handle
+    g.appendChild(svgEl('path', {
+      d: 'M152 104 L144 166 Q142 174 134 170',
+      fill: 'none',
+      stroke: '#78350F',
+      'stroke-width': '3.5',
+      'stroke-linecap': 'round',
+    }));
+    // Umbrella canopy
+    g.appendChild(svgEl('path', {
+      d: 'M120 108 Q152 72 184 108 Q168 102 152 108 Q136 102 120 108 Z',
+      fill: '#DC2626',
+      stroke: '#991B1B',
+      'stroke-width': '1.5',
     }));
     return g;
   }
