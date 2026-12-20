@@ -262,9 +262,9 @@ try {
     # Complete Officer Tan (MCQ + Cloze) -> opens 3D gate!
     $gateCheck = Eval-Js @'
 (async () => {
-  // Step 1 MCQ: click "Sure, here you are."
-  const opt0 = document.querySelectorAll('.rpg-overlay .option-btn')[0];
-  opt0.click();
+  // Step 1 MCQ: click "Sure, here you are." (now at index 1)
+  const opt1 = document.querySelectorAll('.rpg-overlay .option-btn')[1];
+  opt1.click();
   await new Promise(r => setTimeout(r, 200));
   const nextBtn = Array.from(document.querySelectorAll('.rpg-overlay button')).find(b => b.textContent.includes('Câu tiếp theo'));
   nextBtn.click();
@@ -288,6 +288,34 @@ try {
 })()
 '@
     Write-Host "Gate Check: $($gateCheck | ConvertTo-Json -Compress)" -ForegroundColor Green
+
+    # Regression check: MRT Priya sentence_builder tokens must be shuffled (never pre-solved)
+    $shuffleCheck = Eval-Js @'
+(async () => {
+  window.__chibi3d.switchToZone('sg_zone_mrt');
+  await new Promise(r => setTimeout(r, 350));
+  window.__chibi3d.interactById('npc_mrt_priya');
+  await new Promise(r => setTimeout(r, 350));
+  const poolBtns = Array.from(document.querySelectorAll('.rpg-overlay .token-pool button'));
+  const shownOrder = poolBtns.map(b => b.textContent.trim());
+  const target = ['How', 'do', 'I', 'get', 'to', 'Marina', 'Bay?'];
+  const isShuffled = shownOrder.length === 7 && shownOrder.join(' ') !== target.join(' ');
+  for (const word of target) {
+    const btn = Array.from(document.querySelectorAll('.rpg-overlay .token-pool button')).find(b => b.textContent.trim() === word);
+    if (btn) btn.click();
+    await new Promise(r => setTimeout(r, 40));
+  }
+  const checkBtn = Array.from(document.querySelectorAll('.rpg-overlay button')).find(b => b.textContent.includes('Kiểm tra câu'));
+  if (checkBtn) checkBtn.click();
+  await new Promise(r => setTimeout(r, 150));
+  const isOk = Boolean(document.querySelector('.rpg-feedback-box.ok'));
+  const closeBtn = Array.from(document.querySelectorAll('.rpg-overlay button[aria-label="Đóng hội thoại"]'))[0];
+  if (closeBtn) closeBtn.click();
+  await new Promise(r => setTimeout(r, 150));
+  return { count: shownOrder.length, shownOrder: shownOrder.join(' '), isShuffled, solvedOk: isOk };
+})()
+'@
+    Write-Host "Shuffle Check: $($shuffleCheck | ConvertTo-Json -Compress)" -ForegroundColor Green
 
     # Switch to Zone 3 Hotel & Merlion + Dark mode shot
     $zoneCheck = Eval-Js @'
@@ -422,7 +450,7 @@ try {
     foreach ($e in $split800.issues) { Write-Host "  [OVERLAP-800] $e" -ForegroundColor Red }
     foreach ($e in $desk980.issues) { Write-Host "  [OVERLAP-980] $e" -ForegroundColor Red }
 
-    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or $split800.overflowX -or $desk980.overflowX -or $split800.issues.Count -gt 0 -or $desk980.issues.Count -gt 0 -or -not $gateCheck.gateUnlocked -or $flowCheck.telexDrift -gt 0 -or $flowCheck.blurDrift -gt 0) {
+    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or $split800.overflowX -or $desk980.overflowX -or $split800.issues.Count -gt 0 -or $desk980.issues.Count -gt 0 -or -not $gateCheck.gateUnlocked -or $flowCheck.telexDrift -gt 0 -or $flowCheck.blurDrift -gt 0 -or -not $shuffleCheck.isShuffled -or -not $shuffleCheck.solvedOk) {
         exit 1
     }
     Write-Host "ALL 3D QA SMOKE CHECKS PASSED!" -ForegroundColor Green

@@ -30,6 +30,30 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+function buildShuffledIndices(tokens) {
+  const n = tokens.length;
+  const order = Array.from({ length: n }, (_, i) => i);
+  if (n <= 1) return order;
+
+  for (let i = n - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+
+  const originalJoined = tokens.join(' ');
+  const isStillSolved = () =>
+    order.every((v, i) => v === i) || order.map((i) => tokens[i]).join(' ') === originalJoined;
+
+  if (isStillSolved()) {
+    if (tokens[0] !== tokens[1]) {
+      [order[0], order[1]] = [order[1], order[0]];
+    } else {
+      order.push(order.shift());
+    }
+  }
+  return order;
+}
+
 function getWorldState(store) {
   const save = store.getState().save;
   return save.world3d || createDefaultWorld3dState();
@@ -575,8 +599,13 @@ export function renderExplore3dView(container, ctx) {
         }));
       }
     } else if (effectiveMode === 'sentence_builder') {
+      const tokens = q.tokens || [];
+      const orderKey = `${q.id || 'sb'}:${activeOverlay.retryCount || 0}`;
+      if (activeOverlay.tokenOrderKey !== orderKey || !Array.isArray(activeOverlay.tokenOrder)) {
+        activeOverlay.tokenOrderKey = orderKey;
+        activeOverlay.tokenOrder = buildShuffledIndices(tokens);
+      }
       const picked = activeOverlay.tokensPicked || [];
-      const avail = (q.tokens || []).filter((_, i) => !picked.includes(i));
       box.appendChild(el('div', {
         style: {
           minHeight: '44px',
@@ -593,7 +622,7 @@ export function renderExplore3dView(container, ctx) {
               type: 'button',
               className: 'btn btn-primary btn-sm',
               disabled: locked,
-              textContent: q.tokens[origIdx],
+              textContent: tokens[origIdx],
               onClick: () => {
                 activeOverlay.tokensPicked.splice(pos, 1);
                 renderOverlay();
@@ -602,21 +631,20 @@ export function renderExplore3dView(container, ctx) {
           )
         : [el('span', { style: { fontSize: '0.82rem', color: 'var(--text-muted)' }, textContent: 'Chạm các từ bên dưới để ghép câu...' })]
       ));
-      const poolRow = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } });
-      (q.tokens || []).forEach((tok, idx) => {
-        if (picked.includes(idx)) return;
+      const poolRow = el('div', { className: 'token-pool', style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } });
+      activeOverlay.tokenOrder.forEach((origIdx) => {
+        if (picked.includes(origIdx)) return;
         poolRow.appendChild(el('button', {
           type: 'button',
           className: 'btn btn-secondary btn-sm',
           disabled: locked,
-          textContent: tok,
+          textContent: tokens[origIdx],
           onClick: () => {
-            activeOverlay.tokensPicked.push(idx);
+            activeOverlay.tokensPicked.push(origIdx);
             renderOverlay();
           },
         }));
       });
-      void avail;
       box.appendChild(poolRow);
       if (!locked) {
         box.appendChild(el('button', {
@@ -624,7 +652,7 @@ export function renderExplore3dView(container, ctx) {
           className: 'btn btn-primary btn-sm',
           disabled: picked.length === 0,
           textContent: 'Kiểm tra câu',
-          onClick: () => handleSubmit({ tokens: picked.map((i) => q.tokens[i]) }),
+          onClick: () => handleSubmit({ tokens: picked.map((i) => tokens[i]) }),
         }));
       }
     } else if (effectiveMode === 'error_id') {
@@ -664,6 +692,8 @@ export function renderExplore3dView(container, ctx) {
                 activeOverlay.selectedIdx = null;
                 activeOverlay.clozeText = '';
                 activeOverlay.tokensPicked = [];
+                activeOverlay.retryCount = (activeOverlay.retryCount || 0) + 1;
+                activeOverlay.tokenOrder = null;
                 activeOverlay.segIdx = null;
                 renderOverlay();
               },
@@ -683,6 +713,9 @@ export function renderExplore3dView(container, ctx) {
                   activeOverlay.selectedIdx = null;
                   activeOverlay.clozeText = '';
                   activeOverlay.tokensPicked = [];
+                  activeOverlay.tokenOrder = null;
+                  activeOverlay.tokenOrderKey = '';
+                  activeOverlay.retryCount = 0;
                   activeOverlay.segIdx = null;
                   activeOverlay.transcript = '';
                   activeOverlay.feedback = null;
@@ -791,12 +824,12 @@ export function renderExplore3dView(container, ctx) {
               promptEn: 'Choose the most natural reply to wrap up dinner.',
               promptVi: 'Chọn câu đáp tự nhiên nhất khi ăn xong tại hawker centre.',
               options: [
-                { textEn: 'No worries! Shall we pay by card and head to the Merlion?' },
                 { textEn: 'My arrival card is at Belt 3.' },
                 { textEn: 'Fine 500 dollars for chicken rice!' },
+                { textEn: 'No worries! Shall we pay by card and head to the Merlion?' },
                 { textEn: 'Go straight and turn to left.' },
               ],
-              correctIndex: 0,
+              correctIndex: 2,
               explanationVi: 'Chúc mừng bạn! Bạn đã sử dụng tiếng Anh thực tế xuyên suốt Sân bay Changi → Ga MRT → Khách sạn Marina → Khu ẩm thực Lau Pa Sat!',
               ttsText: 'No worries! Shall we pay by card and head to the Merlion?',
               vocabIds: ['v_sg_pay_by_card', 'v_sg_the_bill'],
