@@ -348,6 +348,47 @@ function buildOutfitLayer(outfitId) {
     return g;
   }
 
+  if (outfitId === 'outfit_nyc_jacket') {
+    // Varsity jacket body (purple) + white sleeves
+    g.appendChild(svgEl('path', {
+      d: 'M65 122 Q100 115 135 122 L138 167 Q100 173 62 167 Z',
+      fill: '#7C3AED',
+      stroke: '#5B21B6',
+      'stroke-width': '1.5',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M68 124 Q54 136 59 153',
+      fill: 'none',
+      stroke: '#F8FAFC',
+      'stroke-width': '14',
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(svgEl('path', {
+      d: 'M132 124 Q146 136 141 153',
+      fill: 'none',
+      stroke: '#F8FAFC',
+      'stroke-width': '14',
+      'stroke-linecap': 'round',
+    }));
+    // Snap buttons & varsity "NY" emblem
+    g.appendChild(svgEl('line', {
+      x1: 100, y1: 120, x2: 100, y2: 168,
+      stroke: '#DDD6FE',
+      'stroke-width': '2.5',
+    }));
+    const nyText = svgEl('text', {
+      x: 82,
+      y: 145,
+      'text-anchor': 'middle',
+      'font-size': '12',
+      'font-weight': '800',
+      fill: '#FDE047',
+    });
+    nyText.textContent = 'NY';
+    g.appendChild(nyText);
+    return g;
+  }
+
   // Default: outfit_traveler_tee (also fallback if null)
   g.appendChild(svgEl('path', {
     d: 'M68 122 Q100 115 132 122 L134 166 Q100 172 66 166 Z',
@@ -886,6 +927,28 @@ function buildHatLayer(hatId) {
       rx: 48,
       ry: 6.5,
       fill: '#0F172A',
+    }));
+    return g;
+  }
+
+  if (hatId === 'hat_nyc_beanie') {
+    g.appendChild(svgEl('path', {
+      d: 'M57 49 Q60 18 100 18 Q140 18 143 49 Z',
+      fill: '#8B5CF6',
+    }));
+    g.appendChild(svgEl('rect', {
+      x: 55,
+      y: 41,
+      width: 90,
+      height: 11,
+      rx: 5,
+      fill: '#6D28D9',
+    }));
+    g.appendChild(svgEl('circle', {
+      cx: 100,
+      cy: 15,
+      r: 7,
+      fill: '#A78BFA',
     }));
     return g;
   }

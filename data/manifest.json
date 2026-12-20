@@ -77,9 +77,9 @@
       "stampNameVi": "Dấu Nữ thần Tự do New York",
       "taglineVi": "Xử lý hủy chuyến bay, mua thuốc, khiếu nại dịch vụ & kết nối sự kiện",
       "stageCount": 4,
-      "available": false,
-      "comingSoon": true,
-      "dataPath": null,
+      "available": true,
+      "comingSoon": false,
+      "dataPath": "./data/cities/new-york.json",
       "unlockRequirement": {
         "previousCityId": "london",
         "minCompletedStages": 3

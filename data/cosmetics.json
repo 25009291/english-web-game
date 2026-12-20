@@ -162,6 +162,24 @@
       "cityOrigin": "london",
       "priceCoins": 135,
       "svgLayerId": "acc_red_umbrella"
+    },
+    {
+      "id": "hat_nyc_beanie",
+      "slot": "hat",
+      "nameVi": "Mũ Len Beanie New York",
+      "descriptionVi": "Mũ len tím cá tính giữ ấm khi dạo bước giữa gió đông Manhattan.",
+      "cityOrigin": "new-york",
+      "priceCoins": 175,
+      "svgLayerId": "hat_nyc_beanie"
+    },
+    {
+      "id": "outfit_nyc_jacket",
+      "slot": "outfit",
+      "nameVi": "Áo khoác Varsity Manhattan",
+      "descriptionVi": "Áo khoác bóng chày phối màu tím trắng năng động chuẩn phong cách New York.",
+      "cityOrigin": "new-york",
+      "priceCoins": 215,
+      "svgLayerId": "outfit_nyc_jacket"
     }
   ]
 }

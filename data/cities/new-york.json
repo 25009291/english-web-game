@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "new-york",
+  "order": 4,
+  "nameEn": "New York",
+  "nameVi": "New York",
+  "countryEn": "United States",
+  "level": "B2",
+  "accentColor": "#8B5CF6",
+  "defaultTtsLang": "en-US",
+  "stampId": "stamp_us_liberty",
+  "unlockRequirement": {
+    "previousCityId": "london",
+    "minCompletedStages": 3
+  },
+  "stages": [
+    {
+      "id": "ny_stage_1",
+      "order": 1,
+      "titleVi": "Xử lý chuyến bay bị hủy tại JFK",
+      "titleEn": "Handling a Cancelled Flight at JFK",
+      "descriptionVi": "Đặt lại chuyến bay mới, hỏi suất khách sạn/phiếu ăn và bảo vệ quyền lợi hành khách khi lỡ chuyến nối.",
+      "sceneTheme": "airport",
+      "level": "B2",
+      "isBossStage": false,
+      "rewardCoins": 65,
+      "questions": [
+        {
+          "id": "ny_s1_q1",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Airport Terminal 4",
+            "lineEn": "We apologize, folks — Flight 412 has been cancelled due to severe weather. Please line up at the service desk.",
+            "lineVi": "Chúng tôi xin lỗi quý khách — chuyến bay 412 đã bị hủy do thời tiết xấu. Vui lòng xếp hàng tại quầy dịch vụ.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "You have a tight connecting flight in Chicago. What is the most effective way to ask for help?",
+          "promptVi": "Bạn có chuyến nối chuyến rất gấp ở Chicago. Đâu là cách trình bày hiệu quả và chuyên nghiệp nhất?",
+          "hintVi": "Nêu rõ vấn đề chuyến nối và yêu cầu 'rebook' (đặt lại chuyến).",
+          "options": [
+            {
+              "textEn": "My flight was cancelled and I'll miss my connecting flight. Could you rebook me on the next available option?",
+              "noteVi": "Bình tĩnh, rõ ràng và nêu đúng hành động bạn cần ('rebook')."
+            },
+            {
+              "textEn": "This airport is awful! Fix the weather immediately!",
+              "noteVi": "Nóng giận vô ích, không giải quyết được việc."
+            },
+            {
+              "textEn": "I want to buy a new luggage suitcase now.",
+              "noteVi": "Lạc đề hoàn toàn."
+            },
+            {
+              "textEn": "Could I cancel my passport and stay at Terminal 4?",
+              "noteVi": "Không hợp lý."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Khi sự cố hàng không xảy ra, hãy giữ bình tĩnh và nêu ngay mục tiêu cụ thể: \"Could you rebook me on the next available option?\" (đặt lại cho tôi chuyến sớm nhất còn chỗ). Nhân viên quầy sẽ ưu tiên hỗ trợ người giao tiếp rõ ràng.",
+          "culturalTipVi": "Ở Mỹ, dùng cụm \"line up\" / \"wait in line\" thay cho \"queue\" của Anh.",
+          "ttsText": "My flight was cancelled and I'll miss my connecting flight. Could you rebook me on the next available option?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_cancelled", "v_ny_connecting_flight", "v_ny_rebook"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s1_q2",
+          "type": "listening",
+          "level": "B2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Customer Service Desk",
+            "lineEn": "Listen to the alternative flight offer from the agent.",
+            "lineVi": "Nghe phương án chuyến bay thay thế từ nhân viên hãng hàng không.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What is the drawback of the 6:00 PM flight option?",
+          "promptVi": "Điểm bất lợi của chuyến bay thay thế lúc 6 giờ chiều là gì?",
+          "hintVi": "Nghe kỹ thông tin về thời gian 'layover' (quá cảnh).",
+          "audioScriptEn": "I can put you on standby for the four o'clock flight, or confirm you on the six PM departure with a three-hour layover in Boston. Since the delay exceeds four hours, I'll also email you a meal voucher.",
+          "audioScriptVi": "Tôi có thể xếp bạn vào danh sách chờ chuyến 4 giờ, hoặc xác nhận ghế chuyến 6 giờ chiều với 3 tiếng quá cảnh ở Boston. Vì chuyến bay bị trễ hơn 4 tiếng, tôi cũng sẽ gửi email phiếu ăn cho bạn.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "It costs an extra $500" },
+            { "textEn": "It has a three-hour layover in Boston" },
+            { "textEn": "It departs tomorrow morning without seats" },
+            { "textEn": "It offers no meal voucher despite delays" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Layover\" (hoặc \"stopover\") là thời gian chờ quá cảnh giữa hai chặng bay. \"Put you on standby\" nghĩa là xếp danh sách chờ nếu có khách hủy vé giờ chót.",
+          "ttsText": "I can confirm you on the six PM departure with a three-hour layover in Boston.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_standby", "v_ny_layover", "v_ny_voucher", "v_ny_delayed"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s1_q3",
+          "type": "cloze",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Customer Service Desk",
+            "lineEn": "Your overnight flight is now pushed to tomorrow at 7:00 AM.",
+            "lineVi": "Chuyến bay đêm của bạn bị đẩy sang 7 giờ sáng mai.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Fill in the word meaning financial reimbursement or payout for inconvenience.",
+          "promptVi": "Điền danh từ mang nghĩa 'tiền bồi thường'.",
+          "hintVi": "Bắt đầu bằng 'c', thường đi với 'eligible for ___'.",
+          "sentenceWithBlank": "Am I eligible for ___ or a hotel voucher for the overnight delay?",
+          "acceptedAnswers": ["compensation"],
+          "explanationVi": "\"Be eligible for compensation\" (đủ điều kiện nhận bồi thường) là cụm cực kỳ hữu ích khi làm việc với hãng bay hoặc bảo hiểm du lịch.",
+          "ttsText": "Am I eligible for compensation or a hotel voucher for the overnight delay?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_compensation", "v_ny_voucher"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s1_q4",
+          "type": "sentence_builder",
+          "level": "B2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Desk",
+            "lineEn": "You're asking if the airline can transfer your checked bags automatically to the new flight.",
+            "lineVi": "Bạn hỏi xem hành lý ký gửi có được chuyển thẳng sang chuyến bay mới không.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Build a clear indirect question about your luggage.",
+          "promptVi": "Sắp xếp các từ thành câu hỏi gián tiếp lịch sự về hành lý ký gửi.",
+          "hintVi": "Lưu ý trong câu hỏi gián tiếp sau 'if', trật tự là chủ ngữ + động từ ('my bags will...').",
+          "tokens": ["Could", "you", "confirm", "if", "my", "bags", "will", "transfer?"],
+          "acceptedSentences": [
+            "Could you confirm if my bags will transfer?",
+            "Could you confirm if my bags will transfer"
+          ],
+          "explanationVi": "Trong câu hỏi gián tiếp \"Could you confirm if + S + V...?\", không đảo \"will\" lên trước \"my bags\". Đây là điểm nâng cao B2 rất hay kiểm tra.",
+          "ttsText": "Could you confirm if my bags will transfer?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_rebook"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s1_q5",
+          "type": "error_id",
+          "level": "B2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Desk",
+            "lineEn": "Keep checking your airline app for gate updates.",
+            "lineVi": "Hãy liên tục kiểm tra ứng dụng hãng bay để xem cập nhật cổng ra tàu bay.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Tap the incorrect segment in this conditional sentence.",
+          "promptVi": "Chạm vào phần dùng sai cấu trúc câu điều kiện loại 1/2.",
+          "hintVi": "Trong mệnh đề 'unless/if', không dùng 'will' ngay sau liên từ 'if'.",
+          "segments": ["If the flight", "will be delayed", "again, please let me know", "right away."],
+          "errorSegmentIndex": 1,
+          "correctionEn": "If the flight is delayed again, please let me know right away.",
+          "explanationVi": "Trong mệnh đề điều kiện bắt đầu bằng \"If\", ta dùng thì hiện tại đơn (\"is delayed\"), không dùng \"will be delayed\".",
+          "ttsText": "If the flight is delayed again, please let me know right away.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_delayed"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s1_q6",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Airport",
+            "lineEn": "You can fly standby on the 4 PM departure, though a seat isn't guaranteed.",
+            "lineVi": "Bạn có thể đi theo diện chờ trên chuyến 4 giờ chiều, dù ghế ngồi chưa được đảm bảo chắc chắn.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What does 'flying standby' mean?",
+          "promptVi": "Cụm từ 'flying standby' có nghĩa là gì?",
+          "hintVi": "Chờ tới sát giờ bay xem có ghế trống nào không.",
+          "options": [
+            { "textEn": "Waiting at the gate for an unsold or cancelled seat", "noteVi": "Chính xác!" },
+            { "textEn": "Standing up inside the airplane cabin", "noteVi": "Không bao giờ có chuyện đứng trên máy bay thương mại." },
+            { "textEn": "Flying in first class for free automatically", "noteVi": "Không đúng." },
+            { "textEn": "Getting a full hotel package in Manhattan", "noteVi": "Không đúng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Standby\" là chế độ chờ ghế trống phút chót nếu hành khách khác bỏ chuyến hoặc đổi giờ. Rất phổ biến trong ngành hàng không Mỹ.",
+          "ttsText": "You can fly standby on the 4 PM departure.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_standby"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s1_q7",
+          "type": "speaking",
+          "level": "B2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Marcus",
+            "npcRole": "Airline Gate Agent",
+            "npcAvatar": "officer",
+            "location": "JFK Service Counter",
+            "lineEn": "How would you like to proceed with your disrupted itinerary?",
+            "lineVi": "Bạn muốn xử lý lịch trình bị gián đoạn của mình thế nào?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Ask to be rebooked on the earliest flight and ask if meal vouchers are provided.",
+          "promptVi": "Đề nghị được đặt lại chuyến sớm nhất và hỏi xem có được hỗ trợ phiếu ăn không.",
+          "hintVi": "Đọc rõ 'rebook', 'earliest', và 'meal voucher'.",
+          "targetSpeechEn": "Please rebook me on the earliest flight and provide a meal voucher if possible.",
+          "acceptedTranscripts": [
+            "Please rebook me on the earliest flight and provide a meal voucher if possible",
+            "Could you rebook me on the earliest flight and give me a meal voucher",
+            "Rebook me on the earliest flight with a meal voucher please"
+          ],
+          "expectedKeywords": ["rebook", "earliest", "voucher"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Please ___ me on the earliest flight and provide a meal voucher if possible.",
+            "acceptedAnswers": ["rebook", "book"]
+          },
+          "explanationVi": "Cực kỳ chuyên nghiệp! Kết hợp động từ hành động (\"rebook me\") với quyền lợi (\"meal voucher\") và đuôi mềm mỏng (\"if possible\") giúp tối đa khả năng được hỗ trợ nhanh.",
+          "ttsText": "Please rebook me on the earliest flight and provide a meal voucher if possible.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_rebook", "v_ny_voucher"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ny_stage_2",
+      "order": 2,
+      "titleVi": "Khám bệnh & Mua thuốc tại Manhattan",
+      "titleEn": "Pharmacy & Urgent Care in Manhattan",
+      "descriptionVi": "Mô tả triệu chứng cho dược sĩ, phân biệt thuốc kê đơn/không kê đơn, hỏi liều lượng và tác dụng phụ.",
+      "sceneTheme": "hospital",
+      "level": "B2",
+      "isBossStage": false,
+      "rewardCoins": 65,
+      "questions": [
+        {
+          "id": "ny_s2_q1",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "Hi! You can buy pain relievers over the counter, but stronger antibiotics require a prescription.",
+            "lineVi": "Chào bạn! Bạn có thể mua thuốc giảm đau không kê đơn, nhưng kháng sinh mạnh hơn cần có đơn bác sĩ.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What is the difference between 'over-the-counter' and 'prescription' medicine?",
+          "promptVi": "Sự khác nhau giữa thuốc 'over-the-counter' và 'prescription' là gì?",
+          "hintVi": "'Over-the-counter' (OTC) là loại bạn mua trực tiếp không cần giấy của bác sĩ.",
+          "options": [
+            { "textEn": "Over-the-counter needs no doctor's note; prescription requires one", "noteVi": "Chính xác!" },
+            { "textEn": "Prescription medicine is always free at pharmacies", "noteVi": "Sai — vẫn phải trả tiền hoặc dùng bảo hiểm." },
+            { "textEn": "Over-the-counter is only sold at airports", "noteVi": "Không đúng." },
+            { "textEn": "They mean the exact same thing", "noteVi": "Không đúng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Over-the-counter (OTC)\" là thuốc bán tự do không cần kê đơn (thuốc cảm, giảm đau nhẹ). \"Prescription medicine\" bắt buộc phải có đơn từ bác sĩ (\"doctor's prescription\").",
+          "ttsText": "You can buy pain relievers over the counter, but antibiotics require a prescription.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_over_the_counter", "v_ny_prescription", "v_ny_pharmacist"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s2_q2",
+          "type": "listening",
+          "level": "B2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "Listen carefully to the dosage and side effects instructions.",
+            "lineVi": "Nghe kỹ hướng dẫn về liều lượng và tác dụng phụ.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "How often should you take the tablets and what side effect might occur?",
+          "promptVi": "Bạn nên uống thuốc bao lâu một lần và có thể gặp tác dụng phụ nào?",
+          "hintVi": "Nghe kỹ số giờ cách nhau và từ 'drowsiness' (buồn ngủ).",
+          "audioScriptEn": "Take two tablets every six hours with food, and do not exceed eight tablets in twenty-four hours. A common side effect is mild drowsiness, so avoid driving right after taking it.",
+          "audioScriptVi": "Uống hai viên mỗi 6 giờ cùng với thức ăn, không quá 8 viên trong 24 giờ. Tác dụng phụ thường gặp là hơi buồn ngủ, vì vậy tránh lái xe ngay sau khi uống.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Two tablets every 6 hours; may cause mild drowsiness" },
+            { "textEn": "One tablet every 12 hours; causes high fever" },
+            { "textEn": "Four tablets on an empty stomach; boosts energy" },
+            { "textEn": "Eight tablets every 6 hours; no side effects" }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Cần phân biệt rõ \"dosage\" (liều lượng: 2 viên / 6 giờ) và \"side effects\" (tác dụng phụ: \"mild drowsiness\" — hơi buồn ngủ).",
+          "ttsText": "Take two tablets every six hours with food. A common side effect is mild drowsiness.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_dosage", "v_ny_side_effects"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s2_q3",
+          "type": "cloze",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "Before I recommend anything, could you describe how you're feeling?",
+            "lineVi": "Trước khi tôi gợi ý loại thuốc phù hợp, bạn có thể mô tả tình trạng của mình không?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Fill in the plural noun meaning signs of illness (triệu chứng).",
+          "promptVi": "Điền danh từ số nhiều mang nghĩa 'các triệu chứng'.",
+          "hintVi": "Bắt đầu bằng chữ 's': My ___ include a sore throat...",
+          "sentenceWithBlank": "My main ___ include a sore throat, a slight fever, and fatigue.",
+          "acceptedAnswers": ["symptoms"],
+          "explanationVi": "\"Symptoms\" (các triệu chứng) là từ khóa bắt buộc khi đi khám hoặc mua thuốc ở nước ngoài.",
+          "ttsText": "My main symptoms include a sore throat, a slight fever, and fatigue.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_symptoms"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s2_q4",
+          "type": "sentence_builder",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "You want to verify whether this medicine can interact badly with your allergy pills.",
+            "lineVi": "Bạn muốn hỏi xem loại thuốc này có tác dụng phụ nào đáng lưu ý không.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Arrange the words to ask about potential side effects.",
+          "promptVi": "Ghép các từ thành câu hỏi về tác dụng phụ cần lưu ý.",
+          "hintVi": "Bắt đầu bằng 'Are there any...'.",
+          "tokens": ["Are", "there", "any", "side", "effects", "I", "should", "know?"],
+          "acceptedSentences": [
+            "Are there any side effects I should know?",
+            "Are there any side effects I should know"
+          ],
+          "explanationVi": "\"Are there any side effects I should know about?\" là câu hỏi vô cùng cần thiết để bảo vệ sức khỏe khi dùng thuốc lạ ở nước ngoài.",
+          "ttsText": "Are there any side effects I should know?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_side_effects"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s2_q5",
+          "type": "error_id",
+          "level": "B2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "How long have you had these flu symptoms?",
+            "lineVi": "Bạn đã bị các triệu chứng cúm này bao lâu rồi?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Tap the incorrect segment in this answer.",
+          "promptVi": "Chạm vào phần chia sai thì khi nói một tình trạng kéo dài đến hiện tại.",
+          "hintVi": "Đi với 'since yesterday', phải dùng thì hiện tại hoàn thành ('have had').",
+          "segments": ["I have", "a bad headache", "since yesterday", "morning."],
+          "errorSegmentIndex": 0,
+          "correctionEn": "I have had a bad headache since yesterday morning.",
+          "explanationVi": "Khi có \"since + mốc thời gian\" hoặc \"for + khoảng thời gian\" kéo dài tới hiện tại, phải dùng thì hiện tại hoàn thành: \"I have had\" (hoặc \"I've had\").",
+          "ttsText": "I have had a bad headache since yesterday morning.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_symptoms"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s2_q6",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "Since your ankle is swollen, you should visit a walk-in urgent care clinic rather than the ER.",
+            "lineVi": "Vì mắt cá chân bạn bị sưng, bạn nên ghé phòng khám cấp cứu nhẹ thay vì phòng cấp cứu lớn.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "When do travelers in the US typically go to 'urgent care'?",
+          "promptVi": "Ở Mỹ, du khách thường đến phòng khám 'urgent care' trong trường hợp nào?",
+          "hintVi": "Dành cho vấn đề cần khám nhanh nhưng không đe dọa tính mạng.",
+          "options": [
+            { "textEn": "For non-life-threatening illnesses or minor injuries needing quick treatment", "noteVi": "Chính xác, tiết kiệm chi phí và thời gian chờ hơn ER rất nhiều!" },
+            { "textEn": "Only for buying souvenirs and sunscreen", "noteVi": "Không phải." },
+            { "textEn": "For renewing a boarding pass", "noteVi": "Không phải." },
+            { "textEn": "Only after booking 6 months in advance", "noteVi": "Urgent care nhận khách không cần hẹn trước (walk-in)." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Tại Mỹ, chi phí phòng cấp cứu bệnh viện (ER) cực kỳ đắt đỏ. Với các bệnh nhẹ/chấn thương nhỏ (sốt, bong gân, dị ứng nhẹ), hãy tìm \"urgent care clinic\"!",
+          "ttsText": "You should visit a walk-in urgent care clinic.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_urgent_care"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s2_q7",
+          "type": "speaking",
+          "level": "B2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Dr. Elena",
+            "npcRole": "Pharmacist",
+            "npcAvatar": "doctor",
+            "location": "Midtown Pharmacy, NYC",
+            "lineEn": "How can I assist you at the pharmacy counter today?",
+            "lineVi": "Hôm nay tôi có thể giúp gì cho bạn tại quầy thuốc ạ?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Ask for something over the counter for a sore throat and check the dosage.",
+          "promptVi": "Hỏi mua thuốc không kê đơn cho bệnh đau họng và hỏi liều dùng.",
+          "hintVi": "Đọc rõ 'over the counter', 'sore throat', và 'dosage'.",
+          "targetSpeechEn": "Do you have something over the counter for a sore throat, and what is the dosage?",
+          "acceptedTranscripts": [
+            "Do you have something over the counter for a sore throat and what is the dosage",
+            "I need something over the counter for a sore throat what's the dosage",
+            "Can I get over the counter medicine for a sore throat and dosage"
+          ],
+          "expectedKeywords": ["over the counter", "sore throat", "dosage"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "Do you have something over the counter for a sore throat, and what is the dosage?" },
+              { "textEn": "I would like to rebook my connecting flight to Boston." },
+              { "textEn": "Could we waive the late checkout fee please?" },
+              { "textEn": "Let's touch base on Friday morning." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Bạn vừa sử dụng chuẩn xác 3 thuật ngữ y tế thiết yếu khi du lịch Mỹ: \"over the counter\", \"sore throat\", và \"dosage\".",
+          "ttsText": "Do you have something over the counter for a sore throat, and what is the dosage?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_over_the_counter", "v_ny_dosage", "v_ny_symptoms"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ny_stage_3",
+      "order": 3,
+      "titleVi": "Thương lượng & Khiếu nại khách sạn",
+      "titleEn": "Hotel Negotiation & Complaints",
+      "descriptionVi": "Phản ánh tiếng ồn một cách khéo léo, đề nghị nâng hạng phòng, miễn phí phụ thu và xin trả phòng muộn.",
+      "sceneTheme": "hotel",
+      "level": "B2",
+      "isBossStage": false,
+      "rewardCoins": 70,
+      "questions": [
+        {
+          "id": "ny_s3_q1",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Times Square Hotel Lobby",
+            "lineEn": "Good morning! How was your first night with us?",
+            "lineVi": "Chào buổi sáng! Đêm đầu tiên của quý khách tại khách sạn thế nào ạ?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Street construction kept you awake all night. How do you raise this firmly yet politely?",
+          "promptVi": "Công trường bên ngoài ồn suốt đêm khiến bạn mất ngủ. Hãy khiếu nại một cách lịch sự nhưng rõ ràng.",
+          "hintVi": "Gợi ý giải pháp cụ thể ('quiet room on a higher floor') thay vì chỉ phàn nàn.",
+          "options": [
+            {
+              "textEn": "Unfortunately, the street noise kept me awake. Would it be possible to move to a quieter room on a higher floor?",
+              "noteVi": "Lịch sự, cụ thể và hướng tới giải pháp!"
+            },
+            {
+              "textEn": "Your hotel is a disaster! Close this street right now!",
+              "noteVi": "Quá căng thẳng và đòi hỏi bất khả thi."
+            },
+            {
+              "textEn": "Everything was wonderful, thank you for the quiet night.",
+              "noteVi": "Không giải quyết được vấn đề của bạn."
+            },
+            {
+              "textEn": "Where is the closest urgent care clinic?",
+              "noteVi": "Lạc đề."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Mở đầu bằng \"Unfortunately,...\" + nêu sự việc khách quan + đề xuất hướng xử lý (\"move to a quieter room on a higher floor\") là kỹ thuật thương lượng cực hiệu quả ở B2.",
+          "ttsText": "Unfortunately, the street noise kept me awake. Would it be possible to move to a quieter room on a higher floor?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_noise_complaint"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s3_q2",
+          "type": "listening",
+          "level": "B2",
+          "skill": "listening",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "Listen to the manager's recovery offer.",
+            "lineVi": "Nghe đề xuất đền bù dịch vụ từ quản lý lễ tân.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What two benefits does the hotel offer to make up for the noise?",
+          "promptVi": "Khách sạn đề xuất 2 quyền lợi nào để đền bù cho sự cố tiếng ồn?",
+          "hintVi": "Nghe kỹ các từ 'upgrade' và 'waive'.",
+          "audioScriptEn": "I truly apologize for the inconvenience. As a courtesy, we'd love to upgrade you to a park-view suite and waive the fee for late checkout until three PM tomorrow.",
+          "audioScriptVi": "Tôi thành thật xin lỗi vì sự bất tiện này. Như một sự tri ân thiện chí, chúng tôi rất muốn nâng hạng phòng cho bạn lên suite hướng công viên và miễn phí trả phòng muộn đến 3 giờ chiều mai.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "A free taxi and a flight voucher" },
+            { "textEn": "A suite upgrade and waived late checkout fee" },
+            { "textEn": "Extra housekeeping and paid parking" },
+            { "textEn": "Half off lunch next month" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Waive the fee\" nghĩa là miễn khoản phí đáng lẽ phải trả. \"As a courtesy\" nghĩa là thiện chí hỗ trợ/tặng thêm cho khách.",
+          "ttsText": "As a courtesy, we'd love to upgrade you to a park-view suite and waive the fee for late checkout.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_upgrade", "v_ny_waive_the_fee", "v_ny_late_checkout", "v_ny_courtesy"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s3_q3",
+          "type": "cloze",
+          "level": "B2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "Usually late checkout costs forty dollars, let me check with our system.",
+            "lineVi": "Thông thường trả phòng muộn mất phí 40 đô, để tôi kiểm tra hệ thống.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Fill in the verb meaning 'remove/cancel a fee' (miễn phí).",
+          "promptVi": "Điền động từ mang nghĩa 'miễn/bỏ qua một khoản phí'.",
+          "hintVi": "Đồng âm với từ 'wave' (vẫy tay), bắt đầu bằng 'w-a-i-...'.",
+          "sentenceWithBlank": "Since my check-in was delayed two hours, could you please ___ the late checkout fee?",
+          "acceptedAnswers": ["waive"],
+          "explanationVi": "Lưu ý chính tả B2 cực hay nhầm: \"waive\" (miễn phí, từ bỏ quyền) khác hoàn toàn với \"wave\" (vẫy tay, con sóng).",
+          "ttsText": "Could you please waive the late checkout fee?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_waive_the_fee", "v_ny_late_checkout"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s3_q4",
+          "type": "sentence_builder",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "Your towels weren't replaced and the room still feels dusty.",
+            "lineVi": "Phòng chưa được thay khăn mới nên bạn muốn nhờ bộ phận dọn phòng.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Arrange the words to politely ask for housekeeping service.",
+          "promptVi": "Ghép các từ thành câu nhờ cử nhân viên dọn phòng lên hỗ trợ.",
+          "hintVi": "Bắt đầu bằng 'Could you send...'.",
+          "tokens": ["Could", "you", "send", "housekeeping", "up", "this", "afternoon?"],
+          "acceptedSentences": [
+            "Could you send housekeeping up this afternoon?",
+            "Could you send housekeeping up this afternoon"
+          ],
+          "explanationVi": "\"Housekeeping\" là bộ phận buồng phòng/dọn phòng khách sạn. Cụm \"send housekeeping up\" rất tự nhiên khi gọi từ sảnh hoặc điện thoại nội bộ.",
+          "ttsText": "Could you send housekeeping up this afternoon?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_housekeeping"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s3_q5",
+          "type": "error_id",
+          "level": "B2",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "I need escalation for an unresolved billing issue.",
+            "lineVi": "Bạn cần trao đổi với người có thẩm quyền giải quyết hóa đơn.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Tap the incorrect segment in this polite escalation request.",
+          "promptVi": "Chạm vào phần dùng sai cấu trúc lịch sự trong câu yêu cầu gặp quản lý.",
+          "hintVi": "Sau 'I would appreciate it if...' dùng quá khứ giả định ('could') hoặc kiểm tra giới từ sau 'speak'.",
+          "segments": ["If possible,", "I'd like to", "speak the manager", "about this charge."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "If possible, I'd like to speak to the manager about this charge.",
+          "explanationVi": "Cần có giới từ \"to\" hoặc \"with\" sau động từ \"speak\": \"speak to the manager\" (không nói \"speak the manager\").",
+          "ttsText": "If possible, I'd like to speak to the manager about this charge.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_speak_to_manager"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s3_q6",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "We'll offer complimentary breakfast as a courtesy for the elevator outage.",
+            "lineVi": "Chúng tôi sẽ tặng bữa sáng miễn phí như một thiện chí vì sự cố thang máy.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What does 'complimentary ... as a courtesy' mean?",
+          "promptVi": "Cụm từ 'complimentary ... as a courtesy' có nghĩa là gì?",
+          "hintVi": "Khách sạn muốn làm hài lòng khách hàng sau sự cố.",
+          "options": [
+            { "textEn": "Provided free of charge as a polite goodwill gesture", "noteVi": "Chính xác!" },
+            { "textEn": "Added secretly to your credit card", "noteVi": "Sai nghĩa." },
+            { "textEn": "Only available for employees", "noteVi": "Sai nghĩa." },
+            { "textEn": "Cancelled until next year", "noteVi": "Sai nghĩa." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Complimentary\" (chú ý chữ 'i', khác 'complementary' là bổ sung) nghĩa là miễn phí/tặng kèm, đi rất hợp với \"as a courtesy\".",
+          "ttsText": "We'll offer complimentary breakfast as a courtesy.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_courtesy"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s3_q7",
+          "type": "speaking",
+          "level": "B2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Rachel",
+            "npcRole": "Front Desk Manager",
+            "npcAvatar": "receptionist",
+            "location": "Hotel Front Desk",
+            "lineEn": "Is there anything else I can arrange to make your stay more comfortable?",
+            "lineVi": "Tôi có thể sắp xếp thêm gì để kỳ nghỉ của bạn thoải mái hơn không?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Politely ask if it's possible to upgrade your room and waive the late checkout fee.",
+          "promptVi": "Hỏi khéo xem có thể nâng hạng phòng và miễn phí trả phòng muộn không.",
+          "hintVi": "Đọc rõ 'upgrade', 'waive', và 'late checkout'.",
+          "targetSpeechEn": "Would it be possible to upgrade my room or waive the late checkout fee?",
+          "acceptedTranscripts": [
+            "Would it be possible to upgrade my room or waive the late checkout fee",
+            "Could you upgrade my room and waive the late checkout fee",
+            "Is it possible to upgrade the room and waive late checkout"
+          ],
+          "expectedKeywords": ["upgrade", "waive", "late checkout"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "Would it be possible to upgrade my room or ___ the late checkout fee?",
+            "acceptedAnswers": ["waive"]
+          },
+          "explanationVi": "Cấu trúc thương lượng \"Would it be possible to...?\" cực kỳ mềm mỏng nhưng vẫn thể hiện rõ yêu cầu có lợi cho bạn.",
+          "ttsText": "Would it be possible to upgrade my room or waive the late checkout fee?",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_upgrade", "v_ny_waive_the_fee", "v_ny_late_checkout"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ny_stage_4",
+      "order": 4,
+      "titleVi": "Networking tại sự kiện quốc tế",
+      "titleEn": "Networking in Manhattan",
+      "descriptionVi": "Chặng Boss: Bắt chuyện tự nhiên, giới thiệu ngắn gọn (elevator pitch), giữ liên lạc công việc bằng cụm động từ chuẩn Mỹ.",
+      "sceneTheme": "conference",
+      "level": "B2",
+      "isBossStage": true,
+      "rewardCoins": 85,
+      "questions": [
+        {
+          "id": "ny_s4_q1",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Manhattan Tech Mixer",
+            "lineEn": "Hey there! Great turnout tonight. What brings you to the summit?",
+            "lineVi": "Chào bạn! Tối nay đông vui thật. Điều gì đưa bạn đến hội nghị này vậy?",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Deliver a natural, concise B2 networking introduction.",
+          "promptVi": "Chọn câu trả lời mở đầu tự nhiên và tạo ấn tượng tốt khi giao lưu tại sự kiện.",
+          "hintVi": "Một 'elevator pitch' tốt nêu rõ lĩnh vực bạn làm + lý do tham dự.",
+          "options": [
+            {
+              "textEn": "Hi! I'm in charge of mobile learning products back home, and I'm here to explore partnerships.",
+              "noteVi": "Ngắn gọn, tự tin, mở ra cơ hội trò chuyện tiếp."
+            },
+            {
+              "textEn": "I came because there was free food at the reception desk.",
+              "noteVi": "Thiếu chuyên nghiệp trong bối cảnh networking."
+            },
+            {
+              "textEn": "I cannot talk because I am sleeping in my hotel.",
+              "noteVi": "Không hợp lý."
+            },
+            {
+              "textEn": "Please waive my conference ticket fee right now.",
+              "noteVi": "Nhầm bối cảnh khiếu nại khách sạn."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Cụm \"be in charge of\" (phụ trách) giúp bạn giới thiệu vai trò công việc rõ ràng, kết hợp mục đích \"explore partnerships\" để dễ kết nối sâu hơn.",
+          "ttsText": "Hi! I'm in charge of mobile learning products back home, and I'm here to explore partnerships.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_in_charge_of", "v_ny_elevator_pitch"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s4_q2",
+          "type": "listening",
+          "level": "B2",
+          "skill": "listening",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Manhattan Tech Mixer",
+            "lineEn": "Listen to how David suggests continuing the conversation after the event.",
+            "lineVi": "Nghe cách David đề xuất giữ liên lạc và hợp tác sau sự kiện.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "When and how does David want to continue the discussion?",
+          "promptVi": "David muốn tiếp tục trao đổi vào lúc nào và bằng cách nào?",
+          "hintVi": "Nghe kỹ các cụm 'follow up', 'touch base', 'circle back'.",
+          "audioScriptEn": "That sounds like a great opportunity to collaborate. Let me grab your LinkedIn, and I'll follow up with an email next Monday so we can touch base and circle back on the timeline.",
+          "audioScriptVi": "Nghe thật sự là một cơ hội tuyệt vời để hợp tác. Cho mình xin LinkedIn của bạn nhé, thứ Hai tới mình sẽ gửi email nối tiếp để hai bên cập nhật và quay lại bàn về tiến độ.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "By calling tonight at midnight" },
+            { "textEn": "By emailing next Monday after connecting on LinkedIn" },
+            { "textEn": "By mailing a paper contract next year" },
+            { "textEn": "He doesn't want to collaborate" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "Ba cụm \"business English\" kinh điển của dân New York: \"follow up\" (theo dõi nối tiếp), \"touch base\" (cập nhật nhanh với nhau), và \"circle back\" (quay lại thảo luận chủ đề đó sau).",
+          "ttsText": "I'll follow up with an email next Monday so we can touch base and circle back on the timeline.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_collaborate", "v_ny_follow_up", "v_ny_touch_base", "v_ny_circle_back"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s4_q3",
+          "type": "cloze",
+          "level": "B2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Manhattan Rooftop Event",
+            "lineEn": "Networking events can feel awkward at the beginning.",
+            "lineVi": "Các buổi giao lưu đôi lúc hơi ngại ngùng lúc mới bắt đầu.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Complete the idiom meaning 'start a friendly conversation to reduce awkwardness'.",
+          "promptVi": "Điền danh từ hoàn thành thành ngữ 'phá vỡ sự ngại ngùng ban đầu'.",
+          "hintVi": "Thành ngữ: break the ___ (đập tan lớp băng).",
+          "sentenceWithBlank": "Sharing a funny travel story is a great way to break the ___.",
+          "acceptedAnswers": ["ice"],
+          "explanationVi": "\"Break the ice\" là thành ngữ cực kỳ tự nhiên trong giao tiếp lẫn công việc, nghĩa là khuấy động/phá tan bầu không khí ngượng ngùng ban đầu.",
+          "ttsText": "Sharing a funny travel story is a great way to break the ice.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_break_the_ice"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s4_q4",
+          "type": "sentence_builder",
+          "level": "B2",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Manhattan Coffee Bar",
+            "lineEn": "You run into a colleague you haven't spoken to in months.",
+            "lineVi": "Bạn tình cờ gặp lại đồng nghiệp lâu ngày chưa nói chuyện.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Arrange the words to suggest grabbing coffee to catch up.",
+          "promptVi": "Ghép các từ thành câu rủ đi cà phê trò chuyện cập nhật tình hình.",
+          "hintVi": "Dùng 'catch up' ở cuối câu.",
+          "tokens": ["Let's", "grab", "coffee", "soon", "and", "catch", "up!"],
+          "acceptedSentences": [
+            "Let's grab coffee soon and catch up!",
+            "Let's grab coffee soon and catch up"
+          ],
+          "explanationVi": "\"Catch up\" nghĩa là trò chuyện để cập nhật xem dạo này cuộc sống/công việc của nhau thế nào. Rất thân thiện kiểu Mỹ!",
+          "ttsText": "Let's grab coffee soon and catch up!",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_catch_up"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s4_q5",
+          "type": "error_id",
+          "level": "B2",
+          "skill": "collocation",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Conference Hall",
+            "lineEn": "Our engineering team wants to collaborate with yours on the launch.",
+            "lineVi": "Đội ngũ kỹ thuật của chúng tôi muốn hợp tác với đội bạn trong đợt ra mắt.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Tap the incorrect preposition in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai giới từ trong câu đề xuất hợp tác.",
+          "hintVi": "Động từ 'collaborate' đi với giới từ 'with' (hợp tác cùng ai).",
+          "segments": ["We'd love", "to collaborate", "against your team", "on this project."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "We'd love to collaborate with your team on this project.",
+          "explanationVi": "Cấu trúc đúng là \"collaborate with [someone] on [something]\" (hợp tác với ai về việc gì). Dùng \"against\" lại mang nghĩa đối đầu/chống lại!",
+          "ttsText": "We'd love to collaborate with your team on this project.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_collaborate"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ny_s4_q6",
+          "type": "mcq",
+          "level": "B2",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Conference Hall",
+            "lineEn": "I'll circle back with you after I review the budget with our finance lead.",
+            "lineVi": "Tôi sẽ quay lại trao đổi với bạn sau khi xem xét ngân sách với trưởng nhóm tài chính.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "What does 'circle back' mean in workplace English?",
+          "promptVi": "Cụm từ 'circle back' trong công việc có nghĩa là gì?",
+          "hintVi": "Tạm hoãn và sẽ quay lại bàn tiếp sau.",
+          "options": [
+            { "textEn": "Return to a topic or person later to continue discussing it", "noteVi": "Chính xác!" },
+            { "textEn": "Walk in circles around the conference room", "noteVi": "Nghĩa đen sai hoàn toàn." },
+            { "textEn": "Cancel the project permanently", "noteVi": "Không phải." },
+            { "textEn": "Fly back to New York immediately", "noteVi": "Không phải." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Circle back\" là cụm từ rất phổ biến trong văn phòng Mỹ: quay lại tiếp tục thảo luận vấn đề sau khi có thêm thông tin hoặc thời gian.",
+          "ttsText": "I'll circle back with you after I review the budget.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_circle_back"],
+          "rewardCoins": 15
+        },
+        {
+          "id": "ny_s4_q7",
+          "type": "speaking",
+          "level": "B2",
+          "skill": "speaking",
+          "context": {
+            "npcName": "David",
+            "npcRole": "Product Director",
+            "npcAvatar": "executive",
+            "location": "Manhattan Event Exit",
+            "lineEn": "It's been fantastic chatting with you! Let's stay connected.",
+            "lineVi": "Nói chuyện với bạn thật thú vị! Hãy giữ liên lạc nhé.",
+            "ttsLang": "en-US"
+          },
+          "promptEn": "Wrap up professionally: say you'd love to collaborate and will follow up by email.",
+          "promptVi": "Chào kết chuyên nghiệp: nói bạn rất muốn hợp tác và sẽ gửi email nối tiếp vào tuần sau.",
+          "hintVi": "Đọc rõ 'collaborate', 'follow up', và 'email'.",
+          "targetSpeechEn": "I would love to collaborate, and I will follow up by email next week.",
+          "acceptedTranscripts": [
+            "I'd love to collaborate and I'll follow up by email next week",
+            "I would love to collaborate and follow up by email next week",
+            "We should collaborate I'll follow up with an email next week"
+          ],
+          "expectedKeywords": ["collaborate", "follow up", "email"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "I would love to collaborate, and I will follow up by email next week." },
+              { "textEn": "My flight was cancelled due to heavy snow." },
+              { "textEn": "Are there any side effects I should know about?" },
+              { "textEn": "Could you send housekeeping up right now?" }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Chúc mừng! Bạn đã chinh phục New York (B2). Câu kết này giúp bạn tạo dấu ấn tự tin và mở ra cơ hội hợp tác ngay lập tức.",
+          "ttsText": "I would love to collaborate, and I will follow up by email next week.",
+          "ttsLang": "en-US",
+          "vocabIds": ["v_ny_collaborate", "v_ny_follow_up", "v_ny_touch_base"],
+          "rewardCoins": 25
+        }
+      ]
+    }
+  ],
+  "vocabBank": [
+    {
+      "id": "v_ny_cancelled",
+      "term": "cancelled flight",
+      "ipa": "/ˈkænsəld flaɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "chuyến bay bị hủy",
+      "exampleEn": "Passengers on the cancelled flight should check the app for rebooking.",
+      "exampleVi": "Hành khách trên chuyến bay bị hủy nên kiểm tra ứng dụng để đặt lại vé.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_rebook",
+      "term": "rebook",
+      "ipa": "/ˌriːˈbʊk/",
+      "partOfSpeech": "verb",
+      "meaningVi": "đặt lại chuyến bay / vé mới",
+      "exampleEn": "The agent managed to rebook us on a direct morning flight.",
+      "exampleVi": "Nhân viên đã đặt lại cho chúng tôi một chuyến bay thẳng buổi sáng.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_standby",
+      "term": "on standby",
+      "ipa": "/ɒn ˈstændbaɪ/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "trong danh sách chờ ghế trống giờ chót",
+      "exampleEn": "We were put on standby for the earlier flight to Chicago.",
+      "exampleVi": "Chúng tôi được xếp vào danh sách chờ cho chuyến sớm hơn đi Chicago.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_voucher",
+      "term": "meal / hotel voucher",
+      "ipa": "/ˈvaʊtʃər/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phiếu hỗ trợ ăn uống / khách sạn",
+      "exampleEn": "The airline handed out meal vouchers during the four-hour delay.",
+      "exampleVi": "Hãng bay đã phát phiếu ăn trong thời gian trễ 4 tiếng.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_layover",
+      "term": "layover",
+      "ipa": "/ˈleɪoʊvər/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thời gian quá cảnh giữa hai chuyến bay",
+      "exampleEn": "I have a three-hour layover in Boston before flying onward.",
+      "exampleVi": "Tôi có 3 tiếng quá cảnh ở Boston trước khi bay chặng tiếp.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_delayed",
+      "term": "delayed",
+      "ipa": "/dɪˈleɪd/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "bị hoãn / trễ giờ",
+      "exampleEn": "Our departure has been delayed by ninety minutes.",
+      "exampleVi": "Chuyến khởi hành của chúng tôi bị hoãn 90 phút.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_compensation",
+      "term": "compensation",
+      "ipa": "/ˌkɒmpənˈseɪʃən/",
+      "partOfSpeech": "noun",
+      "meaningVi": "tiền bồi thường thiệt hại / chậm trễ",
+      "exampleEn": "Are we eligible for compensation under the airline policy?",
+      "exampleVi": "Chúng tôi có đủ điều kiện nhận bồi thường theo chính sách hãng không?",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport", "money"]
+    },
+    {
+      "id": "v_ny_connecting_flight",
+      "term": "connecting flight",
+      "ipa": "/kəˈnektɪŋ flaɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "chuyến bay nối chuyến",
+      "exampleEn": "I'm worried about missing my connecting flight if we leave late.",
+      "exampleVi": "Tôi lo sẽ bị lỡ chuyến nối nếu chúng ta khởi hành muộn.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["airport"]
+    },
+    {
+      "id": "v_ny_prescription",
+      "term": "prescription",
+      "ipa": "/prɪˈskrɪpʃən/",
+      "partOfSpeech": "noun",
+      "meaningVi": "đơn thuốc của bác sĩ",
+      "exampleEn": "You need a valid prescription to buy antibiotics in the US.",
+      "exampleVi": "Bạn cần có đơn thuốc hợp lệ để mua kháng sinh ở Mỹ.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_over_the_counter",
+      "term": "over the counter",
+      "ipa": "/ˌoʊvər ðə ˈkaʊntər/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "không cần kê đơn (mua trực tiếp tại quầy)",
+      "exampleEn": "Cold medicine and ibuprofen are available over the counter.",
+      "exampleVi": "Thuốc cảm và ibuprofen có thể mua không cần đơn bác sĩ.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_pharmacist",
+      "term": "pharmacist",
+      "ipa": "/ˈfɑːrməsɪst/",
+      "partOfSpeech": "noun",
+      "meaningVi": "dược sĩ",
+      "exampleEn": "Ask the pharmacist if the tablets can be taken with allergy pills.",
+      "exampleVi": "Hãy hỏi dược sĩ xem có uống chung thuốc này với thuốc dị ứng được không.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_symptoms",
+      "term": "symptoms",
+      "ipa": "/ˈsɪmptəmz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "các triệu chứng bệnh",
+      "exampleEn": "My symptoms started with a sore throat and mild fever.",
+      "exampleVi": "Các triệu chứng của tôi bắt đầu bằng đau họng và sốt nhẹ.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_dosage",
+      "term": "dosage",
+      "ipa": "/ˈdoʊsɪdʒ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "liều lượng dùng thuốc",
+      "exampleEn": "Double-check the recommended dosage on the bottle label.",
+      "exampleVi": "Hãy kiểm tra kỹ liều lượng khuyến nghị trên nhãn lọ thuốc.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_side_effects",
+      "term": "side effects",
+      "ipa": "/saɪd ɪˈfekts/",
+      "partOfSpeech": "noun",
+      "meaningVi": "tác dụng phụ",
+      "exampleEn": "Drowsiness is one of the possible side effects of this medicine.",
+      "exampleVi": "Buồn ngủ là một trong những tác dụng phụ có thể gặp của thuốc này.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "health"]
+    },
+    {
+      "id": "v_ny_urgent_care",
+      "term": "urgent care clinic",
+      "ipa": "/ˈɜːrdʒənt ker/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phòng khám chăm sóc khẩn cấp nhẹ (không cần đặt lịch)",
+      "exampleEn": "Visit an urgent care clinic for minor injuries rather than the ER.",
+      "exampleVi": "Hãy tới phòng khám urgent care cho chấn thương nhẹ thay vì phòng cấp cứu ER.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hospital", "new-york"]
+    },
+    {
+      "id": "v_ny_upgrade",
+      "term": "room upgrade",
+      "ipa": "/ruːm ˈʌpɡreɪd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "nâng hạng phòng khách sạn",
+      "exampleEn": "They offered a complimentary room upgrade overlooking Central Park.",
+      "exampleVi": "Họ tặng nâng hạng phòng hướng ra công viên Central Park.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_ny_noise_complaint",
+      "term": "street noise",
+      "ipa": "/striːt nɔɪz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "tiếng ồn từ đường phố",
+      "exampleEn": "Higher floors help reduce street noise at night in Manhattan.",
+      "exampleVi": "Các tầng cao giúp giảm bớt tiếng ồn đường phố ban đêm ở Manhattan.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_ny_waive_the_fee",
+      "term": "waive the fee",
+      "ipa": "/weɪv ðə fiː/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "miễn khoản phí / phụ thu",
+      "exampleEn": "The manager agreed to waive the late checkout fee.",
+      "exampleVi": "Người quản lý đã đồng ý miễn phí trả phòng muộn.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel", "money"]
+    },
+    {
+      "id": "v_ny_courtesy",
+      "term": "as a courtesy",
+      "ipa": "/æz ə ˈkɜːrtəsi/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "như một sự thiện chí / tri ân khách hàng",
+      "exampleEn": "Breakfast was included as a courtesy for the inconvenience.",
+      "exampleVi": "Bữa sáng được tặng kèm như thiện chí xin lỗi vì sự bất tiện.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel", "pragmatics"]
+    },
+    {
+      "id": "v_ny_housekeeping",
+      "term": "housekeeping",
+      "ipa": "/ˈhaʊskiːpɪŋ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "bộ phận buồng phòng / dọn phòng",
+      "exampleEn": "I called housekeeping to request extra towels and pillows.",
+      "exampleVi": "Tôi gọi bộ phận dọn phòng để xin thêm khăn và gối.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_ny_late_checkout",
+      "term": "late checkout",
+      "ipa": "/leɪt ˈtʃekaʊt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "trả phòng muộn hơn giờ quy định",
+      "exampleEn": "Could we arrange a late checkout until two PM?",
+      "exampleVi": "Chúng tôi có thể thu xếp trả phòng muộn đến 2 giờ chiều được không?",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel"]
+    },
+    {
+      "id": "v_ny_speak_to_manager",
+      "term": "speak to the manager",
+      "ipa": "/spiːk tə ðə ˈmænɪdʒər/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "trao đổi với người quản lý",
+      "exampleEn": "If the charge isn't fixed, I'd like to speak to the manager.",
+      "exampleVi": "Nếu khoản phí chưa được sửa, tôi muốn trao đổi với người quản lý.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["hotel", "pragmatics"]
+    },
+    {
+      "id": "v_ny_elevator_pitch",
+      "term": "elevator pitch",
+      "ipa": "/ˈelɪveɪtər pɪtʃ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "bài giới thiệu ngắn gọn 30 giây về bản thân/dự án",
+      "exampleEn": "Practice your elevator pitch before attending the networking mixer.",
+      "exampleVi": "Hãy tập trước bài giới thiệu ngắn trước khi tham dự buổi giao lưu.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ny_follow_up",
+      "term": "follow up",
+      "ipa": "/ˈfɒloʊ ʌp/",
+      "partOfSpeech": "verb",
+      "meaningVi": "theo dõi nối tiếp / gửi email phản hồi sau buổi gặp",
+      "exampleEn": "I'll follow up with our proposal early next week.",
+      "exampleVi": "Tôi sẽ gửi email nối tiếp kèm bản đề xuất vào đầu tuần tới.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ny_touch_base",
+      "term": "touch base",
+      "ipa": "/tʌtʃ beɪs/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "liên lạc cập nhật nhanh tình hình",
+      "exampleEn": "Let's touch base on Friday to confirm the schedule.",
+      "exampleVi": "Thứ Sáu tụi mình cập nhật nhanh để chốt lịch trình nhé.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ny_circle_back",
+      "term": "circle back",
+      "ipa": "/ˈsɜːrkəl bæk/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "quay lại thảo luận chủ đề đó sau",
+      "exampleEn": "Let's circle back on the budget once finance replies.",
+      "exampleVi": "Hãy quay lại bàn về ngân sách sau khi bộ phận tài chính phản hồi.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ny_collaborate",
+      "term": "collaborate with",
+      "ipa": "/kəˈlæbəreɪt wɪð/",
+      "partOfSpeech": "verb",
+      "meaningVi": "hợp tác cùng ai",
+      "exampleEn": "We're eager to collaborate with designers from New York.",
+      "exampleVi": "Chúng tôi rất hào hứng được hợp tác với các nhà thiết kế tại New York.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ny_catch_up",
+      "term": "catch up",
+      "ipa": "/kætʃ ʌp/",
+      "partOfSpeech": "verb",
+      "meaningVi": "hàn huyên / cập nhật tình hình của nhau",
+      "exampleEn": "Let's grab a quick coffee and catch up sometime.",
+      "exampleVi": "Hôm nào rảnh đi cà phê nhanh và hàn huyên nhé.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["social", "conference"]
+    },
+    {
+      "id": "v_ny_in_charge_of",
+      "term": "be in charge of",
+      "ipa": "/bi ɪn tʃɑːrdʒ əv/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "chịu trách nhiệm / phụ trách",
+      "exampleEn": "She is in charge of international partnerships.",
+      "exampleVi": "Cô ấy phụ trách mảng hợp tác quốc tế.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["business"]
+    },
+    {
+      "id": "v_ny_break_the_ice",
+      "term": "break the ice",
+      "ipa": "/breɪk ði aɪs/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "phá vỡ sự ngại ngùng ban đầu",
+      "exampleEn": "A warm smile always helps break the ice at conferences.",
+      "exampleVi": "Một nụ cười ấm áp luôn giúp phá tan sự ngại ngùng tại hội nghị.",
+      "level": "B2",
+      "cityId": "new-york",
+      "tags": ["social", "idiom"]
+    }
+  ]
+}
