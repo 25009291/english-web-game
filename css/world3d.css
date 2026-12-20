@@ -1,4 +1,4 @@
-/* 3D Isometric Exploration Stage & In-World RPG Overlay */
+/* 3rd-Person Open-World 3D HUD, Mini-Map Radar & RPG Dialogue Overlay */
 
 .app-main.is-explore-mode {
   max-width: 100%;
@@ -32,7 +32,11 @@
   width: 100%;
   height: 100%;
   touch-action: none;
-  cursor: pointer;
+  cursor: grab;
+}
+
+.explore3d-canvas-host:active {
+  cursor: grabbing;
 }
 
 .explore3d-canvas-host canvas {
@@ -61,7 +65,7 @@
   gap: 4px;
   padding: 4px 10px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
   background: rgba(15, 23, 42, 0.78);
   color: #f8fafc;
   font-size: 0.76rem;
@@ -69,18 +73,17 @@
   white-space: nowrap;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
   cursor: pointer;
-  transition: transform 0.12s ease, background-color 0.12s ease;
   backdrop-filter: blur(6px);
 }
 
 .world-label:hover {
-  background: rgba(37, 99, 235, 0.92);
+  background: rgba(14, 165, 233, 0.92);
 }
 
 .world-label.is-near {
   background: #2563eb;
   border-color: #fde047;
-  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.38);
 }
 
 .world-label-badge {
@@ -102,7 +105,7 @@
   50% { transform: scale(1.22); }
 }
 
-/* Top Floating HUD over 3D world */
+/* Top Floating HUD (Genshin minimalist style) */
 .explore3d-hud-top {
   position: absolute;
   top: 10px;
@@ -110,57 +113,127 @@
   right: 10px;
   z-index: 8;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
   pointer-events: none;
 }
 
-.explore3d-hud-card {
-  pointer-events: auto;
-  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--border-default);
-  border-radius: 14px;
-  padding: 8px 12px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
-  max-width: min(360px, calc(100vw - 24px));
+.explore3d-hud-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
 }
 
-.explore3d-zone-title {
+.explore3d-hud-right {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 6px;
+  pointer-events: none;
+  max-width: min(360px, 52vw);
+}
+
+/* Rotating Mini-Map Radar */
+.explore3d-minimap-wrap {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.explore3d-minimap-canvas {
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(6px);
+}
+
+.explore3d-region-badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 0.68rem;
   font-weight: 800;
-  font-size: 0.92rem;
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.explore3d-quest-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.explore3d-drawer-toggle,
+.explore3d-lock-btn {
+  pointer-events: auto;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-default);
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   color: var(--text-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.explore3d-drawer-toggle.is-open,
+.explore3d-lock-btn.is-active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.explore3d-hud-card {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 8px 11px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  max-width: min(300px, calc(100vw - 148px));
 }
 
 .explore3d-quest-text {
-  margin-top: 3px;
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.35;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  line-height: 1.38;
+  font-weight: 600;
 }
 
 .explore3d-zone-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 6px;
+  margin-top: 7px;
 }
 
 .explore3d-zone-pill {
   padding: 4px 8px;
-  min-height: 30px;
+  min-height: 28px;
   border-radius: 9999px;
   border: 1px solid var(--border-default);
   background: var(--bg-surface-subtle);
   color: var(--text-primary);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .explore3d-zone-pill.active {
@@ -169,29 +242,24 @@
   color: #ffffff;
 }
 
-.explore3d-zone-pill:disabled {
-  opacity: 0.52;
-  cursor: not-allowed;
-}
-
 .explore3d-inventory-card {
   pointer-events: auto;
   background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-default);
   border-radius: 14px;
-  padding: 5px 10px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  padding: 4px 9px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
   align-items: center;
   gap: 5px;
-  max-width: min(360px, calc(100vw - 24px));
+  max-width: 100%;
 }
 
 .explore3d-inv-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: var(--text-muted);
   white-space: nowrap;
@@ -202,33 +270,78 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 9999px;
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-default);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+/* Area Transition Toast Banner */
+.explore3d-area-toast {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #fef08a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.28s ease;
+}
+
+.explore3d-area-toast.is-hidden {
+  opacity: 0;
+}
+
 @media (max-width: 959px) {
-  .explore3d-hud-top {
+  .explore3d-minimap-canvas {
+    width: 82px;
+    height: 82px;
+  }
+  .explore3d-hud-left {
     flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
+    align-items: flex-start;
+    gap: 5px;
+    max-width: 118px;
+  }
+  .explore3d-region-badge {
+    font-size: 0.6rem;
+    max-width: 114px;
+  }
+  .explore3d-lock-btn {
+    display: none;
+  }
+  .explore3d-hud-right {
+    max-width: calc(100vw - 138px);
+  }
+  .explore3d-drawer-toggle {
+    font-size: 0.66rem;
+    padding: 4px 8px;
   }
   .explore3d-hud-card {
-    max-width: 100%;
-    padding: 6px 10px;
+    max-width: calc(100vw - 24px);
+    position: relative;
+    z-index: 12;
   }
-  .explore3d-quest-text {
+  .explore3d-area-toast {
+    top: auto;
+    bottom: 146px;
     font-size: 0.74rem;
-  }
-  .explore3d-inventory-card {
-    max-width: 100%;
-    padding: 4px 8px;
   }
 }
 
@@ -243,7 +356,7 @@
   border-radius: 9999px;
   background: rgba(15, 23, 42, 0.72);
   color: #f8fafc;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   pointer-events: none;
   white-space: nowrap;
@@ -260,8 +373,8 @@
   position: absolute;
   left: 14px;
   bottom: 18px;
-  width: 112px;
-  height: 112px;
+  width: 108px;
+  height: 108px;
   border-radius: 9999px;
   background: rgba(15, 23, 42, 0.32);
   border: 2px solid rgba(255, 255, 255, 0.45);
@@ -273,20 +386,55 @@
   backdrop-filter: blur(4px);
 }
 
-@media (min-width: 900px) and (pointer: fine) {
-  .virtual-joystick {
+/* Mobile Sprint & Jump FABs */
+.explore3d-mobile-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 84px;
+  z-index: 9;
+  display: flex;
+  gap: 10px;
+}
+
+.explore3d-action-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.52);
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.explore3d-action-fab.is-active {
+  background: #f59e0b;
+  color: #0f172a;
+  border-color: #fef08a;
+}
+
+@media (min-width: 960px) {
+  .virtual-joystick,
+  .explore3d-mobile-actions {
     display: none;
   }
 }
 
 .explore3d-shell.has-overlay .virtual-joystick,
-.explore3d-shell.has-overlay .explore3d-hint-bar {
+.explore3d-shell.has-overlay .explore3d-mobile-actions,
+.explore3d-shell.has-overlay .explore3d-hint-bar,
+.explore3d-shell.has-overlay .explore3d-area-toast {
   display: none;
 }
 
 .virtual-joystick-knob {
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.9);
   border: 2px solid var(--brand-primary);
@@ -295,33 +443,29 @@
   transform: translate(0, 0);
 }
 
-/* Contextual Interact Button */
+/* Contextual Genshin-Style Proximity Interact Prompt */
 .explore3d-interact-btn {
   position: absolute;
   right: 14px;
-  bottom: 24px;
+  bottom: 22px;
   z-index: 9;
-  min-height: 52px;
-  padding: 10px 18px;
+  min-height: 48px;
+  padding: 9px 18px;
   border-radius: 9999px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  background: var(--brand-primary);
+  border: 2px solid rgba(253, 224, 71, 0.85);
+  background: linear-gradient(135deg, #2563eb, #0284c7);
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.45);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: calc(100vw - 150px);
+  max-width: calc(100vw - 148px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.explore3d-interact-btn:hover {
-  background: var(--brand-primary-hover);
 }
 
 .explore3d-interact-btn.is-hidden {
@@ -333,12 +477,12 @@
   position: absolute;
   inset: auto 10px 10px 10px;
   z-index: 20;
-  max-width: 780px;
+  max-width: 760px;
   margin: 0 auto;
-  max-height: min(68dvh, 490px);
+  max-height: min(56dvh, 390px);
   overflow-y: auto;
-  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
-  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg-surface) 95%, transparent);
+  backdrop-filter: blur(16px);
   border: 2px solid var(--brand-primary);
   border-radius: 18px;
   padding: 14px 16px;

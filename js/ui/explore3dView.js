@@ -9,7 +9,12 @@ import {
 } from '../services/speechService.js';
 import { createDefaultWorld3dState } from '../state/storage.js';
 import { createWorld3DEngine } from '../world3d/engine3d.js';
-import { getZoneById, ITEMS_3D, SINGAPORE_3D_ZONES } from '../world3d/singapore3dData.js';
+import {
+  getZoneById,
+  ITEMS_3D,
+  SINGAPORE_OPEN_REGIONS,
+  WORLD_HALF_SIZE,
+} from '../world3d/singapore3dData.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -59,34 +64,14 @@ function getWorldState(store) {
   return save.world3d || createDefaultWorld3dState();
 }
 
-function getNextQuestHint(zoneId, w3) {
+function getNextQuestHint(w3) {
   const done = new Set(w3.completedObjectives || []);
-  const inv = new Set(w3.inventory || []);
-  if (zoneId === 'sg_zone_airport') {
-    if (!done.has('obj_sg_arrival_card')) return '1. Lại kệ bên phải lấy tờ khai SG Arrival Card.';
-    if (!done.has('obj_sg_immigration')) return '2. Nói chuyện với Officer Tan để đóng dấu mở cổng.';
-    if (!done.has('obj_sg_suitcase')) return '3. Đọc bảng điện tử & tới Belt 5 nhận Vali xanh.';
-    if (!done.has('obj_sg_ask_mrt')) return '4. Hỏi đường tàu MRT từ Helper Siti gần lối ra.';
-    return '✅ Đi qua cổng xanh phía trên để tới Ga tàu MRT!';
-  }
-  if (zoneId === 'sg_zone_mrt') {
-    if (!done.has('obj_sg_buy_ezlink')) return '1. Lại máy bán vé màu xanh mua thẻ EZ-Link.';
-    if (!done.has('obj_sg_ask_priya')) return '2. Nói chuyện với Priya để kiểm tra đường tới Marina Bay.';
-    if (!done.has('obj_sg_mrt_gate')) return '3. Chạm thẻ EZ-Link tại cổng soát vé ở giữa để mở cửa.';
-    return '✅ Đi sang Sân ga B (Platform B bên phải) lên tàu!';
-  }
-  if (zoneId === 'sg_zone_hotel') {
-    if (!done.has('obj_sg_hotel_checkin')) return '1. Gặp Lễ tân Mei để nhận thẻ phòng 804 & Wi-Fi.';
-    if (!done.has('obj_sg_luggage_drop')) return '2. Gửi vali cho Bellhop Raj bên phải.';
-    return '✅ Đi qua cổng đèn lồng tới Khu ẩm thực Lau Pa Sat!';
-  }
-  if (zoneId === 'sg_zone_hawker') {
-    if (!inv.has('item_chicken_rice')) return '1. Tới Quầy 1 (Uncle Lim) gọi cơm gà không cay.';
-    if (!inv.has('item_sugarcane_juice')) return '2. Tới Quầy 3 (Auntie) gọi nước mía ít đường.';
-    if (!done.has('obj_sg_hawker_done')) return '3. Mang cả 2 món lại Bàn số 4 cho Alex!';
-    return '🎉 Đã hoàn thành toàn bộ Singapore 3D! Bạn nhận được dấu Merlion!';
-  }
-  return '';
+  if (!done.has('obj_sg_arrival_card')) return 'Khu A: Tới máy E-Kiosk màu xanh lấy tờ khai SG Arrival Card.';
+  if (!done.has('obj_sg_immigration')) return 'Khu B: Gặp Officer Tan đóng dấu hộ chiếu mở cửa kính.';
+  if (!done.has('obj_sg_suitcase')) return 'Khu D: Nhặt chiếc vali xanh tại băng chuyền Belt 5 (VN651).';
+  if (!done.has('obj_sg_ask_mrt')) return 'Khu E: Hỏi đường tàu điện MRT từ Guide Siti.';
+  if (!done.has('obj_sg_mrt_ready')) return 'Khu E: Đi tới Cổng vào Ga MRT để nhận thẻ EZ-Link & Dấu Merlion!';
+  return '🎉 Hoàn tất Jewel Changi! Tự do khám phá 5 khu & ngắm Thác Vortex!';
 }
 
 function collectVocab(draft, vocabIds, isCorrect = true) {
@@ -114,34 +99,80 @@ function collectVocab(draft, vocabIds, isCorrect = true) {
 
 export function renderExplore3dView(container, ctx) {
   container.replaceChildren();
-  const initialW3 = getWorldState(ctx.store);
-  let currentZone = getZoneById(initialW3.currentZoneId);
+  if (typeof window.__chibiAutoSpeakCount !== 'number') {
+    window.__chibiAutoSpeakCount = 0;
+  }
+
+  const currentZone = getZoneById('sg_zone_airport');
   let engine = null;
-  let activeOverlay = null; // null | { kind: 'info'|'dialogue', obj, stepIndex, showVi, useFallback, selectedIdx, clozeText, tokensPicked, segIdx, transcript, listening, feedback }
+  let activeOverlay = null;
   let activeRecognizer = null;
   let nearestObj = null;
+  let currentRegion = SINGAPORE_OPEN_REGIONS[0];
+  let questDrawerOpen = false;
+  let isPointerLocked = false;
+  let lastRegionId = currentRegion.id;
+  let bannerTimeout = null;
 
   const shell = el('div', { className: 'explore3d-shell' });
   const canvasHost = el('div', { className: 'explore3d-canvas-host' });
   const labelsLayer = el('div', { className: 'world-labels-layer' });
   const topHud = el('div', { className: 'explore3d-hud-top' });
+  const areaToast = el('div', { className: 'explore3d-area-toast is-hidden', 'aria-live': 'polite' });
+
+  // Mini-Map Radar Canvas
+  const minimapWrap = el('div', { className: 'explore3d-minimap-wrap', title: 'Bản đồ Radar 5 khu vực Jewel Changi' });
+  const minimapCanvas = el('canvas', { className: 'explore3d-minimap-canvas', width: 220, height: 220 });
+  const minimapCtx = minimapCanvas.getContext('2d');
+  const regionBadge = el('div', { className: 'explore3d-region-badge', textContent: currentRegion.nameVi });
+  minimapWrap.append(minimapCanvas, regionBadge);
+
   const hintBar = el('div', {
     className: 'explore3d-hint-bar',
-    textContent: 'WASD / Mũi tên hoặc chạm đất để đi · [E] / Chạm nhãn để tương tác',
+    textContent: 'WASD đi · Shift chạy · Space nhảy · Kéo chuột xoay 360° · [F] Tương tác',
   });
+
   const interactBtn = el('button', {
     type: 'button',
     className: 'explore3d-interact-btn is-hidden',
-    textContent: '💬 Tương tác',
+    textContent: '[F] Tương tác',
     onClick: () => {
       if (engine && !activeOverlay) {
         engine.triggerNearestInteract();
       }
     },
   });
+
+  // Mobile Action Buttons (Sprint & Jump)
+  const mobileActions = el('div', { className: 'explore3d-mobile-actions' });
+  const sprintBtn = el('button', {
+    type: 'button',
+    className: 'explore3d-action-fab',
+    'aria-label': 'Chạy nhanh',
+    textContent: '⚡',
+  });
+  let sprintToggled = false;
+  sprintBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sprintToggled = !sprintToggled;
+    sprintBtn.classList.toggle('is-active', sprintToggled);
+    engine?.setMobileSprint(sprintToggled);
+  });
+  const jumpBtn = el('button', {
+    type: 'button',
+    className: 'explore3d-action-fab',
+    'aria-label': 'Nhảy',
+    textContent: '⬆',
+    onClick: (e) => {
+      e.stopPropagation();
+      engine?.triggerJump();
+    },
+  });
+  mobileActions.append(sprintBtn, jumpBtn);
+
   const overlayHost = el('div', {});
 
-  // Virtual Joystick for Mobile / Touch
+  // Virtual Joystick (Mobile / Touch left thumb)
   const joystick = el('div', { className: 'virtual-joystick', 'aria-label': 'Cần điều khiển di chuyển nhân vật' });
   const knob = el('div', { className: 'virtual-joystick-knob' });
   joystick.appendChild(knob);
@@ -186,7 +217,17 @@ export function renderExplore3dView(container, ctx) {
   joystick.addEventListener('lostpointercapture', resetJoy);
   window.addEventListener('blur', resetJoy);
 
-  shell.append(canvasHost, labelsLayer, topHud, hintBar, joystick, interactBtn, overlayHost);
+  shell.append(
+    canvasHost,
+    labelsLayer,
+    topHud,
+    areaToast,
+    hintBar,
+    joystick,
+    mobileActions,
+    interactBtn,
+    overlayHost
+  );
   container.appendChild(shell);
 
   const getSound = () => ctx.store.getState().save?.settings?.soundFx ?? true;
@@ -196,49 +237,185 @@ export function renderExplore3dView(container, ctx) {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
+  // Auto-play SFX + English speech once immediately on every interaction / dialogue step!
+  function autoPlayInteractionAudio(sfxName, englishText) {
+    playSound(sfxName || 'click', getSound());
+    const clean = String(englishText || '').trim();
+    if (!clean) return;
+    window.__chibiAutoSpeakCount = (window.__chibiAutoSpeakCount || 0) + 1;
+    if (isTtsSupported()) {
+      speak(clean, { lang: currentZone.ttsLang || 'en-SG', rate: getTtsRate() });
+    }
+  }
+
+  function showAreaBanner(reg) {
+    areaToast.textContent = `📍 ${reg.nameVi} — ${reg.nameEn}`;
+    areaToast.classList.remove('is-hidden');
+    if (bannerTimeout) clearTimeout(bannerTimeout);
+    bannerTimeout = setTimeout(() => {
+      areaToast.classList.add('is-hidden');
+    }, 2800);
+  }
+
+  function drawMinimap(tel) {
+    if (!minimapCtx) return;
+    const size = minimapCanvas.width;
+    const half = size / 2;
+    const scale = (size - 12) / (WORLD_HALF_SIZE * 2);
+
+    minimapCtx.clearRect(0, 0, size, size);
+
+    // Circular radar background
+    minimapCtx.save();
+    minimapCtx.beginPath();
+    minimapCtx.arc(half, half, half - 4, 0, Math.PI * 2);
+    minimapCtx.clip();
+
+    minimapCtx.fillStyle = resolveTheme() === 'dark' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(241, 245, 249, 0.9)';
+    minimapCtx.fillRect(0, 0, size, size);
+
+    // Draw 5 color-coded sub-area rectangles
+    for (const r of SINGAPORE_OPEN_REGIONS) {
+      const b = r.bounds;
+      const rx = half + b.minX * scale;
+      const rz = half + b.minZ * scale;
+      const rw = (b.maxX - b.minX) * scale;
+      const rh = (b.maxZ - b.minZ) * scale;
+      minimapCtx.fillStyle = `${r.color}30`;
+      minimapCtx.fillRect(rx, rz, rw, rh);
+      minimapCtx.strokeStyle = `${r.color}90`;
+      minimapCtx.lineWidth = 1.5;
+      minimapCtx.strokeRect(rx, rz, rw, rh);
+      minimapCtx.fillStyle = resolveTheme() === 'dark' ? '#e2e8f0' : '#0f172a';
+      minimapCtx.font = '800 18px sans-serif';
+      minimapCtx.textAlign = 'center';
+      minimapCtx.textBaseline = 'middle';
+      minimapCtx.fillText(r.code, half + r.mapCenter.x * scale, half + r.mapCenter.z * scale);
+    }
+
+    // Center Jewel Rain Vortex circle
+    minimapCtx.beginPath();
+    minimapCtx.arc(half, half, 5.2 * scale, 0, Math.PI * 2);
+    minimapCtx.fillStyle = 'rgba(6, 182, 212, 0.72)';
+    minimapCtx.fill();
+
+    // POIs & Quest Dots
+    for (const poi of tel.pois || []) {
+      const px = half + poi.x * scale;
+      const pz = half + poi.z * scale;
+      minimapCtx.beginPath();
+      minimapCtx.arc(px, pz, poi.hasQuest ? 5.5 : 3.2, 0, Math.PI * 2);
+      minimapCtx.fillStyle = poi.hasQuest ? '#f59e0b' : '#38bdf8';
+      minimapCtx.fill();
+      if (poi.hasQuest) {
+        minimapCtx.strokeStyle = '#ffffff';
+        minimapCtx.lineWidth = 1.8;
+        minimapCtx.stroke();
+      }
+    }
+
+    // Player camera cone + directional chevron
+    const plX = half + tel.x * scale;
+    const plZ = half + tel.z * scale;
+    const viewDirX = -Math.sin(tel.cameraYaw);
+    const viewDirZ = -Math.cos(tel.cameraYaw);
+    const viewAng = Math.atan2(viewDirZ, viewDirX);
+
+    minimapCtx.beginPath();
+    minimapCtx.moveTo(plX, plZ);
+    minimapCtx.arc(plX, plZ, 26, viewAng - 0.55, viewAng + 0.55);
+    minimapCtx.closePath();
+    minimapCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+    minimapCtx.fill();
+
+    minimapCtx.save();
+    minimapCtx.translate(plX, plZ);
+    minimapCtx.rotate(Math.atan2(Math.sin(tel.rotY), Math.cos(tel.rotY)) + Math.PI / 2);
+    minimapCtx.beginPath();
+    minimapCtx.moveTo(0, -8);
+    minimapCtx.lineTo(6, 6);
+    minimapCtx.lineTo(0, 3);
+    minimapCtx.lineTo(-6, 6);
+    minimapCtx.closePath();
+    minimapCtx.fillStyle = '#2563eb';
+    minimapCtx.fill();
+    minimapCtx.strokeStyle = '#ffffff';
+    minimapCtx.lineWidth = 2;
+    minimapCtx.stroke();
+    minimapCtx.restore();
+
+    minimapCtx.restore();
+
+    // Crisp outer compass rim
+    minimapCtx.beginPath();
+    minimapCtx.arc(half, half, half - 4, 0, Math.PI * 2);
+    minimapCtx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    minimapCtx.lineWidth = 4;
+    minimapCtx.stroke();
+  }
+
   function renderTopHud() {
     topHud.replaceChildren();
     const w3 = getWorldState(ctx.store);
-    const unlockedSet = new Set(w3.unlockedZoneIds || ['sg_zone_airport']);
 
-    const leftCard = el('div', { className: 'explore3d-hud-card' }, [
-      el('div', { className: 'explore3d-zone-title' }, [
-        el('span', { className: 'level-badge level-a1', textContent: 'A1' }),
-        el('span', { textContent: currentZone.nameVi }),
-      ]),
-      el('div', { className: 'explore3d-quest-text', textContent: getNextQuestHint(currentZone.id, w3) }),
-      el('div', { className: 'explore3d-zone-tabs' }, [
-        ...SINGAPORE_3D_ZONES.map((z) => {
-          const isUnlocked = unlockedSet.has(z.id);
-          return el('button', {
-            type: 'button',
-            className: `explore3d-zone-pill${z.id === currentZone.id ? ' active' : ''}`,
-            disabled: !isUnlocked,
-            textContent: isUnlocked ? `${z.order}. ${z.nameVi.split(' ')[0] === 'Sân' ? 'Changi' : z.order === 2 ? 'MRT' : z.order === 3 ? 'Hotel' : 'Hawker'}` : `🔒 ${z.order}`,
-            title: isUnlocked ? z.nameVi : `Mở khóa ${z.nameVi} bằng cách hoàn thành khu vực trước`,
-            onClick: () => {
-              if (!isUnlocked) return;
-              switchToZone(z.id);
-            },
-          });
+    const leftCluster = el('div', { className: 'explore3d-hud-left' }, [
+      minimapWrap,
+      el('div', { className: 'explore3d-quest-cluster' }, [
+        el('button', {
+          type: 'button',
+          className: `explore3d-drawer-toggle${questDrawerOpen ? ' is-open' : ''}`,
+          textContent: questDrawerOpen ? '✕ Đóng Nhiệm vụ' : '📓 Nhiệm vụ & Khu vực',
+          onClick: () => {
+            questDrawerOpen = !questDrawerOpen;
+            renderTopHud();
+          },
         }),
+        questDrawerOpen
+          ? el('div', { className: 'explore3d-hud-card' }, [
+              el('div', { className: 'explore3d-quest-text', textContent: getNextQuestHint(w3) }),
+              el('div', { className: 'explore3d-zone-tabs' }, [
+                ...SINGAPORE_OPEN_REGIONS.map((r) =>
+                  el('button', {
+                    type: 'button',
+                    className: `explore3d-zone-pill${r.id === currentRegion.id ? ' active' : ''}`,
+                    textContent: `${r.code}. ${r.shortName}`,
+                    title: r.subtitleVi,
+                    onClick: () => {
+                      engine?.switchToRegion(r.id);
+                      questDrawerOpen = false;
+                      renderTopHud();
+                    },
+                  })
+                ),
+              ]),
+            ])
+          : null,
       ]),
     ]);
 
     const invItems = (w3.inventory || []).map((id) => ITEMS_3D[id]).filter(Boolean);
-    const invCard = el('div', { className: 'explore3d-inventory-card' }, [
-      el('span', { className: 'explore3d-inv-label', textContent: 'Túi đồ:' }),
-      ...(invItems.length > 0
-        ? invItems.map((it) =>
-            el('span', { className: 'explore3d-inv-chip', title: `${it.nameEn} — ${it.nameVi}` }, [
-              el('span', { textContent: it.icon }),
-              el('span', { textContent: it.nameVi }),
-            ])
-          )
-        : [el('span', { className: 'explore3d-inv-chip', textContent: 'Trống' })]),
+    const rightCluster = el('div', { className: 'explore3d-hud-right' }, [
+      el('button', {
+        type: 'button',
+        className: `explore3d-lock-btn${isPointerLocked ? ' is-active' : ''}`,
+        title: 'Bật/tắt xoay camera tự do bằng chuột (nhấn Esc để thoát)',
+        textContent: isPointerLocked ? '🔓 Esc thoát chuột' : '🎯 Chuột 360°',
+        onClick: () => engine?.togglePointerLock(),
+      }),
+      el('div', { className: 'explore3d-inventory-card' }, [
+        el('span', { className: 'explore3d-inv-label', textContent: 'Túi đồ:' }),
+        ...(invItems.length > 0
+          ? invItems.map((it) =>
+              el('span', { className: 'explore3d-inv-chip', title: `${it.nameEn} — ${it.nameVi}` }, [
+                el('span', { textContent: it.icon }),
+                el('span', { textContent: it.nameVi }),
+              ])
+            )
+          : [el('span', { className: 'explore3d-inv-chip', textContent: 'Trống' })]),
+      ]),
     ]);
 
-    topHud.append(leftCard, invCard);
+    topHud.append(leftCluster, rightCluster);
   }
 
   function updateInteractButton() {
@@ -247,7 +424,7 @@ export function renderExplore3dView(container, ctx) {
       return;
     }
     interactBtn.classList.remove('is-hidden');
-    interactBtn.textContent = nearestObj.label || '💬 Tương tác';
+    interactBtn.textContent = `[F] ${nearestObj.shortLabel || nearestObj.label || 'Tương tác'}`;
   }
 
   function closeOverlay() {
@@ -261,22 +438,6 @@ export function renderExplore3dView(container, ctx) {
     shell.classList.remove('has-overlay');
     engine?.setInputLocked(false, null);
     updateInteractButton();
-  }
-
-  function switchToZone(zoneId) {
-    const next = getZoneById(zoneId);
-    closeOverlay();
-    currentZone = next;
-    ctx.store.updateSave((draft) => {
-      if (!draft.world3d) draft.world3d = createDefaultWorld3dState();
-      draft.world3d.currentZoneId = next.id;
-      if (!draft.world3d.unlockedZoneIds.includes(next.id)) {
-        draft.world3d.unlockedZoneIds.push(next.id);
-      }
-    });
-    engine?.loadZone(next);
-    renderTopHud();
-    playSound('click', getSound());
   }
 
   function awardObjectiveCompletion(obj) {
@@ -297,12 +458,9 @@ export function renderExplore3dView(container, ctx) {
       if (obj.grantItem && !draft.world3d.inventory.includes(obj.grantItem)) {
         draft.world3d.inventory.push(obj.grantItem);
       }
-      if (obj.unlocksZone && !draft.world3d.unlockedZoneIds.includes(obj.unlocksZone)) {
-        draft.world3d.unlockedZoneIds.push(obj.unlocksZone);
-      }
       collectVocab(draft, obj.vocabIds, true);
 
-      if (obj.completesObjective === 'obj_sg_hawker_done') {
+      if (obj.completesObjective === 'obj_sg_mrt_ready') {
         if (!draft.progress.passportStamps.includes('stamp_sg_merlion')) {
           draft.progress.passportStamps.push('stamp_sg_merlion');
           gainedStamp = true;
@@ -317,13 +475,13 @@ export function renderExplore3dView(container, ctx) {
     renderTopHud();
     if (gainedStamp) {
       playSound('stageComplete', getSound());
-      ctx.toast('🎉 Bạn đã nhận Dấu Hộ chiếu Merlion Singapore!', 'success');
+      ctx.toast('🎉 Chúc mừng! Bạn đã nhận Dấu Hộ chiếu Merlion Singapore!', 'success');
+    } else if (obj.completesObjective === 'obj_sg_immigration') {
+      playSound('gateOpen', getSound());
+      ctx.toast('🚪 Cổng kính Hải quan đã tự động mở! Mời bạn đi tiếp.', 'success');
     } else if (obj.grantItem && ITEMS_3D[obj.grantItem]) {
       playSound('correct', getSound());
       ctx.toast(`Đã nhận: ${ITEMS_3D[obj.grantItem].icon} ${ITEMS_3D[obj.grantItem].nameVi}`, 'success');
-    } else if (obj.unlocksZone) {
-      playSound('correct', getSound());
-      ctx.toast('Đã mở khóa khu vực mới!', 'success');
     }
   }
 
@@ -362,8 +520,14 @@ export function renderExplore3dView(container, ctx) {
         actions.appendChild(el('button', {
           type: 'button',
           className: 'btn btn-secondary btn-sm',
-          textContent: '🔊 Nghe tiếng Anh',
+          textContent: '🔊 Nghe lại',
           onClick: () => speak(activeOverlay.ttsText, { lang: currentZone.ttsLang || 'en-SG', rate: getTtsRate() }),
+        }));
+        actions.appendChild(el('button', {
+          type: 'button',
+          className: 'btn btn-secondary btn-sm',
+          textContent: '🐢 0.75x',
+          onClick: () => speak(activeOverlay.ttsText, { lang: currentZone.ttsLang || 'en-SG', rate: 0.75 }),
         }));
       }
       actions.appendChild(el('button', {
@@ -378,7 +542,7 @@ export function renderExplore3dView(container, ctx) {
       return;
     }
 
-    // Multi-step NPC / Kiosk RPG English Dialogue
+    // Multi-step RPG Dialogue
     const steps = activeOverlay.steps || [];
     const step = steps[activeOverlay.stepIndex];
     if (!step) {
@@ -405,11 +569,11 @@ export function renderExplore3dView(container, ctx) {
         ? el('button', {
             type: 'button',
             className: 'btn btn-secondary btn-sm',
-            textContent: '🔊 Nghe',
+            textContent: '🔊 Nghe lại',
             onClick: () => speak(q.audioScriptEn || step.lineEn, { lang: currentZone.ttsLang || 'en-SG', rate: getTtsRate() }),
           })
         : null,
-      isTtsSupported() && q.type === 'listening'
+      isTtsSupported()
         ? el('button', {
             type: 'button',
             className: 'btn btn-secondary btn-sm',
@@ -454,13 +618,11 @@ export function renderExplore3dView(container, ctx) {
     };
 
     if (isSpeakingMode) {
-      const targetLine = el('div', {
+      box.appendChild(el('div', {
         className: 'banner-info',
         style: { fontSize: '0.92rem', fontWeight: '700' },
         textContent: `🗣️ Đọc to: "${q.targetSpeechEn}"`,
-      });
-      box.appendChild(targetLine);
-
+      }));
       const spkControls = el('div', { className: 'rpg-tools' });
       if (isSttSupported()) {
         spkControls.appendChild(el('button', {
@@ -491,14 +653,12 @@ export function renderExplore3dView(container, ctx) {
               onError: () => {
                 activeOverlay.listening = false;
                 activeOverlay.useFallback = true;
-                ctx.toast('Không truy cập được micro — đã chuyển sang chế độ gõ phím/chọn đáp án.', 'info');
+                ctx.toast('Không truy cập được micro — chuyển sang gõ phím/chọn đáp án.', 'info');
                 renderOverlay();
               },
               onEnd: () => {
                 activeOverlay.listening = false;
-                if (!activeOverlay.useFallback && !activeOverlay.feedback) {
-                  renderOverlay();
-                }
+                if (!activeOverlay.useFallback && !activeOverlay.feedback) renderOverlay();
               },
             });
           },
@@ -508,7 +668,7 @@ export function renderExplore3dView(container, ctx) {
         type: 'button',
         className: 'btn btn-secondary btn-sm',
         disabled: locked,
-        textContent: '⌨️ Không tiện nói? Chuyển sang gõ phím / chọn đáp án',
+        textContent: '⌨️ Không tiện nói? Chuyển sang gõ phím',
         onClick: () => {
           if (activeRecognizer) {
             try { activeRecognizer.stop(); } catch {}
@@ -520,9 +680,6 @@ export function renderExplore3dView(container, ctx) {
         },
       }));
       box.appendChild(spkControls);
-      if (activeOverlay.transcript) {
-        box.appendChild(el('div', { style: { fontSize: '0.84rem', color: 'var(--text-secondary)' }, textContent: `Nghe được: "${activeOverlay.transcript}"` }));
-      }
     } else if (effectiveMode === 'mcq') {
       const opts = q.type === 'speaking' ? q.fallback.options : q.options;
       const grid = el('div', { className: 'rpg-options-grid' });
@@ -569,17 +726,12 @@ export function renderExplore3dView(container, ctx) {
         placeholder: 'Gõ từ còn thiếu...',
         value: activeOverlay.clozeText || '',
         disabled: locked,
-        onInput: (e) => {
-          activeOverlay.clozeText = e.target.value;
-        },
+        onInput: (e) => { activeOverlay.clozeText = e.target.value; },
         onKeydown: (e) => {
           if (e.key === 'Enter' && !locked) {
             e.preventDefault();
-            if (q.type === 'speaking') {
-              handleSubmit({ usedFallback: true, fallbackResponse: { text: activeOverlay.clozeText || '' } });
-            } else {
-              handleSubmit({ text: activeOverlay.clozeText || '' });
-            }
+            if (q.type === 'speaking') handleSubmit({ usedFallback: true, fallbackResponse: { text: activeOverlay.clozeText || '' } });
+            else handleSubmit({ text: activeOverlay.clozeText || '' });
           }
         },
       });
@@ -590,11 +742,8 @@ export function renderExplore3dView(container, ctx) {
           className: 'btn btn-primary btn-sm',
           textContent: 'Kiểm tra',
           onClick: () => {
-            if (q.type === 'speaking') {
-              handleSubmit({ usedFallback: true, fallbackResponse: { text: activeOverlay.clozeText || '' } });
-            } else {
-              handleSubmit({ text: activeOverlay.clozeText || '' });
-            }
+            if (q.type === 'speaking') handleSubmit({ usedFallback: true, fallbackResponse: { text: activeOverlay.clozeText || '' } });
+            else handleSubmit({ text: activeOverlay.clozeText || '' });
           },
         }));
       }
@@ -719,6 +868,9 @@ export function renderExplore3dView(container, ctx) {
                   activeOverlay.segIdx = null;
                   activeOverlay.transcript = '';
                   activeOverlay.feedback = null;
+                  const nextStep = steps[activeOverlay.stepIndex];
+                  const nextSpeakText = nextStep?.question?.audioScriptEn || nextStep?.lineEn || '';
+                  autoPlayInteractionAudio(nextStep?.sfx || obj.sfx || 'click', nextSpeakText);
                   renderOverlay();
                 }
               },
@@ -732,7 +884,6 @@ export function renderExplore3dView(container, ctx) {
 
   function handleInteract(obj) {
     if (!obj) return;
-    playSound('click', getSound());
     const w3 = getWorldState(ctx.store);
     const done = new Set(w3.completedObjectives || []);
     const inv = new Set(w3.inventory || []);
@@ -743,117 +894,36 @@ export function renderExplore3dView(container, ctx) {
         obj,
         titleEn: 'Area Locked',
         titleVi: 'Chưa mở khóa',
-        bodyEn: 'Finish the previous objective first!',
+        bodyEn: 'Please complete the required objective first.',
         bodyVi: obj.lockedTextVi || 'Hãy hoàn thành nhiệm vụ trước đó nhé!',
+        ttsText: 'Please complete the previous objective first.',
       };
       engine?.setInputLocked(true, obj);
+      autoPlayInteractionAudio('wrong', activeOverlay.ttsText);
       renderOverlay();
       return;
     }
 
     if (obj.requiresItem && !inv.has(obj.requiresItem)) {
+      const txt = obj.missingItemTextEn || 'Please find the required item first.';
       activeOverlay = {
         kind: 'info',
         obj,
         titleEn: 'Missing Item',
         titleVi: 'Thiếu vật phẩm cần thiết',
-        bodyEn: obj.missingItemTextEn || 'Please find the required item first.',
+        bodyEn: txt,
         bodyVi: obj.missingItemTextVi || obj.lockedTextVi || 'Bạn cần nhặt vật phẩm liên quan trước!',
+        ttsText: txt,
       };
       engine?.setInputLocked(true, obj);
-      renderOverlay();
-      return;
-    }
-
-    if (obj.kind === 'portal') {
-      if (obj.unlocksZone) {
-        ctx.store.updateSave((draft) => {
-          if (!draft.world3d) draft.world3d = createDefaultWorld3dState();
-          if (!draft.world3d.unlockedZoneIds.includes(obj.unlocksZone)) {
-            draft.world3d.unlockedZoneIds.push(obj.unlocksZone);
-          }
-        });
-      }
-      switchToZone(obj.targetZoneId);
-      return;
-    }
-
-    // Special finale NPC Alex at Lau Pa Sat
-    if (obj.specialType === 'hawker_alex') {
-      if (done.has('obj_sg_hawker_done')) {
-        activeOverlay = {
-          kind: 'info',
-          obj,
-          titleEn: 'Alex · Table 4',
-          titleVi: 'Cảm ơn bạn đã dùng bữa cùng!',
-          bodyEn: 'That was the best chicken rice in Singapore! Congrats on earning your Merlion Passport Stamp!',
-          bodyVi: 'Bạn đã hoàn tất cả 4 khu vực 3D tại Singapore và nhận dấu Hộ chiếu Merlion!',
-        };
-        engine?.setInputLocked(true, obj);
-        renderOverlay();
-        return;
-      }
-      const hasRice = inv.has('item_chicken_rice');
-      const hasDrink = inv.has('item_sugarcane_juice');
-      if (!hasRice || !hasDrink) {
-        activeOverlay = {
-          kind: 'info',
-          obj,
-          titleEn: 'Alex · Table 4',
-          titleVi: 'Nhiệm vụ gọi món cho bạn!',
-          bodyEn: `Hey! I'm saving our seats here. Could you grab:\n${hasRice ? '✅' : '⬜'} 1 Roasted Chicken Rice (no chili) at Stall 1 (Left)\n${hasDrink ? '✅' : '⬜'} 1 Sugarcane Juice (less sugar) at Stall 3 (Right)`,
-          bodyVi: 'Chào bạn! Mình giữ bàn số 4 nhé. Hãy tự đi bộ tới Quầy 1 (bên trái) gọi Cơm gà không cay và Quầy 3 (bên phải) gọi Nước mía ít đường giúp mình!',
-          ttsText: 'Could you grab one roasted chicken rice with no chili, and one sugarcane juice with less sugar?',
-        };
-        engine?.setInputLocked(true, obj);
-        renderOverlay();
-        return;
-      }
-      // Ready to finish Singapore 3D!
-      activeOverlay = {
-        kind: 'dialogue',
-        obj: { ...obj, completesObjective: 'obj_sg_hawker_done' },
-        steps: [
-          {
-            speaker: 'Alex · Fellow Traveler',
-            lineEn: 'Awesome, you got both dishes! How do we ask for the bill or say goodbye warmly?',
-            lineVi: 'Tuyệt quá, bạn mua đủ cả 2 món rồi! Hoàn thành câu cuối để nhận dấu hộ chiếu Merlion nhé:',
-            question: {
-              id: 'sg3d_alex_final',
-              type: 'mcq',
-              promptEn: 'Choose the most natural reply to wrap up dinner.',
-              promptVi: 'Chọn câu đáp tự nhiên nhất khi ăn xong tại hawker centre.',
-              options: [
-                { textEn: 'My arrival card is at Belt 3.' },
-                { textEn: 'Fine 500 dollars for chicken rice!' },
-                { textEn: 'No worries! Shall we pay by card and head to the Merlion?' },
-                { textEn: 'Go straight and turn to left.' },
-              ],
-              correctIndex: 2,
-              explanationVi: 'Chúc mừng bạn! Bạn đã sử dụng tiếng Anh thực tế xuyên suốt Sân bay Changi → Ga MRT → Khách sạn Marina → Khu ẩm thực Lau Pa Sat!',
-              ttsText: 'No worries! Shall we pay by card and head to the Merlion?',
-              vocabIds: ['v_sg_pay_by_card', 'v_sg_the_bill'],
-            },
-          },
-        ],
-        stepIndex: 0,
-        showVi: false,
-        useFallback: false,
-        selectedIdx: null,
-        clozeText: '',
-        tokensPicked: [],
-        segIdx: null,
-        transcript: '',
-        listening: false,
-        feedback: null,
-      };
-      engine?.setInputLocked(true, obj);
+      autoPlayInteractionAudio('wrong', txt);
       renderOverlay();
       return;
     }
 
     if (obj.kind === 'prop' && !obj.dialogueSteps) {
       awardObjectiveCompletion(obj);
+      const speakText = obj.ttsText || obj.bodyEn || '';
       activeOverlay = {
         kind: 'info',
         obj,
@@ -862,28 +932,34 @@ export function renderExplore3dView(container, ctx) {
         bodyEn: obj.bodyEn,
         bodyVi: obj.bodyVi,
         tipVi: obj.tipVi,
-        ttsText: obj.ttsText,
+        ttsText: speakText,
       };
       engine?.setInputLocked(true, obj);
+      autoPlayInteractionAudio(obj.sfx || 'paChime', speakText);
       renderOverlay();
       return;
     }
 
     if (obj.completesObjective && done.has(obj.completesObjective)) {
+      const speakText = obj.alreadyDoneEn || 'Great job! Feel free to keep exploring.';
       activeOverlay = {
         kind: 'info',
         obj,
         titleEn: obj.label,
         titleVi: 'Đã hoàn thành nhiệm vụ này ✓',
-        bodyEn: obj.alreadyDoneEn || 'Great job! Feel free to keep exploring.',
-        bodyVi: obj.alreadyDoneVi || 'Bạn đã hoàn thành rồi, hãy tiếp tục khám phá khu vực nhé!',
+        bodyEn: speakText,
+        bodyVi: obj.alreadyDoneVi || 'Bạn đã hoàn thành rồi, hãy tiếp tục khám phá 5 khu vực nhé!',
+        ttsText: speakText,
       };
       engine?.setInputLocked(true, obj);
+      autoPlayInteractionAudio(obj.sfx || 'click', speakText);
       renderOverlay();
       return;
     }
 
     if (Array.isArray(obj.dialogueSteps) && obj.dialogueSteps.length > 0) {
+      const firstStep = obj.dialogueSteps[0];
+      const speakText = firstStep?.question?.audioScriptEn || firstStep?.lineEn || obj.ttsText || '';
       activeOverlay = {
         kind: 'dialogue',
         obj,
@@ -900,28 +976,41 @@ export function renderExplore3dView(container, ctx) {
         feedback: null,
       };
       engine?.setInputLocked(true, obj);
+      autoPlayInteractionAudio(firstStep?.sfx || obj.sfx || 'click', speakText);
       renderOverlay();
     }
   }
 
-  // Create 3D Engine
+  // Create True 3rd-Person 3D Engine
   engine = createWorld3DEngine({
     container: canvasHost,
     initialZone: currentZone,
     equipped: ctx.store.getState().save?.wardrobe?.equipped || {},
     theme: resolveTheme(),
     getWorldState: () => getWorldState(ctx.store),
+    getSoundEnabled: getSound,
     onNearestChange: (obj) => {
       nearestObj = obj;
       updateInteractButton();
     },
     onInteract: handleInteract,
+    onPointerLockChange: (locked) => {
+      isPointerLocked = locked;
+      renderTopHud();
+    },
+    onTelemetry: (tel) => {
+      drawMinimap(tel);
+      if (tel.region && tel.region.id !== lastRegionId) {
+        lastRegionId = tel.region.id;
+        currentRegion = tel.region;
+        regionBadge.textContent = currentRegion.nameVi;
+        showAreaBanner(currentRegion);
+        if (questDrawerOpen) renderTopHud();
+      }
+    },
   });
 
-  // Attach switchToZone so zone HUD stays synced on programmatic switches
-  engine.switchToZone = switchToZone;
-
-  // Update floating 3D labels efficiently
+  // Update floating 3D proximity labels
   const labelNodes = new Map();
   engine.setLabelCallback((items) => {
     const activeIds = new Set();
@@ -934,7 +1023,7 @@ export function renderExplore3dView(container, ctx) {
           className: 'world-label',
           onClick: (e) => {
             e.stopPropagation();
-            if (!activeOverlay) engine?.walkToObject(item.obj);
+            if (!activeOverlay) handleInteract(item.obj);
           },
         });
         labelsLayer.appendChild(node);
@@ -961,7 +1050,6 @@ export function renderExplore3dView(container, ctx) {
     }
   });
 
-  // Sync theme & equipped cosmetics live when changed
   const unsub = ctx.store.subscribe((state) => {
     engine?.setTheme(resolveTheme());
     engine?.updateEquipped(state.save?.wardrobe?.equipped || {});
@@ -969,9 +1057,11 @@ export function renderExplore3dView(container, ctx) {
 
   renderTopHud();
   updateInteractButton();
+  showAreaBanner(currentRegion);
 
   return () => {
     unsub();
+    if (bannerTimeout) clearTimeout(bannerTimeout);
     window.removeEventListener('blur', resetJoy);
     closeOverlay();
     engine?.dispose();

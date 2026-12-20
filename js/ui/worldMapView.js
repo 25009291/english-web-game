@@ -1,7 +1,7 @@
 import { getTravelerLevel, isCityUnlocked } from '../engine/gameEngine.js';
 import { playSound } from '../services/soundFx.js';
 import { createDefaultWorld3dState } from '../state/storage.js';
-import { SINGAPORE_3D_ZONES } from '../world3d/singapore3dData.js';
+import { SINGAPORE_OPEN_REGIONS } from '../world3d/singapore3dData.js';
 import { renderChibiSvg, renderPassportStampSvg } from './chibiRenderer.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -190,39 +190,37 @@ export function renderWorldMapView(container, ctx) {
     card.appendChild(cityHeader);
 
     if (cityMeta.cityId === 'singapore') {
-      const w3 = save.world3d || createDefaultWorld3dState();
-      const unlockedZones = new Set(w3.unlockedZoneIds || ['sg_zone_airport']);
       const zoneList = el('div', { className: 'stage-list' });
-      for (const zone of SINGAPORE_3D_ZONES) {
-        const zUnlocked = unlockedZones.has(zone.id);
-        const enterZone = () => {
-          if (!zUnlocked) return;
+      for (const region of SINGAPORE_OPEN_REGIONS) {
+        const enterRegion = () => {
           playSound('click', soundEnabled);
           ctx.store.updateSave((draft) => {
             if (!draft.world3d) draft.world3d = createDefaultWorld3dState();
-            draft.world3d.currentZoneId = zone.id;
+            draft.world3d.currentZoneId = 'sg_zone_airport';
           });
           ctx.navigate('explore');
+          setTimeout(() => {
+            window.__chibi3d?.switchToRegion?.(region.id);
+          }, 120);
         };
         zoneList.appendChild(
           el('div', {
-            className: `stage-node${zUnlocked ? ' completed' : ''}`,
+            className: 'stage-node completed',
             style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' },
           }, [
             el('div', { style: { minWidth: '0', flex: '1 1 220px' } }, [
               el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' } }, [
-                el('span', { className: 'badge', textContent: `Khu vực 3D ${zone.order}` }),
-                el('span', { className: 'chip', textContent: zone.theme }),
+                el('span', { className: 'badge', style: { backgroundColor: region.color, color: '#ffffff' }, textContent: `Khu ${region.code}` }),
+                el('span', { className: 'chip', textContent: region.nameEn }),
               ]),
-              el('h3', { style: { margin: '2px 0' }, textContent: zone.nameVi }),
-              el('p', { style: { margin: '0', fontSize: '0.875rem', color: 'var(--text-secondary)' }, textContent: zone.subtitleVi }),
+              el('h3', { style: { margin: '2px 0' }, textContent: region.nameVi }),
+              el('p', { style: { margin: '0', fontSize: '0.875rem', color: 'var(--text-secondary)' }, textContent: region.subtitleVi }),
             ]),
             el('button', {
               type: 'button',
-              className: zUnlocked ? 'btn btn-primary' : 'btn btn-ghost btn-sm',
-              disabled: !zUnlocked,
-              textContent: zUnlocked ? '🎮 Khám phá 3D' : '🔒 Khóa',
-              onClick: enterZone,
+              className: 'btn btn-primary',
+              textContent: '🎮 Tới ngay',
+              onClick: enterRegion,
             }),
           ])
         );

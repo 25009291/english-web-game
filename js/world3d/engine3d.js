@@ -1,9 +1,33 @@
 import * as THREE from '../vendor/three.module.min.js';
-import { applyChibiCosmetics3D, createChibi3D, updateChibiAnimation } from './chibi3d.js';
+import { playSound } from '../services/soundFx.js';
+import { applyCharacterCosmetics3D, createCharacter3D, updateCharacterAnimation } from './character3d.js';
+import { getRegionAt, getRegionById } from './singapore3dData.js';
 import { buildZone3D } from './zoneBuilder3d.js';
 
-const PLAYER_RADIUS = 0.48;
-const MOVE_SPEED = 5.4;
+const PLAYER_RADIUS = 0.42;
+const WALK_SPEED = 6.2;
+const SPRINT_SPEED = 10.8;
+const GRAVITY = 24.0;
+const JUMP_SPEED = 9.2;
+
+const DEFAULT_CAM_DIST = 5.4;
+const MIN_CAM_DIST = 3.2;
+const MAX_CAM_DIST = 9.2;
+const MIN_PITCH = -0.14;
+const MAX_PITCH = 0.78;
+const SHOULDER_HEIGHT = 1.62;
+
+function normalizeAngle(a) {
+  let r = a % (Math.PI * 2);
+  if (r > Math.PI) r -= Math.PI * 2;
+  if (r < -Math.PI) r += Math.PI * 2;
+  return r;
+}
+
+function lerpAngle(current, target, alpha) {
+  const diff = normalizeAngle(target - current);
+  return current + diff * alpha;
+}
 
 export function createWorld3DEngine({
   container,
@@ -11,21 +35,22 @@ export function createWorld3DEngine({
   equipped = {},
   theme = 'light',
   getWorldState,
+  getSoundEnabled = () => true,
   onNearestChange,
   onInteract,
+  onTelemetry,
+  onPointerLockChange,
 }) {
-  let scene = new THREE.Scene();
-  let camera = null;
+  const scene = new THREE.Scene();
+  const width = Math.max(container.clientWidth || 800, 320);
+  const height = Math.max(container.clientHeight || 500, 360);
+
+  const camera = new THREE.PerspectiveCamera(55, width / height, 0.25, 240);
+
   let renderer = null;
   let webglAvailable = true;
   let rafId = null;
   let disposed = false;
-
-  const width = Math.max(container.clientWidth || 800, 320);
-  const height = Math.max(container.clientHeight || 500, 360);
-
-  camera = new THREE.PerspectiveCamera(42, width / height, 0.5, 120);
-  camera.position.set(0, 11.5, 18);
 
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -34,381 +59,484 @@ export function createWorld3DEngine({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
   } catch (err) {
     webglAvailable = false;
-    console.warn('[Chibi3D] WebGL unavailable, using clean 2D fallback canvas:', err);
+    console.warn('[Chibi3D] WebGL unavailable:', err);
   }
 
-  // Lighting (synced with Light/Dark theme)
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.0);
-  const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.15);
-  dirLight.position.set(14, 24, 16);
+  // Atmospheric Lighting (Genshin golden-hour / Bioluminescent night)
+  const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x86efac, 1.05);
+  const dirLight = new THREE.DirectionalLight(0xfff7ed, 1.35);
   dirLight.castShadow = true;
-  dirLight.shadow.mapSize.width = 1024;
-  dirLight.shadow.mapSize.height = 1024;
+  dirLight.shadow.mapSize.width = 2048;
+  dirLight.shadow.mapSize.height = 2048;
   dirLight.shadow.camera.near = 2;
-  dirLight.shadow.camera.far = 65;
-  dirLight.shadow.camera.left = -18;
-  dirLight.shadow.camera.right = 18;
-  dirLight.shadow.camera.top = 18;
-  dirLight.shadow.camera.bottom = -18;
-  scene.add(hemiLight, dirLight);
+  dirLight.shadow.camera.far = 90;
+  dirLight.shadow.camera.left = -28;
+  dirLight.shadow.camera.right = 28;
+  dirLight.shadow.camera.top = 28;
+  dirLight.shadow.camera.bottom = -28;
+  dirLight.shadow.bias = -0.0005;
+  scene.add(hemiLight, dirLight, dirLight.target);
+
+  // Subtle Vortex central accent point light (glows vividly in Night mode)
+  const vortexLight = new THREE.PointLight(0x38bdf8, 1.2, 28, 1.4);
+  vortexLight.position.set(0, 5.2, 0);
+  scene.add(vortexLight);
+
+  let currentDark = theme === 'dark';
+  let activeZone = initialZone;
+  let zoneBuilt = null;
+
+  function applySceneLighting(isDark) {
+    scene.background = new THREE.Color(isDark ? 0x091122 : 0xbae6fd);
+    scene.fog = new THREE.FogExp2(isDark ? 0x0d1b33 : 0xdbf0ff, isDark ? 0.0095 : 0.0052);
+    hemiLight.color.setHex(isDark ? 0x93c5fd : 0xe0f2fe);
+    hemiLight.groundColor.setHex(isDark ? 0x0f172a : 0x9ca3af);
+    hemiLight.intensity = isDark ? 0.68 : 1.08;
+    dirLight.color.setHex(isDark ? 0xc7d2fe : 0xfff7ed);
+    dirLight.intensity = isDark ? 0.72 : 1.42;
+    vortexLight.intensity = isDark ? 3.2 : 1.0;
+    zoneBuilt?.applyTheme?.(isDark);
+  }
 
   function setTheme(nextTheme) {
     const isDark = nextTheme === 'dark';
-    scene.background = new THREE.Color(isDark ? 0x0f172a : 0xdbeafe);
-    scene.fog = new THREE.Fog(isDark ? 0x0f172a : 0xdbeafe, 28, 62);
-    hemiLight.intensity = isDark ? 0.62 : 1.05;
-    hemiLight.color.setHex(isDark ? 0x93c5fd : 0xffffff);
-    dirLight.intensity = isDark ? 0.8 : 1.2;
-    dirLight.color.setHex(isDark ? 0xfde68a : 0xfff7ed);
+    if (isDark === currentDark && zoneBuilt) return;
+    currentDark = isDark;
+    applySceneLighting(isDark);
   }
-  setTheme(theme);
 
-  // Target marker ring for click-to-walk
-  const targetRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.32, 0.48, 20),
-    new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.78, side: THREE.DoubleSide })
-  );
-  targetRing.rotation.x = -Math.PI / 2;
-  targetRing.position.y = 0.06;
-  targetRing.visible = false;
-  scene.add(targetRing);
-
-  // Player Chibi 3D
-  const player = createChibi3D({ equipped, isNpc: false });
+  // Player Genshin-stylized 3D Traveler
+  const player = createCharacter3D({ equipped, isNpc: false });
   scene.add(player);
 
-  // World state & zone data
-  let activeZone = initialZone;
-  let zoneBuilt = null;
-  let walkTarget = null;       // { x, z }
-  let pendingInteractObj = null;
-  let dialogueFocusObj = null;
-  let nearestObj = null;
+  // Camera state
+  let cameraYaw = 0;         // 0 faces North (-Z)
+  let cameraPitch = 0.22;    // slightly elevated behind shoulder
+  let cameraDist = DEFAULT_CAM_DIST;
+  let currentCamPos = new THREE.Vector3(0, 3, 44);
+  let currentLookAt = new THREE.Vector3(0, 1.6, 36);
+
+  // Physics & animation state
+  let velY = 0;
+  let isGrounded = true;
+  let maxJumpHeight = 0;
   let celebrateUntil = 0;
   let isInputLocked = false;
+  let dialogueFocusObj = null;
+  let nearestObj = null;
   let elapsedTime = 0;
   let lastFrameTs = performance.now();
-  let stuckTimer = 0;
-  let ignoreClicksUntil = 0;
-  let pointerDownPos = null;
+  let lastTelemetryTs = 0;
+  let labelCb = null;
 
-  // Keyboard & virtual joystick input state
+  // Input state (physical e.code — immune to Vietnamese Telex IME!)
   const keys = new Set();
-  const joyVec = { x: 0, y: 0 }; // x = right, y = down
+  const joyVec = { x: 0, y: 0 };
+  let mobileSprint = false;
+  let isPointerLocked = false;
+  let activeDragPointerId = null;
+  let lastDragPos = null;
+  let pointerDownClient = null;
+  let ignoreClicksUntil = 0;
+
   const MOVE_CODES = new Set([
     'KeyW', 'KeyA', 'KeyS', 'KeyD',
     'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
   ]);
 
-  function clearWalkTarget() {
-    walkTarget = null;
-    pendingInteractObj = null;
-    stuckTimer = 0;
-    targetRing.visible = false;
-  }
-
   function resetAllInputs() {
     keys.clear();
     joyVec.x = 0;
     joyVec.y = 0;
-    pointerDownPos = null;
-    clearWalkTarget();
+    mobileSprint = false;
+    activeDragPointerId = null;
+    lastDragPos = null;
+    pointerDownClient = null;
   }
 
-  function loadZone(zone) {
-    if (zoneBuilt?.group) {
-      scene.remove(zoneBuilt.group);
-    }
-    activeZone = zone;
-    zoneBuilt = buildZone3D(zone);
-    scene.add(zoneBuilt.group);
-
-    player.position.set(zone.spawn.x, 0, zone.spawn.z);
-    player.rotation.y = zone.spawn.rotY ?? Math.PI;
-    walkTarget = null;
-    pendingInteractObj = null;
-    dialogueFocusObj = null;
-    stuckTimer = 0;
-    targetRing.visible = false;
-    nearestObj = null;
-    updateNearest();
-    onNearestChange?.(null);
-
-    // Snap camera immediately on zone load
-    camera.position.set(player.position.x, 11.2, player.position.z + 12.2);
-    camera.lookAt(player.position.x, 0.9, player.position.z - 0.8);
-  }
-
-  function isColliderActive(col, worldState) {
-    if (!col.unlockedBy) return true;
-    const completed = worldState?.completedObjectives || [];
-    return !completed.includes(col.unlockedBy);
-  }
-
-  function hitsAnyCollider(nx, nz, worldState) {
+  function isBlocked(x, z, worldState) {
     const b = activeZone.bounds;
-    if (nx < b.minX + PLAYER_RADIUS || nx > b.maxX - PLAYER_RADIUS) return true;
-    if (nz < b.minZ + PLAYER_RADIUS || nz > b.maxZ - PLAYER_RADIUS) return true;
-
+    if (x < b.minX + PLAYER_RADIUS || x > b.maxX - PLAYER_RADIUS || z < b.minZ + PLAYER_RADIUS || z > b.maxZ - PLAYER_RADIUS) {
+      return true;
+    }
+    const done = new Set(worldState?.completedObjectives || []);
     for (const col of activeZone.colliders || []) {
-      if (!isColliderActive(col, worldState)) continue;
-      const closestX = Math.max(col.minX, Math.min(nx, col.maxX));
-      const closestZ = Math.max(col.minZ, Math.min(nz, col.maxZ));
-      const dx = nx - closestX;
-      const dz = nz - closestZ;
-      if (dx * dx + dz * dz < PLAYER_RADIUS * PLAYER_RADIUS) {
+      if (col.unlockedBy && done.has(col.unlockedBy)) continue;
+      if (
+        x + PLAYER_RADIUS > col.minX &&
+        x - PLAYER_RADIUS < col.maxX &&
+        z + PLAYER_RADIUS > col.minZ &&
+        z - PLAYER_RADIUS < col.maxZ
+      ) {
         return true;
       }
     }
     return false;
   }
 
-  function tryMovePlayer(dx, dz) {
-    const worldState = getWorldState?.() || {};
-    const curX = player.position.x;
-    const curZ = player.position.z;
-    let moved = false;
-
-    if (!hitsAnyCollider(curX + dx, curZ, worldState)) {
-      player.position.x = curX + dx;
-      moved = true;
+  function tryMovePlayer(dx, dz, worldState) {
+    const nx = player.position.x + dx;
+    const nz = player.position.z + dz;
+    if (!isBlocked(nx, nz, worldState)) {
+      player.position.x = nx;
+      player.position.z = nz;
+      return;
     }
-    if (!hitsAnyCollider(player.position.x, curZ + dz, worldState)) {
-      player.position.z = curZ + dz;
-      moved = true;
+    if (!isBlocked(nx, player.position.z, worldState)) {
+      player.position.x = nx;
+    } else if (!isBlocked(player.position.x, nz, worldState)) {
+      player.position.z = nz;
     }
-    return moved;
   }
 
-  function updateNearest() {
+  function triggerJump() {
+    if (isInputLocked || !isGrounded) return;
+    velY = JUMP_SPEED;
+    isGrounded = false;
+    playSound('jump', getSoundEnabled());
+  }
+
+  function loadZone(zone, spawnOverride = null) {
+    activeZone = zone;
+    if (zoneBuilt) {
+      scene.remove(zoneBuilt.group);
+      zoneBuilt.dispose();
+      zoneBuilt = null;
+    }
+    zoneBuilt = buildZone3D(zone, getWorldState?.(), currentDark);
+    scene.add(zoneBuilt.group);
+    applySceneLighting(currentDark);
+
+    const sp = spawnOverride || zone.spawn || { x: 0, z: 38, rotY: Math.PI };
+    player.position.set(sp.x, 0, sp.z);
+    player.rotation.y = sp.rotY ?? Math.PI;
+    velY = 0;
+    isGrounded = true;
+    cameraYaw = normalizeAngle((sp.rotY ?? Math.PI) - Math.PI);
+    cameraPitch = 0.22;
+    cameraDist = DEFAULT_CAM_DIST;
+    resetAllInputs();
+    updateShadowFollow(true);
+    updateCamera(1.0);
+  }
+
+  function teleportPlayer(x, z, rotY = Math.PI) {
+    player.position.set(x, 0, z);
+    player.rotation.y = rotY;
+    velY = 0;
+    isGrounded = true;
+    cameraYaw = normalizeAngle(rotY - Math.PI);
+    cameraPitch = 0.22;
+    resetAllInputs();
+    updateShadowFollow(true);
+    updateCamera(1.0);
+  }
+
+  function switchToRegion(regionId) {
+    const r = getRegionById(regionId);
+    if (!r) return;
+    teleportPlayer(r.teleport.x, r.teleport.z, r.teleport.rotY);
+    playSound('click', getSoundEnabled());
+  }
+
+  function updateShadowFollow(instant = false) {
+    const tx = player.position.x;
+    const tz = player.position.z;
+    const sunOffset = new THREE.Vector3(24, 38, 22);
+    if (instant) {
+      dirLight.target.position.set(tx, 0, tz);
+      dirLight.position.set(tx + sunOffset.x, sunOffset.y, tz + sunOffset.z);
+    } else {
+      dirLight.target.position.x += (tx - dirLight.target.position.x) * 0.1;
+      dirLight.target.position.z += (tz - dirLight.target.position.z) * 0.1;
+      dirLight.position.set(
+        dirLight.target.position.x + sunOffset.x,
+        sunOffset.y,
+        dirLight.target.position.z + sunOffset.z
+      );
+    }
+    dirLight.target.updateMatrixWorld();
+  }
+
+  function updateCamera(dt) {
+    let targetPos = new THREE.Vector3();
+    let targetLook = new THREE.Vector3();
+
+    if (isInputLocked && dialogueFocusObj) {
+      // Warm over-the-shoulder dialogue framing showing traveler + NPC/prop
+      const px = player.position.x;
+      const pz = player.position.z;
+      const ox = dialogueFocusObj.x;
+      const oz = dialogueFocusObj.z;
+      const midX = (px + ox) * 0.5;
+      const midZ = (pz + oz) * 0.5;
+      const dx = ox - px;
+      const dz = oz - pz;
+      const dist = Math.max(0.5, Math.hypot(dx, dz));
+      const nx = dx / dist;
+      const nz = dz / dist;
+      // Right-hand side perpendicular for Genshin shoulder angle
+      const rx = -nz;
+      const rz = nx;
+      targetPos.set(px - nx * 3.8 + rx * 1.55, player.position.y + 2.35, pz - nz * 3.8 + rz * 1.55);
+      targetLook.set(midX, 0.88, midZ);
+    } else {
+      const fx = -Math.sin(cameraYaw);
+      const fz = -Math.cos(cameraYaw);
+      const rx = Math.cos(cameraYaw);
+      const rz = -Math.sin(cameraYaw);
+
+      const hDist = cameraDist * Math.cos(cameraPitch);
+      const vOff = cameraDist * Math.sin(cameraPitch);
+      const shoulderOffset = 0.28; // subtle Free Fire / Genshin over-the-right-shoulder offset
+
+      let desiredX = player.position.x - fx * hDist + rx * shoulderOffset;
+      let desiredZ = player.position.z - fz * hDist + rz * shoulderOffset;
+      let desiredY = Math.max(0.65, player.position.y + SHOULDER_HEIGHT + vOff);
+
+      // Soft pull-in near outer world fence
+      const maxWall = 46.0;
+      desiredX = Math.max(-maxWall, Math.min(maxWall, desiredX));
+      desiredZ = Math.max(-maxWall, Math.min(maxWall, desiredZ));
+
+      targetPos.set(desiredX, desiredY, desiredZ);
+      targetLook.set(
+        player.position.x + fx * 2.2 + rx * (shoulderOffset * 0.5),
+        player.position.y + 1.48,
+        player.position.z + fz * 2.2 + rz * (shoulderOffset * 0.5)
+      );
+    }
+
+    const smooth = dt >= 0.99 ? 1.0 : Math.min(1, dt * 10.5);
+    currentCamPos.lerp(targetPos, smooth);
+    currentLookAt.lerp(targetLook, smooth);
+    camera.position.copy(currentCamPos);
+    camera.lookAt(currentLookAt);
+  }
+
+  function findNearestInteractable() {
     let best = null;
     let bestDist = Infinity;
     for (const obj of activeZone.interactables || []) {
-      const d = Math.hypot(player.position.x - obj.x, player.position.z - obj.z);
-      if (d <= (obj.radius || 2.8) && d < bestDist) {
+      const tx = obj.standX ?? obj.x;
+      const tz = obj.standZ ?? obj.z;
+      const d = Math.min(
+        Math.hypot(player.position.x - obj.x, player.position.z - obj.z),
+        Math.hypot(player.position.x - tx, player.position.z - tz)
+      );
+      const r = obj.radius ?? 3.8;
+      if (d <= r && d < bestDist) {
         best = obj;
         bestDist = d;
       }
     }
-    if (best?.id !== nearestObj?.id) {
-      nearestObj = best;
-      onNearestChange?.(best);
+    return best;
+  }
+
+  function triggerNearestInteract() {
+    const obj = findNearestInteractable();
+    if (obj && typeof onInteract === 'function') {
+      onInteract(obj);
+      return true;
+    }
+    return false;
+  }
+
+  function interactById(id) {
+    const obj = (activeZone.interactables || []).find((o) => o.id === id);
+    if (!obj) return false;
+    onInteract?.(obj);
+    return true;
+  }
+
+  // === Pointer Lock Support ===
+  function togglePointerLock() {
+    const canvas = renderer?.domElement;
+    if (!canvas) return;
+    if (document.pointerLockElement === canvas) {
+      document.exitPointerLock?.();
+    } else {
+      canvas.requestPointerLock?.();
     }
   }
 
-  function triggerInteract(targetObj = nearestObj) {
-    if (!targetObj || isInputLocked) return;
-    walkTarget = null;
-    pendingInteractObj = null;
-    targetRing.visible = false;
-    onInteract?.(targetObj);
-  }
+  const onLockChange = () => {
+    isPointerLocked = Boolean(renderer && document.pointerLockElement === renderer.domElement);
+    onPointerLockChange?.(isPointerLocked);
+  };
+  document.addEventListener('pointerlockchange', onLockChange);
 
-  function walkToObject(obj) {
-    if (!obj || isInputLocked) return;
-    const d = Math.hypot(player.position.x - obj.x, player.position.z - obj.z);
-    if (d <= (obj.radius || 2.8)) {
-      triggerInteract(obj);
+  // === Keyboard Events (Physical e.code for Telex IME Safety) ===
+  const isTypingElement = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || el.isContentEditable;
+  };
+
+  const onKeyDown = (e) => {
+    if (isTypingElement(document.activeElement)) return;
+    if (e.code === 'Escape' && isPointerLocked) {
+      document.exitPointerLock?.();
       return;
     }
-    const tx = obj.standX ?? obj.x;
-    const tz = obj.standZ ?? (obj.z + 1.4);
-    walkTarget = { x: tx, z: tz };
-    pendingInteractObj = obj;
-    targetRing.position.set(obj.x, 0.06, obj.z);
-    targetRing.visible = true;
-  }
+    if (isInputLocked) return;
 
-  // Raycasting pointer click/tap on 3D canvas
-  const raycaster = new THREE.Raycaster();
-  const pointer = new THREE.Vector2();
-
-  function onCanvasPointerDown(e) {
-    if (!renderer || isInputLocked || e.button !== 0) {
-      pointerDownPos = null;
-      return;
-    }
-    pointerDownPos = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
-  }
-
-  function onCanvasPointerUp(e) {
-    if (!renderer || isInputLocked || !pointerDownPos) {
-      pointerDownPos = null;
-      return;
-    }
-    const start = pointerDownPos;
-    pointerDownPos = null;
-    if (e.pointerId !== start.pointerId || e.button !== 0) return;
-    if (performance.now() < ignoreClicksUntil) return;
-    if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) return;
-
-    const rect = renderer.domElement.getBoundingClientRect();
-    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    raycaster.setFromCamera(pointer, camera);
-
-    if (!zoneBuilt) return;
-    const hits = raycaster.intersectObjects(zoneBuilt.group.children, true);
-    for (const hit of hits) {
-      const id = hit.object?.userData?.interactableId;
-      if (id) {
-        const obj = (activeZone.interactables || []).find((o) => o.id === id);
-        if (obj) {
-          walkToObject(obj);
-          return;
-        }
-      }
-      if (hit.object?.name === 'ground_floor') {
-        const b = activeZone.bounds;
-        const tx = Math.max(b.minX + PLAYER_RADIUS, Math.min(b.maxX - PLAYER_RADIUS, hit.point.x));
-        const tz = Math.max(b.minZ + PLAYER_RADIUS, Math.min(b.maxZ - PLAYER_RADIUS, hit.point.z));
-        walkTarget = { x: tx, z: tz };
-        pendingInteractObj = null;
-        stuckTimer = 0;
-        targetRing.position.set(tx, 0.06, tz);
-        targetRing.visible = true;
-        return;
-      }
-    }
-  }
-
-  if (renderer) {
-    renderer.domElement.addEventListener('pointerdown', onCanvasPointerDown);
-    renderer.domElement.addEventListener('pointerup', onCanvasPointerUp);
-  }
-
-  // Keyboard listeners (uses physical e.code so Vietnamese Telex/VNI IME never traps keys!)
-  function onKeyDown(e) {
-    const tag = e.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    const code = e.code;
-    if (MOVE_CODES.has(code)) {
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
-      if (!isInputLocked) {
-        keys.add(code);
-        clearWalkTarget();
-      }
+    if (MOVE_CODES.has(e.code) || e.code === 'Space') {
       e.preventDefault();
-    } else if ((code === 'KeyE' || code === 'Enter' || code === 'Space') && !isInputLocked && nearestObj) {
-      if (tag === 'BUTTON') return;
+    }
+    keys.add(e.code);
+
+    if (e.code === 'Space') {
+      triggerJump();
+    } else if (e.code === 'KeyF' || e.code === 'KeyE') {
       e.preventDefault();
-      triggerInteract(nearestObj);
+      triggerNearestInteract();
     }
-  }
+  };
 
-  function onKeyUp(e) {
-    if (e.code) {
-      keys.delete(e.code);
-    }
-  }
+  const onKeyUp = (e) => {
+    keys.delete(e.code);
+  };
 
-  function onVisibilityChange() {
-    if (document.hidden) {
-      resetAllInputs();
-    }
-  }
+  const onWindowBlur = () => resetAllInputs();
+  const onVisibilityChange = () => {
+    if (document.hidden) resetAllInputs();
+  };
+  const onContextMenu = () => resetAllInputs();
 
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
-  window.addEventListener('blur', resetAllInputs);
-  window.addEventListener('contextmenu', resetAllInputs);
+  window.addEventListener('blur', onWindowBlur);
   document.addEventListener('visibilitychange', onVisibilityChange);
+  window.addEventListener('contextmenu', onContextMenu);
 
-  // ResizeObserver for crisp PC/Mobile sizing
-  function handleResize() {
-    if (disposed || !renderer) return;
-    const w = Math.max(container.clientWidth || 320, 320);
-    const h = Math.max(container.clientHeight || 360, 320);
+  // === Mouse Drag / Pointer Lock Look & Zoom ===
+  const onPointerDown = (e) => {
+    if (isInputLocked || !renderer) return;
+    if (e.target !== renderer.domElement) return;
+    if (performance.now() < ignoreClicksUntil) return;
+    activeDragPointerId = e.pointerId;
+    lastDragPos = { x: e.clientX, y: e.clientY };
+    pointerDownClient = { x: e.clientX, y: e.clientY };
+    renderer.domElement.setPointerCapture?.(e.pointerId);
+  };
+
+  const onPointerMove = (e) => {
+    if (isInputLocked || !renderer) return;
+    if (isPointerLocked) {
+      cameraYaw = normalizeAngle(cameraYaw - (e.movementX || 0) * 0.0038);
+      cameraPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, cameraPitch + (e.movementY || 0) * 0.003));
+      return;
+    }
+    if (activeDragPointerId === null || e.pointerId !== activeDragPointerId || !lastDragPos) return;
+    const dx = e.clientX - lastDragPos.x;
+    const dy = e.clientY - lastDragPos.y;
+    lastDragPos = { x: e.clientX, y: e.clientY };
+    cameraYaw = normalizeAngle(cameraYaw - dx * 0.0055);
+    cameraPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, cameraPitch + dy * 0.0042));
+  };
+
+  const onPointerUp = (e) => {
+    if (e.pointerId === activeDragPointerId) {
+      activeDragPointerId = null;
+      lastDragPos = null;
+      pointerDownClient = null;
+    }
+  };
+
+  const onWheel = (e) => {
+    if (isInputLocked) return;
+    e.preventDefault();
+    cameraDist = Math.max(MIN_CAM_DIST, Math.min(MAX_CAM_DIST, cameraDist + e.deltaY * 0.0045));
+  };
+
+  if (renderer) {
+    const dom = renderer.domElement;
+    dom.addEventListener('pointerdown', onPointerDown);
+    dom.addEventListener('pointermove', onPointerMove);
+    dom.addEventListener('pointerup', onPointerUp);
+    dom.addEventListener('pointercancel', onPointerUp);
+    dom.addEventListener('lostpointercapture', onPointerUp);
+    dom.addEventListener('wheel', onWheel, { passive: false });
+  }
+
+  // Resize observer
+  const onResize = () => {
+    if (!renderer || disposed) return;
+    const w = Math.max(container.clientWidth || window.innerWidth, 320);
+    const h = Math.max(container.clientHeight || 500, 320);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-  }
-  const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(handleResize) : null;
-  if (resizeObserver) resizeObserver.observe(container);
-  window.addEventListener('resize', handleResize);
+  };
+  window.addEventListener('resize', onResize);
+  const resizeObs = typeof ResizeObserver === 'function' ? new ResizeObserver(onResize) : null;
+  resizeObs?.observe(container);
 
-  // Floating 3D-to-2D labels updater
-  let labelCallback = null;
+  // Project nearby 3D interactables to floating 2D screen badges (with anti-overlap culling)
   const projVec = new THREE.Vector3();
-
-  function updateProjectedLabels() {
-    if (!labelCallback || !zoneBuilt || !renderer) return;
-    const w = renderer.domElement.clientWidth || 1;
-    const h = renderer.domElement.clientHeight || 1;
-    const worldState = getWorldState?.() || {};
-    const completed = new Set(worldState.completedObjectives || []);
-    const inv = new Set(worldState.inventory || []);
+  function updateLabels(worldState) {
+    if (!labelCb || !renderer) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const done = new Set(worldState?.completedObjectives || []);
     const candidates = [];
 
-    for (const anchor of zoneBuilt.labelAnchors) {
-      projVec.copy(anchor.worldPos).project(camera);
-      const inFrustum = projVec.z < 1 && projVec.z > -1;
+    for (const obj of activeZone.interactables || []) {
+      const dist = Math.hypot(player.position.x - obj.x, player.position.z - obj.z);
+      const showQuest = Boolean(obj.highlightWhenObjectiveMissing && !done.has(obj.highlightWhenObjectiveMissing));
+      if (dist > (showQuest ? 36 : 22)) {
+        continue;
+      }
+      projVec.set(obj.x, obj.kind === 'npc' ? 2.25 : 1.9, obj.z);
+      projVec.project(camera);
+      if (projVec.z > 1 || projVec.z < -1) continue;
       const sx = (projVec.x * 0.5 + 0.5) * w;
       const sy = (-projVec.y * 0.5 + 0.5) * h;
-      const obj = anchor.obj;
-      const dist = Math.hypot(player.position.x - obj.x, player.position.z - obj.z);
-      const prereqObjOk = !obj.requiresObjective || completed.has(obj.requiresObjective);
-      const prereqItemOk = !obj.requiresItem || inv.has(obj.requiresItem);
-      const isActionableQuest = Boolean(
-        obj.highlightWhenObjectiveMissing &&
-        !completed.has(obj.highlightWhenObjectiveMissing) &&
-        prereqObjOk &&
-        prereqItemOk
-      );
-      const isNear = nearestObj?.id === obj.id;
-      const inBounds = inFrustum && sx >= 52 && sx <= w - 52 && sy >= 54 && sy <= h - 42;
-      const shouldShow = inBounds && (isNear || isActionableQuest || (prereqObjOk && dist <= 7.2));
+      if (sx < 24 || sx > w - 24 || sy < 70 || sy > h - 60) continue;
 
       candidates.push({
         id: obj.id,
+        obj,
         label: obj.shortLabel || obj.label,
-        kind: obj.kind,
         x: sx,
         y: sy,
         dist,
-        visible: shouldShow,
-        showQuest: isActionableQuest,
-        isNear,
-        obj,
+        isNear: nearestObj?.id === obj.id,
+        showQuest,
+        visible: true,
       });
     }
 
-    // Priority sort & 2D anti-overlap culling/nudging
-    const sorted = candidates
-      .filter((c) => c.visible)
-      .sort((a, b) => {
-        if (a.isNear !== b.isNear) return a.isNear ? -1 : 1;
-        if (a.showQuest !== b.showQuest) return a.showQuest ? -1 : 1;
-        return a.dist - b.dist;
-      });
+    // Prioritize nearest + active quest badges, cull overlapping labels
+    candidates.sort((a, b) => {
+      if (a.isNear !== b.isNear) return a.isNear ? -1 : 1;
+      if (a.showQuest !== b.showQuest) return a.showQuest ? -1 : 1;
+      return a.dist - b.dist;
+    });
 
     const placed = [];
-    for (const c of sorted) {
-      let cy = c.y;
-      let collides = placed.some((p) => Math.abs(c.x - p.x) < 126 && Math.abs(cy - p.y) < 32);
-      if (collides) {
-        const shifted = cy - 34;
-        if (shifted >= 54 && !placed.some((p) => Math.abs(c.x - p.x) < 126 && Math.abs(shifted - p.y) < 32)) {
-          cy = shifted;
-          collides = false;
-        }
-      }
-      if (collides) {
+    for (const c of candidates) {
+      const estW = Math.max(88, (c.label?.length || 6) * 7.2 + 26);
+      const estH = 30;
+      const rectC = { l: c.x - estW / 2, r: c.x + estW / 2, t: c.y - estH, b: c.y };
+      const collides = placed.some((p) => !(rectC.r + 6 < p.l || rectC.l - 6 > p.r || rectC.b + 4 < p.t || rectC.t - 4 > p.b));
+      if (collides && !c.isNear) {
         c.visible = false;
       } else {
-        c.y = cy;
-        placed.push({ x: c.x, y: c.y });
+        placed.push(rectC);
       }
     }
 
-    labelCallback(candidates);
+    labelCb(candidates);
   }
 
-  // Main animation loop
+  // Main Game Loop
   function tick(now) {
     if (disposed) return;
     rafId = requestAnimationFrame(tick);
@@ -417,225 +545,219 @@ export function createWorld3DEngine({
     lastFrameTs = now;
     elapsedTime += dt;
 
-    const worldState = getWorldState?.() || {};
-    const completed = new Set(worldState.completedObjectives || []);
+    const worldState = getWorldState?.();
 
-    // Movement vector (physical e.code)
-    let ix = 0;
-    let iz = 0;
-    let usingWalkTarget = false;
+    // Camera-relative movement vector
+    let inputRight = 0;
+    let inputFwd = 0;
     if (!isInputLocked) {
-      if (keys.has('KeyW') || keys.has('ArrowUp')) iz -= 1;
-      if (keys.has('KeyS') || keys.has('ArrowDown')) iz += 1;
-      if (keys.has('KeyA') || keys.has('ArrowLeft')) ix -= 1;
-      if (keys.has('KeyD') || keys.has('ArrowRight')) ix += 1;
+      if (keys.has('KeyW') || keys.has('ArrowUp')) inputFwd += 1;
+      if (keys.has('KeyS') || keys.has('ArrowDown')) inputFwd -= 1;
+      if (keys.has('KeyD') || keys.has('ArrowRight')) inputRight += 1;
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) inputRight -= 1;
+      inputRight += joyVec.x;
+      inputFwd -= joyVec.y;
+    }
 
-      if (Math.hypot(joyVec.x, joyVec.y) > 0.12) {
-        ix = joyVec.x;
-        iz = joyVec.y;
-        clearWalkTarget();
-      }
+    const inputMag = Math.hypot(inputRight, inputFwd);
+    const isMoving = inputMag > 0.08;
+    const isSprinting = isMoving && (keys.has('ShiftLeft') || keys.has('ShiftRight') || mobileSprint);
 
-      if (ix === 0 && iz === 0 && walkTarget) {
-        usingWalkTarget = true;
-        const dx = walkTarget.x - player.position.x;
-        const dz = walkTarget.z - player.position.z;
-        const dist = Math.hypot(dx, dz);
-        if (pendingInteractObj) {
-          const objDist = Math.hypot(pendingInteractObj.x - player.position.x, pendingInteractObj.z - player.position.z);
-          if (objDist <= (pendingInteractObj.radius || 2.8) * 0.85) {
-            triggerInteract(pendingInteractObj);
-            usingWalkTarget = false;
-          }
-        }
-        if (walkTarget) {
-          if (dist < 0.25) {
-            clearWalkTarget();
-            usingWalkTarget = false;
-          } else {
-            ix = dx / dist;
-            iz = dz / dist;
-          }
-        }
+    if (isMoving) {
+      const clampedMag = Math.min(1, inputMag);
+      const nr = inputRight / inputMag;
+      const nf = inputFwd / inputMag;
+      const fx = -Math.sin(cameraYaw);
+      const fz = -Math.cos(cameraYaw);
+      const rx = Math.cos(cameraYaw);
+      const rz = -Math.sin(cameraYaw);
+      const moveX = fx * nf + rx * nr;
+      const moveZ = fz * nf + rz * nr;
+      const speed = (isSprinting ? SPRINT_SPEED : WALK_SPEED) * clampedMag;
+      tryMovePlayer(moveX * speed * dt, moveZ * speed * dt, worldState);
+      const targetRot = Math.atan2(moveX, moveZ);
+      player.rotation.y = lerpAngle(player.rotation.y, targetRot, Math.min(1, dt * 13));
+    }
+
+    // Gravity & Jump physics
+    if (!isGrounded || velY > 0) {
+      player.position.y += velY * dt;
+      velY -= GRAVITY * dt;
+      if (player.position.y > maxJumpHeight) maxJumpHeight = player.position.y;
+      if (player.position.y <= 0) {
+        player.position.y = 0;
+        velY = 0;
+        isGrounded = true;
       }
     }
 
-    const len = Math.hypot(ix, iz);
-    let isMoving = false;
-    if (len > 0.01) {
-      const prevX = player.position.x;
-      const prevZ = player.position.z;
-      const nx = ix / Math.max(1, len);
-      const nz = iz / Math.max(1, len);
-      isMoving = tryMovePlayer(nx * MOVE_SPEED * dt, nz * MOVE_SPEED * dt);
-      const movedDist = Math.hypot(player.position.x - prevX, player.position.z - prevZ);
-      if (usingWalkTarget) {
-        if (movedDist < MOVE_SPEED * dt * 0.2) {
-          stuckTimer += dt;
-          if (stuckTimer > 0.22) {
-            clearWalkTarget();
-            isMoving = false;
-          }
-        } else {
-          stuckTimer = 0;
-        }
-      }
-      const targetAngle = Math.atan2(nx, nz);
-      let diff = targetAngle - player.rotation.y;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      while (diff < -Math.PI) diff += Math.PI * 2;
-      player.rotation.y += diff * Math.min(1, dt * 14);
-    }
+    // Update character animation state machine
+    let animState = 'idle';
+    if (elapsedTime < celebrateUntil) animState = 'celebrate';
+    else if (!isGrounded) animState = 'jump';
+    else if (isSprinting) animState = 'sprint';
+    else if (isMoving) animState = 'walk';
+    updateCharacterAnimation(player, dt, animState, elapsedTime, velY);
 
-    const celebrating = elapsedTime < celebrateUntil;
-    updateChibiAnimation(player, dt, isMoving, elapsedTime, celebrating);
-
-    // Animate zone props, doors, carousels, water, lanterns, NPCs
-    if (zoneBuilt) {
-      const { animated, npcMeshes } = zoneBuilt;
-
-      for (const npc of npcMeshes.values()) {
-        updateChibiAnimation(npc, dt, false, elapsedTime + npc.position.x, false);
-      }
-
-      for (const d of animated.doors) {
-        const open = completed.has(d.unlockedBy);
-        const goalRot = open ? d.openRotY : 0;
-        d.pivot.rotation.y += (goalRot - d.pivot.rotation.y) * Math.min(1, dt * 5);
-        if (d.barMesh) {
-          d.barMesh.material.color.setHex(open ? 0x10b981 : 0xef4444);
-          d.barMesh.material.emissive.setHex(open ? 0x10b981 : 0xef4444);
+    // Subtle idle breathing for NPCs
+    if (zoneBuilt?.interactableMeshes) {
+      for (const [, mg] of zoneBuilt.interactableMeshes.entries()) {
+        if (mg.userData?.npc) {
+          updateCharacterAnimation(mg.userData.npc, dt, 'idle', elapsedTime + mg.position.x * 0.13, 0);
         }
       }
-
-      for (const c of animated.carousels) {
-        c.orbit.rotation.y += dt * 0.9;
-      }
-
-      for (const w of animated.waterMeshes) {
-        w.scale.y = 0.94 + Math.sin(elapsedTime * 7) * 0.08;
-      }
-
-      for (const l of animated.lanterns) {
-        l.mesh.position.y = 4.1 + Math.sin(elapsedTime * 2 + l.phase) * 0.09;
-      }
-
-      for (const r of animated.questRings) {
-        const isQuest = Boolean(r.obj.highlightWhenObjectiveMissing && !completed.has(r.obj.highlightWhenObjectiveMissing));
-        const isNear = nearestObj?.id === r.obj.id;
-        const pulse = isQuest ? 1 + Math.sin(elapsedTime * 5) * 0.14 : isNear ? 1.15 : 1;
-        r.mesh.scale.setScalar(pulse);
-        r.mesh.material.opacity = isQuest ? 0.92 : isNear ? 0.95 : 0.42;
-      }
     }
 
-    if (targetRing.visible) {
-      targetRing.rotation.z += dt * 2.2;
-      const p = 0.92 + Math.sin(elapsedTime * 8) * 0.1;
-      targetRing.scale.setScalar(p);
+    zoneBuilt?.update(dt, elapsedTime, worldState);
+    updateShadowFollow(false);
+    updateCamera(dt);
+
+    // Check nearest interactable
+    const nextNear = isInputLocked ? null : findNearestInteractable();
+    if (nextNear?.id !== nearestObj?.id) {
+      nearestObj = nextNear;
+      onNearestChange?.(nearestObj);
     }
 
-    updateNearest();
+    updateLabels(worldState);
 
-    // Isometric smooth follow camera (+ zoomed framing when talking to NPC)
-    let targetCamX = player.position.x * 0.85;
-    let targetCamY = 10.6;
-    let targetCamZ = player.position.z * 0.85 + 11.4;
-    let lookX = player.position.x;
-    let lookZ = player.position.z - 0.8;
-
-    if (dialogueFocusObj) {
-      lookX = (player.position.x + dialogueFocusObj.x) * 0.5;
-      lookZ = (player.position.z + dialogueFocusObj.z) * 0.5;
-      targetCamX = lookX;
-      targetCamY = 6.2;
-      targetCamZ = lookZ + 7.4;
+    // Emit telemetry for Mini-Map Radar & Area Banner (~15Hz)
+    if (onTelemetry && now - lastTelemetryTs > 66) {
+      lastTelemetryTs = now;
+      const done = new Set(worldState?.completedObjectives || []);
+      onTelemetry({
+        x: player.position.x,
+        y: player.position.y,
+        z: player.position.z,
+        rotY: player.rotation.y,
+        cameraYaw,
+        region: getRegionAt(player.position.x, player.position.z),
+        isSprinting,
+        isAirborne: !isGrounded,
+        isPointerLocked,
+        pois: (activeZone.interactables || []).map((o) => ({
+          id: o.id,
+          x: o.x,
+          z: o.z,
+          kind: o.kind,
+          hasQuest: Boolean(o.highlightWhenObjectiveMissing && !done.has(o.highlightWhenObjectiveMissing)),
+        })),
+      });
     }
-
-    camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 6);
-    camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 6);
-    camera.lookAt(lookX, 1.0, lookZ);
 
     if (renderer) {
       renderer.render(scene, camera);
     }
-    updateProjectedLabels();
   }
 
   loadZone(initialZone);
   rafId = requestAnimationFrame(tick);
 
-  const api = {
-    webglAvailable,
-    loadZone,
+  // Public QA & Debug API
+  window.__chibi3d = {
+    getDebugState() {
+      const reg = getRegionAt(player.position.x, player.position.z);
+      return {
+        zoneId: activeZone.id,
+        regionId: reg.id,
+        regionName: reg.nameVi,
+        playerX: Number(player.position.x.toFixed(3)),
+        playerY: Number(player.position.y.toFixed(3)),
+        playerZ: Number(player.position.z.toFixed(3)),
+        playerRotY: Number(player.rotation.y.toFixed(3)),
+        cameraYaw: Number(cameraYaw.toFixed(3)),
+        cameraPitch: Number(cameraPitch.toFixed(3)),
+        cameraDist: Number(cameraDist.toFixed(3)),
+        maxJumpHeight: Number(maxJumpHeight.toFixed(3)),
+        isGrounded,
+        isInputLocked,
+        nearestId: nearestObj?.id || null,
+        webglAvailable,
+        theme: currentDark ? 'dark' : 'light',
+        autoSpeakCount: window.__chibiAutoSpeakCount || 0,
+      };
+    },
+    rotateCamera(dYaw, dPitch = 0) {
+      cameraYaw = normalizeAngle(cameraYaw + dYaw);
+      cameraPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, cameraPitch + dPitch));
+      updateCamera(1.0);
+    },
+    setCameraAngles(yaw, pitch, dist) {
+      if (typeof yaw === 'number') cameraYaw = normalizeAngle(yaw);
+      if (typeof pitch === 'number') cameraPitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, pitch));
+      if (typeof dist === 'number') cameraDist = Math.max(MIN_CAM_DIST, Math.min(MAX_CAM_DIST, dist));
+      updateCamera(1.0);
+    },
+    teleportPlayer,
+    switchToRegion,
+    interactById,
+    triggerJump,
+    setSprint(flag) {
+      mobileSprint = Boolean(flag);
+    },
     setTheme,
+  };
+
+  return {
+    loadZone,
+    teleportPlayer,
+    switchToRegion,
+    setTheme,
+    updateEquipped(nextEquipped) {
+      applyCharacterCosmetics3D(player, nextEquipped);
+    },
     setJoystick(x, y) {
       joyVec.x = Math.max(-1, Math.min(1, x));
       joyVec.y = Math.max(-1, Math.min(1, y));
     },
+    setMobileSprint(flag) {
+      mobileSprint = Boolean(flag);
+    },
+    triggerJump,
+    togglePointerLock,
+    triggerNearestInteract,
+    celebrate(durationSec = 1.8) {
+      celebrateUntil = elapsedTime + durationSec;
+    },
     setInputLocked(locked, focusObj = null) {
-      const wasLocked = isInputLocked;
       isInputLocked = Boolean(locked);
-      dialogueFocusObj = focusObj;
+      dialogueFocusObj = locked ? focusObj : null;
       if (locked) {
         resetAllInputs();
-      } else if (wasLocked) {
-        resetAllInputs();
+        if (document.pointerLockElement === renderer?.domElement) {
+          document.exitPointerLock?.();
+        }
+      } else {
         ignoreClicksUntil = performance.now() + 260;
       }
     },
-    updateEquipped(nextEquipped) {
-      applyChibiCosmetics3D(player, nextEquipped);
-    },
-    celebrate(seconds = 2.0) {
-      celebrateUntil = elapsedTime + seconds;
-    },
     setLabelCallback(cb) {
-      labelCallback = cb;
-    },
-    walkToObject,
-    triggerNearestInteract: () => triggerInteract(nearestObj),
-    interactById(id) {
-      const obj = (activeZone.interactables || []).find((o) => o.id === id);
-      if (obj) triggerInteract(obj);
-    },
-    teleportPlayer(x, z) {
-      player.position.set(x, 0, z);
-      updateNearest();
-    },
-    getDebugState() {
-      return {
-        zoneId: activeZone?.id,
-        playerX: Number(player.position.x.toFixed(2)),
-        playerZ: Number(player.position.z.toFixed(2)),
-        nearestId: nearestObj?.id || null,
-        isInputLocked,
-        webglAvailable,
-      };
+      labelCb = cb;
     },
     dispose() {
       disposed = true;
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
-      window.removeEventListener('blur', resetAllInputs);
-      window.removeEventListener('contextmenu', resetAllInputs);
+      window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('contextmenu', onContextMenu);
+      window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.removeEventListener('resize', handleResize);
-      if (resizeObserver) resizeObserver.disconnect();
+      document.removeEventListener('pointerlockchange', onLockChange);
+      resizeObs?.disconnect();
       if (renderer) {
-        renderer.domElement.removeEventListener('pointerdown', onCanvasPointerDown);
-        renderer.domElement.removeEventListener('pointerup', onCanvasPointerUp);
+        const dom = renderer.domElement;
+        dom.removeEventListener('pointerdown', onPointerDown);
+        dom.removeEventListener('pointermove', onPointerMove);
+        dom.removeEventListener('pointerup', onPointerUp);
+        dom.removeEventListener('pointercancel', onPointerUp);
+        dom.removeEventListener('lostpointercapture', onPointerUp);
+        dom.removeEventListener('wheel', onWheel);
         renderer.dispose();
-        renderer.domElement.remove();
+        dom.remove();
       }
-      if (window.__chibi3d === api) {
-        delete window.__chibi3d;
-      }
+      zoneBuilt?.dispose();
+      delete window.__chibi3d;
     },
   };
-
-  window.__chibi3d = api;
-  return api;
 }
