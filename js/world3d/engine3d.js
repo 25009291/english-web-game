@@ -289,29 +289,71 @@ export function createWorld3DEngine({
     const h = renderer.domElement.clientHeight || 1;
     const worldState = getWorldState?.() || {};
     const completed = new Set(worldState.completedObjectives || []);
-    const list = [];
+    const inv = new Set(worldState.inventory || []);
+    const candidates = [];
 
     for (const anchor of zoneBuilt.labelAnchors) {
       projVec.copy(anchor.worldPos).project(camera);
-      const visible = projVec.z < 1 && projVec.z > -1;
+      const inFrustum = projVec.z < 1 && projVec.z > -1;
       const sx = (projVec.x * 0.5 + 0.5) * w;
       const sy = (-projVec.y * 0.5 + 0.5) * h;
       const obj = anchor.obj;
-      const showQuest = Boolean(obj.highlightWhenObjectiveMissing && !completed.has(obj.highlightWhenObjectiveMissing));
+      const dist = Math.hypot(player.position.x - obj.x, player.position.z - obj.z);
+      const prereqObjOk = !obj.requiresObjective || completed.has(obj.requiresObjective);
+      const prereqItemOk = !obj.requiresItem || inv.has(obj.requiresItem);
+      const isActionableQuest = Boolean(
+        obj.highlightWhenObjectiveMissing &&
+        !completed.has(obj.highlightWhenObjectiveMissing) &&
+        prereqObjOk &&
+        prereqItemOk
+      );
       const isNear = nearestObj?.id === obj.id;
-      list.push({
+      const inBounds = inFrustum && sx >= 52 && sx <= w - 52 && sy >= 54 && sy <= h - 42;
+      const shouldShow = inBounds && (isNear || isActionableQuest || (prereqObjOk && dist <= 7.2));
+
+      candidates.push({
         id: obj.id,
         label: obj.shortLabel || obj.label,
         kind: obj.kind,
         x: sx,
         y: sy,
-        visible: visible && sx >= -40 && sx <= w + 40 && sy >= -30 && sy <= h + 30,
-        showQuest,
+        dist,
+        visible: shouldShow,
+        showQuest: isActionableQuest,
         isNear,
         obj,
       });
     }
-    labelCallback(list);
+
+    // Priority sort & 2D anti-overlap culling/nudging
+    const sorted = candidates
+      .filter((c) => c.visible)
+      .sort((a, b) => {
+        if (a.isNear !== b.isNear) return a.isNear ? -1 : 1;
+        if (a.showQuest !== b.showQuest) return a.showQuest ? -1 : 1;
+        return a.dist - b.dist;
+      });
+
+    const placed = [];
+    for (const c of sorted) {
+      let cy = c.y;
+      let collides = placed.some((p) => Math.abs(c.x - p.x) < 126 && Math.abs(cy - p.y) < 32);
+      if (collides) {
+        const shifted = cy - 34;
+        if (shifted >= 54 && !placed.some((p) => Math.abs(c.x - p.x) < 126 && Math.abs(shifted - p.y) < 32)) {
+          cy = shifted;
+          collides = false;
+        }
+      }
+      if (collides) {
+        c.visible = false;
+      } else {
+        c.y = cy;
+        placed.push({ x: c.x, y: c.y });
+      }
+    }
+
+    labelCallback(candidates);
   }
 
   // Main animation loop

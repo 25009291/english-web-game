@@ -335,15 +335,80 @@ try {
     Write-Host "Mobile 360 Map Check: $($mob360 | ConvertTo-Json -Compress)" -ForegroundColor Green
     Save-Shot '06-mobile-360-map.png'
 
+    # Split-pane 800x760 & compact desktop 980x760 overlap checks
+    $overlapHelper = @'
+(() => {
+  const rectsOverlap = (a, b) => a.left < b.right - 1 && a.right > b.left + 1 && a.top < b.bottom - 1 && a.bottom > b.top + 1;
+  const vis = (el) => {
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 1 && r.height > 1;
+  };
+  const issues = [];
+  const hudItems = Array.from(document.querySelectorAll('#top-hud .hud-brand, #top-hud .desktop-nav, #top-hud .hud-stats')).filter(vis);
+  for (let i = 0; i < hudItems.length; i++) {
+    for (let j = i + 1; j < hudItems.length; j++) {
+      if (rectsOverlap(hudItems[i].getBoundingClientRect(), hudItems[j].getBoundingClientRect())) {
+        issues.push(`top-hud overlap: ${hudItems[i].className} vs ${hudItems[j].className}`);
+      }
+    }
+  }
+  const navItems = Array.from(document.querySelectorAll('#top-hud .desktop-nav .nav-item')).filter(vis);
+  for (let i = 0; i < navItems.length; i++) {
+    for (let j = i + 1; j < navItems.length; j++) {
+      if (rectsOverlap(navItems[i].getBoundingClientRect(), navItems[j].getBoundingClientRect())) {
+        issues.push(`nav-item overlap: ${navItems[i].textContent} vs ${navItems[j].textContent}`);
+      }
+    }
+  }
+  const labels = Array.from(document.querySelectorAll('.world-label')).filter(vis);
+  for (let i = 0; i < labels.length; i++) {
+    for (let j = i + 1; j < labels.length; j++) {
+      if (rectsOverlap(labels[i].getBoundingClientRect(), labels[j].getBoundingClientRect())) {
+        issues.push(`world-label overlap: ${labels[i].textContent} vs ${labels[j].textContent}`);
+      }
+    }
+  }
+  return {
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+    overflowX: document.documentElement.scrollWidth > window.innerWidth,
+    mobileNavVisible: vis(document.getElementById('mobile-nav')),
+    desktopNavVisible: vis(document.querySelector('#top-hud .desktop-nav')),
+    visibleLabels: labels.length,
+    issues
+  };
+})()
+'@
+
+    # Switch back to Chơi 3D for split-pane 800x760 & compact desktop 980x760 overlap checks
+    Eval-Js "(() => { const b = Array.from(document.querySelectorAll('#mobile-nav button, #top-hud button')).find(x => x.textContent.includes('Chơi 3D')); if (b) b.click(); return true; })()" | Out-Null
+    [void](Call-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = 800; height = 760; deviceScaleFactor = 1; mobile = $false })
+    Start-Sleep -Milliseconds 600
+    $split800 = Eval-Js $overlapHelper
+    Write-Host "Split-pane 800 Check: $($split800 | ConvertTo-Json -Compress)" -ForegroundColor Green
+    Save-Shot '07-splitpane-800-airport.png'
+
+    [void](Call-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = 980; height = 760; deviceScaleFactor = 1; mobile = $false })
+    Start-Sleep -Milliseconds 400
+    $desk980 = Eval-Js $overlapHelper
+    Write-Host "Compact Desktop 980 Check: $($desk980 | ConvertTo-Json -Compress)" -ForegroundColor Green
+    Save-Shot '08-compact-desktop-980.png'
+
     Write-Host "`n=== 3D QA Error Summary ===" -ForegroundColor Cyan
     Write-Host "Console errors: $($script:ConsoleErrors.Count)"
     Write-Host "Page errors:    $($script:PageErrors.Count)"
     Write-Host "HTTP >=400/Net: $($script:HttpErrors.Count)"
+    Write-Host "Overlap 800:    $($split800.issues.Count)"
+    Write-Host "Overlap 980:    $($desk980.issues.Count)"
     foreach ($e in $script:ConsoleErrors) { Write-Host "  [CONSOLE] $e" -ForegroundColor Red }
     foreach ($e in $script:PageErrors) { Write-Host "  [PAGE] $e" -ForegroundColor Red }
     foreach ($e in $script:HttpErrors) { Write-Host "  [HTTP] $e" -ForegroundColor Red }
+    foreach ($e in $split800.issues) { Write-Host "  [OVERLAP-800] $e" -ForegroundColor Red }
+    foreach ($e in $desk980.issues) { Write-Host "  [OVERLAP-980] $e" -ForegroundColor Red }
 
-    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or -not $gateCheck.gateUnlocked) {
+    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0 -or $mobCheck.overflowX -or $mob360.overflowX -or $split800.overflowX -or $desk980.overflowX -or $split800.issues.Count -gt 0 -or $desk980.issues.Count -gt 0 -or -not $gateCheck.gateUnlocked) {
         exit 1
     }
     Write-Host "ALL 3D QA SMOKE CHECKS PASSED!" -ForegroundColor Green

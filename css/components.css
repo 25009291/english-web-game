@@ -24,6 +24,8 @@
   color: var(--text-primary);
   text-align: left;
   min-height: 44px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .hud-brand-logo {
@@ -44,6 +46,7 @@
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .hud-brand-sub {
@@ -56,19 +59,21 @@
   display: none;
   align-items: center;
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .nav-item {
   min-height: 44px;
-  padding: 6px 10px;
+  padding: 6px 9px;
   border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 0.85rem;
+  gap: 5px;
+  font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   color: var(--text-secondary);
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
@@ -109,13 +114,19 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .top-hud {
-    padding: var(--space-2) var(--space-6);
+    padding: var(--space-2) var(--space-4);
   }
 
   .desktop-nav {
     display: flex;
+  }
+}
+
+@media (min-width: 1160px) {
+  .top-hud {
+    padding: var(--space-2) var(--space-6);
   }
 
   .hud-stat-level {
@@ -153,7 +164,7 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .mobile-nav {
     display: none;
   }
@@ -434,7 +445,7 @@
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
   .toast-root {
     bottom: 82px;
   }

@@ -19,7 +19,7 @@
   -webkit-user-select: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 959px) {
   .explore3d-shell {
     height: calc(100dvh - 130px);
     min-height: 380px;
@@ -180,16 +180,40 @@
   backdrop-filter: blur(10px);
   border: 1px solid var(--border-default);
   border-radius: 14px;
-  padding: 6px 10px;
+  padding: 5px 10px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   align-items: center;
   gap: 5px;
-  max-width: min(380px, calc(100vw - 24px));
+  max-width: min(360px, calc(100vw - 24px));
 }
 
-@media (max-width: 767px) {
+.explore3d-inv-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.explore3d-inv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 959px) {
   .explore3d-hud-top {
     flex-direction: column;
     align-items: stretch;
@@ -204,37 +228,8 @@
   }
   .explore3d-inventory-card {
     max-width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
     padding: 4px 8px;
   }
-  .explore3d-inv-label {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .explore3d-inv-chip {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-}
-
-.explore3d-inv-label {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--text-muted);
-}
-
-.explore3d-inv-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 8px;
-  border-radius: 9999px;
-  background: var(--bg-surface-subtle);
-  border: 1px solid var(--border-default);
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--text-primary);
 }
 
 /* Controls Hint (Desktop) */
