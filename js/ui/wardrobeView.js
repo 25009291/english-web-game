@@ -69,7 +69,7 @@ export function renderWardrobeView(container, ctx) {
           el('h1', { style: { margin: '0 0 4px' }, textContent: 'Tủ đồ Chibi & Hộ chiếu' }),
           el('p', {
             style: { margin: '0', color: 'var(--text-secondary)' },
-            textContent: 'Dùng Xu Du lịch để mua trang phục mới, thử biểu cảm và xem bộ sưu tập Dấu hộ chiếu.',
+            textContent: 'Dùng Xu Du lịch để mua trang phục mới — đồ bạn mặc sẽ hiển thị trực tiếp trên nhân vật Chibi 3D khi đi khám phá!',
           }),
         ]),
         el('div', { className: 'badge', style: { fontSize: '1rem', padding: '8px 14px' }, textContent: `🪙 ${coins} Xu Du lịch` }),

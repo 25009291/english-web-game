@@ -4,8 +4,8 @@ export function createStore(initialSave) {
   let state = {
     save: initialSave,
     route: {
-      tab: 'map',
-      cityId: null,
+      tab: 'explore',
+      cityId: 'singapore',
       stageId: null
     },
     manifest: null,

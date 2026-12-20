@@ -238,7 +238,7 @@ try {
     Write-Host "`n[3/4] Launching headless browser via CDP..." -ForegroundColor Cyan
     $cdpPort = Get-FreeTcpPort
     $browserExe = Find-BrowserExe
-    $browserArgs = "--headless=new --remote-debugging-port=$cdpPort --user-data-dir=`"$profileDir`" --no-first-run --no-default-browser-check --disable-gpu --window-size=1280,800 about:blank"
+    $browserArgs = "--headless=new --remote-debugging-port=$cdpPort --user-data-dir=`"$profileDir`" --no-first-run --no-default-browser-check --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=1280,800 about:blank"
     $browserProc = Start-Process -FilePath $browserExe -ArgumentList $browserArgs -PassThru
 
     $wsUrl = $null

@@ -5,12 +5,14 @@ import { stopSpeaking } from './services/speechService.js';
 import { playSound } from './services/soundFx.js';
 import { getTravelerLevel } from './engine/gameEngine.js';
 import { renderWorldMapView } from './ui/worldMapView.js';
+import { renderExplore3dView } from './ui/explore3dView.js';
 import { renderStageView } from './ui/stageView.js';
 import { renderPhrasebookView } from './ui/phrasebookView.js';
 import { renderWardrobeView } from './ui/wardrobeView.js';
 import { renderSettingsView } from './ui/settingsView.js';
 
 const NAV_ITEMS = [
+  { tab: 'explore', label: 'Chơi 3D', icon: '🎮' },
   { tab: 'map', label: 'Bản đồ', icon: '🗺️' },
   { tab: 'phrasebook', label: 'Sổ tay', icon: '📖' },
   { tab: 'wardrobe', label: 'Tủ đồ', icon: '🎒' },
@@ -118,7 +120,7 @@ function renderTopHud(topHudEl, state, ctx) {
   brandBtn.append(logo, brandTextWrap);
   brandBtn.addEventListener('click', () => {
     playSound('click', save.settings.soundFx);
-    ctx.navigate('map');
+    ctx.navigate('explore');
   });
 
   // Desktop Navigation
@@ -290,9 +292,13 @@ async function bootstrap() {
 
     activeRouteKey = nextRouteKey;
     appMainEl.replaceChildren();
+    appMainEl.classList.toggle('is-explore-mode', route.tab === 'explore');
 
     let cleanupFn;
     switch (route.tab) {
+      case 'explore':
+        cleanupFn = renderExplore3dView(appMainEl, ctx);
+        break;
       case 'stage':
         cleanupFn = renderStageView(appMainEl, ctx);
         break;

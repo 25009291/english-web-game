@@ -35,9 +35,9 @@
       "stampNameVi": "Dấu Nhà hát Opera Sydney",
       "taglineVi": "Mua SIM & vé xe buýt, đặt tour tham quan, mua sắm & làm quen tại hostel",
       "stageCount": 4,
-      "available": true,
-      "comingSoon": false,
-      "dataPath": "./data/cities/sydney.json",
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
       "unlockRequirement": {
         "previousCityId": "singapore",
         "minCompletedStages": 3
@@ -56,9 +56,9 @@
       "stampNameVi": "Dấu Tháp Big Ben London",
       "taglineVi": "Đặt bàn & lưu ý dị ứng, đổi trả hàng hóa, tìm đồ thất lạc & giao tiếp lịch sự",
       "stageCount": 4,
-      "available": true,
-      "comingSoon": false,
-      "dataPath": "./data/cities/london.json",
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
       "unlockRequirement": {
         "previousCityId": "sydney",
         "minCompletedStages": 3
@@ -77,9 +77,9 @@
       "stampNameVi": "Dấu Nữ thần Tự do New York",
       "taglineVi": "Xử lý hủy chuyến bay, mua thuốc, khiếu nại dịch vụ & kết nối sự kiện",
       "stageCount": 4,
-      "available": true,
-      "comingSoon": false,
-      "dataPath": "./data/cities/new-york.json",
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
       "unlockRequirement": {
         "previousCityId": "london",
         "minCompletedStages": 3
@@ -98,9 +98,9 @@
       "stampNameVi": "Dấu Thư viện Oxford",
       "taglineVi": "Thuyết trình học thuật, tranh luận lịch sự, thành ngữ thực tế & họp đối tác",
       "stageCount": 4,
-      "available": true,
-      "comingSoon": false,
-      "dataPath": "./data/cities/oxford.json",
+      "available": false,
+      "comingSoon": true,
+      "dataPath": null,
       "unlockRequirement": {
         "previousCityId": "new-york",
         "minCompletedStages": 3

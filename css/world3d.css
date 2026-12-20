@@ -1,0 +1,431 @@
+/* 3D Isometric Exploration Stage & In-World RPG Overlay */
+
+.app-main.is-explore-mode {
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  padding-bottom: 0;
+}
+
+.explore3d-shell {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 74px);
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 767px) {
+  .explore3d-shell {
+    height: calc(100dvh - 130px);
+    min-height: 380px;
+  }
+}
+
+.explore3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.explore3d-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Projected 3D Labels */
+.world-labels-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.world-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+  backdrop-filter: blur(6px);
+}
+
+.world-label:hover {
+  background: rgba(37, 99, 235, 0.92);
+}
+
+.world-label.is-near {
+  background: #2563eb;
+  border-color: #fde047;
+  box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.35);
+}
+
+.world-label-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 0.7rem;
+  font-weight: 900;
+  animation: pulseQuest 1.1s ease-in-out infinite;
+}
+
+@keyframes pulseQuest {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* Top Floating HUD over 3D world */
+.explore3d-hud-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 8;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.explore3d-hud-card {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  max-width: min(360px, calc(100vw - 24px));
+}
+
+.explore3d-zone-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.explore3d-quest-text {
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.explore3d-zone-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.explore3d-zone-pill {
+  padding: 4px 8px;
+  min-height: 30px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explore3d-zone-pill.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.explore3d-zone-pill:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.explore3d-inventory-card {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  max-width: min(380px, calc(100vw - 24px));
+}
+
+@media (max-width: 767px) {
+  .explore3d-hud-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .explore3d-hud-card {
+    max-width: 100%;
+    padding: 6px 10px;
+  }
+  .explore3d-quest-text {
+    font-size: 0.74rem;
+  }
+  .explore3d-inventory-card {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 8px;
+  }
+  .explore3d-inv-label {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .explore3d-inv-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.explore3d-inv-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.explore3d-inv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Controls Hint (Desktop) */
+.explore3d-hint-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 899px) {
+  .explore3d-hint-bar {
+    display: none;
+  }
+}
+
+/* Mobile Virtual Joystick */
+.virtual-joystick {
+  position: absolute;
+  left: 14px;
+  bottom: 18px;
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.32);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  z-index: 9;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 900px) and (pointer: fine) {
+  .virtual-joystick {
+    display: none;
+  }
+}
+
+.explore3d-shell.has-overlay .virtual-joystick,
+.explore3d-shell.has-overlay .explore3d-hint-bar {
+  display: none;
+}
+
+.virtual-joystick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--brand-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transform: translate(0, 0);
+}
+
+/* Contextual Interact Button */
+.explore3d-interact-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 24px;
+  z-index: 9;
+  min-height: 52px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 150px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.explore3d-interact-btn:hover {
+  background: var(--brand-primary-hover);
+}
+
+.explore3d-interact-btn.is-hidden {
+  display: none;
+}
+
+/* In-World RPG Dialogue / Interaction Overlay */
+.rpg-overlay {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  z-index: 20;
+  max-width: 780px;
+  margin: 0 auto;
+  max-height: min(68dvh, 490px);
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
+  backdrop-filter: blur(14px);
+  border: 2px solid var(--brand-primary);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+  display: grid;
+  gap: 10px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.rpg-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rpg-speaker-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.rpg-line-en {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2px 0;
+  line-height: 1.42;
+}
+
+.rpg-line-vi {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 4px 0 0;
+  line-height: 1.4;
+}
+
+.rpg-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.rpg-options-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.rpg-options-grid .option-btn {
+  min-height: 44px;
+  text-align: left;
+  padding: 10px 12px;
+}
+
+.rpg-feedback-box {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rpg-feedback-box.ok {
+  background: var(--semantic-success-bg);
+  border: 1px solid var(--semantic-success);
+  color: var(--text-primary);
+}
+
+.rpg-feedback-box.err {
+  background: var(--semantic-error-bg);
+  border: 1px solid var(--semantic-error);
+  color: var(--text-primary);
+}
+
+.rpg-overlay .cloze-input {
+  font-size: 16px;
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-default);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+}

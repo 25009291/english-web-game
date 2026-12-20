@@ -31,6 +31,17 @@ export function getLocalDateString(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+export function createDefaultWorld3dState() {
+  return {
+    currentCityId: 'singapore',
+    currentZoneId: 'sg_zone_airport',
+    unlockedZoneIds: ['sg_zone_airport'],
+    completedObjectives: [],
+    inspectedPropIds: [],
+    inventory: ['item_passport']
+  };
+}
+
 export function createDefaultSaveData() {
   return {
     schemaVersion: '1.0.0',
@@ -57,6 +68,7 @@ export function createDefaultSaveData() {
     },
     phrasebook: {},
     customPhrasebook: [],
+    world3d: createDefaultWorld3dState(),
     settings: {
       theme: 'system',
       soundFx: true,
@@ -79,6 +91,7 @@ export function validateSaveData(candidate) {
     'wardrobe',
     'phrasebook',
     'customPhrasebook',
+    'world3d',
     'settings'
   ];
   if (!hasOnlyKeys(candidate, topAllowed)) {
@@ -218,6 +231,33 @@ export function validateSaveData(candidate) {
     }
   }
 
+  // world3d (optional for backwards compatibility with legacy v1 saves)
+  if (candidate.world3d !== undefined) {
+    const w3 = candidate.world3d;
+    const w3Allowed = [
+      'currentCityId',
+      'currentZoneId',
+      'unlockedZoneIds',
+      'completedObjectives',
+      'inspectedPropIds',
+      'inventory'
+    ];
+    if (!isPlainObject(w3) || !hasOnlyKeys(w3, w3Allowed)) {
+      return { ok: false, errorVi: 'Dữ liệu thế giới 3D (world3d) không đúng cấu trúc.' };
+    }
+    if (typeof w3.currentCityId !== 'string' || w3.currentCityId.length < 1) {
+      return { ok: false, errorVi: 'Thành phố hiện tại trong thế giới 3D không hợp lệ.' };
+    }
+    if (typeof w3.currentZoneId !== 'string' || w3.currentZoneId.length < 1) {
+      return { ok: false, errorVi: 'Khu vực hiện tại trong thế giới 3D không hợp lệ.' };
+    }
+    for (const arrKey of ['unlockedZoneIds', 'completedObjectives', 'inspectedPropIds', 'inventory']) {
+      if (!Array.isArray(w3[arrKey]) || !w3[arrKey].every((id) => typeof id === 'string')) {
+        return { ok: false, errorVi: `Danh sách ${arrKey} trong world3d không hợp lệ.` };
+      }
+    }
+  }
+
   // settings
   const s = candidate.settings;
   if (!isPlainObject(s) || !hasOnlyKeys(s, ['theme', 'soundFx', 'ttsRate', 'preferTypingOverVoice'])) {
@@ -237,6 +277,9 @@ export function validateSaveData(candidate) {
   normalized.customPhrasebook = Array.isArray(normalized.customPhrasebook)
     ? normalized.customPhrasebook
     : [];
+  if (!normalized.world3d) {
+    normalized.world3d = createDefaultWorld3dState();
+  }
 
   return { ok: true, data: normalized };
 }

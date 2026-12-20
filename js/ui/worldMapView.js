@@ -1,5 +1,7 @@
 import { getTravelerLevel, isCityUnlocked } from '../engine/gameEngine.js';
 import { playSound } from '../services/soundFx.js';
+import { createDefaultWorld3dState } from '../state/storage.js';
+import { SINGAPORE_3D_ZONES } from '../world3d/singapore3dData.js';
 import { renderChibiSvg, renderPassportStampSvg } from './chibiRenderer.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -90,6 +92,15 @@ export function renderWorldMapView(container, ctx) {
   const heroActions = el('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } }, [
     el('button', {
       type: 'button',
+      className: 'btn btn-primary btn-sm',
+      textContent: '🎮 Vào Thế giới 3D',
+      onClick: () => {
+        playSound('click', soundEnabled);
+        ctx.navigate('explore');
+      },
+    }),
+    el('button', {
+      type: 'button',
       className: 'btn btn-secondary btn-sm',
       textContent: 'Sổ tay Từ vựng',
       onClick: () => {
@@ -178,7 +189,46 @@ export function renderWorldMapView(container, ctx) {
     cityHeader.appendChild(stampBox);
     card.appendChild(cityHeader);
 
-    if (isPlayable && cityPack && Array.isArray(cityPack.stages)) {
+    if (cityMeta.cityId === 'singapore') {
+      const w3 = save.world3d || createDefaultWorld3dState();
+      const unlockedZones = new Set(w3.unlockedZoneIds || ['sg_zone_airport']);
+      const zoneList = el('div', { className: 'stage-list' });
+      for (const zone of SINGAPORE_3D_ZONES) {
+        const zUnlocked = unlockedZones.has(zone.id);
+        const enterZone = () => {
+          if (!zUnlocked) return;
+          playSound('click', soundEnabled);
+          ctx.store.updateSave((draft) => {
+            if (!draft.world3d) draft.world3d = createDefaultWorld3dState();
+            draft.world3d.currentZoneId = zone.id;
+          });
+          ctx.navigate('explore');
+        };
+        zoneList.appendChild(
+          el('div', {
+            className: `stage-node${zUnlocked ? ' completed' : ''}`,
+            style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' },
+          }, [
+            el('div', { style: { minWidth: '0', flex: '1 1 220px' } }, [
+              el('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' } }, [
+                el('span', { className: 'badge', textContent: `Khu vực 3D ${zone.order}` }),
+                el('span', { className: 'chip', textContent: zone.theme }),
+              ]),
+              el('h3', { style: { margin: '2px 0' }, textContent: zone.nameVi }),
+              el('p', { style: { margin: '0', fontSize: '0.875rem', color: 'var(--text-secondary)' }, textContent: zone.subtitleVi }),
+            ]),
+            el('button', {
+              type: 'button',
+              className: zUnlocked ? 'btn btn-primary' : 'btn btn-ghost btn-sm',
+              disabled: !zUnlocked,
+              textContent: zUnlocked ? '🎮 Khám phá 3D' : '🔒 Khóa',
+              onClick: enterZone,
+            }),
+          ])
+        );
+      }
+      card.appendChild(zoneList);
+    } else if (isPlayable && cityPack && Array.isArray(cityPack.stages)) {
       const stages = [...cityPack.stages].sort((a, b) => a.order - b.order);
       const completedCount = stages.filter((s) => stageResults[s.id]?.completed).length;
       const pct = stages.length > 0 ? Math.round((completedCount / stages.length) * 100) : 0;
@@ -306,7 +356,7 @@ export function renderWorldMapView(container, ctx) {
         }, [
           el('span', {
             style: { fontSize: '0.9rem', color: 'var(--text-muted)' },
-            textContent: `Mở khóa sau khi hoàn thành chặng trước (${cityMeta.level}).`,
+            textContent: `Đang nâng cấp lên Thế giới Phiêu lưu 3D (${cityMeta.level}) — mở sau khi duyệt Singapore 3D.`,
           }),
           el('button', {
             type: 'button',

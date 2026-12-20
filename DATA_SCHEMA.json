@@ -518,6 +518,18 @@
           "type": "array",
           "items": { "$ref": "#/$defs/CustomVocabEntry" }
         },
+        "world3d": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currentCityId": { "type": "string", "minLength": 1 },
+            "currentZoneId": { "type": "string", "minLength": 1 },
+            "unlockedZoneIds": { "type": "array", "items": { "type": "string" } },
+            "completedObjectives": { "type": "array", "items": { "type": "string" } },
+            "inspectedPropIds": { "type": "array", "items": { "type": "string" } },
+            "inventory": { "type": "array", "items": { "type": "string" } }
+          }
+        },
         "settings": {
           "type": "object",
           "required": ["theme", "soundFx", "ttsRate", "preferTypingOverVoice"],
