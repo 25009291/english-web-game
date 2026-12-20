@@ -568,3 +568,71 @@
   background: var(--bg-surface-subtle);
   color: var(--text-primary);
 }
+
+/* Mini-map Waypoint Distance Badge */
+.explore3d-wp-badge {
+  pointer-events: auto;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(254, 240, 138, 0.85);
+  background: rgba(225, 29, 72, 0.9);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  white-space: nowrap;
+  max-width: 158px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.35);
+}
+
+.explore3d-wp-badge.is-hidden {
+  display: none;
+}
+
+/* NPC Travel Conversation Hub & Vocab Card */
+.npc-quest-choice {
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.92), rgba(253, 230, 138, 0.72));
+  border-color: #f59e0b;
+  color: #1e293b;
+  font-weight: 800;
+}
+
+.npc-topic-choice.is-asked {
+  border-color: var(--semantic-success);
+  opacity: 0.86;
+}
+
+.npc-vocab-card {
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--brand-primary) 10%, var(--bg-surface-subtle));
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 38%, var(--border-default));
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  display: grid;
+  gap: 6px;
+}
+
+.npc-xp-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #10b981;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* Keep toasts clear of open RPG dialogue boxes */
+body:has(.explore3d-shell.has-overlay) .toast-root {
+  top: 84px;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  align-items: center;
+}

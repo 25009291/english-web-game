@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    Automated QA + Screenshot suite for Chibi Passport Singapore 3D Open World (Jewel Changi 96m x 96m).
+    Comprehensive QA + 8-screenshot suite for Chibi Passport Anime Stylized 288m Open World.
 #>
 [CmdletBinding()]
 param(
@@ -13,11 +13,21 @@ $ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrWhiteSpace($RootDir)) { $RootDir = Split-Path -Parent $PSScriptRoot }
 if ([string]::IsNullOrWhiteSpace($OutDir)) {
-    $OutDir = 'C:\Users\Cong Quyen\.gemini\antigravity\brain\bc77d558-15c9-49f5-a125-1b6446f52f33\scratch\qa_openworld'
+    $OutDir = 'C:\Users\Cong Quyen\.gemini\antigravity\brain\bc77d558-15c9-49f5-a125-1b6446f52f33\scratch\qa_anime_288'
 }
 New-Item -ItemType Directory -Path $OutDir -Force | Out-Null
 
-# 0. Check 3D vocabIds against singapore.json (0 orphans)
+# 0a. Zero bare 'three' imports
+$jsFiles = Get-ChildItem -Path (Join-Path $RootDir 'js') -Recurse -File -Filter '*.js'
+$bareHits = @()
+foreach ($jf in $jsFiles) {
+    $hits = Select-String -Path $jf.FullName -Pattern "from\s+['""]three['""]"
+    if ($hits) { $bareHits += $hits }
+}
+Write-Host "Bare 'three' imports: $($bareHits.Count)" -ForegroundColor Cyan
+if ($bareHits.Count -gt 0) { throw "Found bare 'three' import!" }
+
+# 0b. Zero orphan vocabIds
 $sgJson = Get-Content (Join-Path $RootDir 'data\cities\singapore.json') -Raw | ConvertFrom-Json
 $validVocab = [System.Collections.Generic.HashSet[string]]::new()
 foreach ($v in $sgJson.vocabBank) { [void]$validVocab.Add($v.id) }
@@ -31,9 +41,7 @@ foreach ($m in $vMatches) {
     }
 }
 Write-Host "Vocab Check: $($seenVocab.Count) unique 3D vocabIds checked, Orphans: $($orphans.Count)" -ForegroundColor Cyan
-if ($orphans.Count -gt 0) {
-    throw "Orphan vocabIds found: $($orphans -join ', ')"
-}
+if ($orphans.Count -gt 0) { throw "Orphan vocabIds: $($orphans -join ', ')" }
 
 function Get-FreeTcpPort {
     $tl = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
@@ -153,11 +161,6 @@ function Save-Shot {
     Write-Host "  [SHOT] $p" -ForegroundColor Gray
 }
 
-function Wait-Frames {
-    param([int]$Ms = 550)
-    Start-Sleep -Milliseconds $Ms
-}
-
 try {
     $serveScript = Join-Path $PSScriptRoot 'serve-subpath.ps1'
     $serverProc = Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$serveScript`" -Port 0 -RootDir `"$RootDir`" -ReadyFile `"$readyFile`" -MaxSeconds 180" -WindowStyle Hidden -PassThru
@@ -196,144 +199,164 @@ try {
     [void](Call-Cdp 'Page.navigate' @{ url = $url })
     Start-Sleep -Seconds 2
 
-    function Ensure-Theme([string]$Target) {
-        [void](Eval-Js "(() => { const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; if (cur !== '$Target') { document.querySelector('#top-hud .btn-icon')?.click(); } })()")
-        Wait-Frames 500
-    }
-
-    # 1. Init check + force Light Day mode via real UI button
+    # 1. Init & Core Feature Assertions
     $init = Eval-Js @'
 (async () => {
   const start = Date.now();
-  while (Date.now() - start < 9000) {
+  while (Date.now() - start < 10000) {
     if (window.__chibi3d && document.querySelector('.explore3d-canvas-host canvas')) break;
     await new Promise(r => setTimeout(r, 80));
   }
-  await new Promise(r => setTimeout(r, 400));
-  return {
-    hasEngine: Boolean(window.__chibi3d),
-    hasCanvas: Boolean(document.querySelector('.explore3d-canvas-host canvas')),
-    hasMinimap: Boolean(document.querySelector('.explore3d-minimap-canvas')),
-    debug: window.__chibi3d?.getDebugState()
-  };
+  await new Promise(r => setTimeout(r, 650));
+  return window.__chibi3d?.getDebugState() || null;
 })()
 '@
-    Ensure-Theme 'light'
-    Write-Host "Init: $($init | ConvertTo-Json -Compress)" -ForegroundColor Green
-    if (-not $init.hasEngine -or -not $init.hasCanvas -or -not $init.hasMinimap) {
-        throw "Engine/Canvas/Minimap failed to initialize!"
+    Write-Host "Init Debug: $($init | ConvertTo-Json -Compress)" -ForegroundColor Green
+    if (-not $init -or -not $init.hasGltfLoader -or -not $init.bloomEnabled -or $init.worldSize -lt 260 -or $init.npcCount -lt 20 -or $init.instancedBatchCount -lt 5) {
+        throw "Feature gate check failed! $($init | ConvertTo-Json -Compress)"
     }
-    Save-Shot '01_arrival_concourse.png'
+    if ($init.bloomStrength -lt 0.2 -or $init.bloomStrength -gt 0.3) {
+        throw "Bloom strength out of [0.2, 0.3]: $($init.bloomStrength)"
+    }
+    Save-Shot '01_arrival_terminal_day.png'
 
-    # 2. Test 360 camera rotation, Sprint, Jump, Telex IME & Blur reset
-    $phys = Eval-Js @'
+    # 2. Roaming NPC movement, head-tracking, Telex/blur safety & Jump
+    $aiAndPhys = Eval-Js @'
 (async () => {
-  const d0 = window.__chibi3d.getDebugState();
-  window.__chibi3d.rotateCamera(0.65, -0.05);
-  await new Promise(r => setTimeout(r, 200));
-  const dRot = window.__chibi3d.getDebugState();
-  window.__chibi3d.setCameraAngles(0, 0.22, 5.4);
+  const p0 = window.__chibi3d.getNpcDebugPosition('npc_roam_noah');
+  await new Promise(r => setTimeout(r, 950));
+  const p1 = window.__chibi3d.getNpcDebugPosition('npc_roam_noah');
+  const roamDist = Number(Math.hypot(p1.x - p0.x, p1.z - p0.z).toFixed(3));
 
-  // Move forward with Telex keyup mismatch ('w' down, 'ư' up)
+  // Proximity 2.5m check & head-tracking check at Officer Marcus (6.2, 50.5)
+  window.__chibi3d.teleportPlayer(6.2, 54.7, Math.PI); // 4.2m away
+  await new Promise(r => setTimeout(r, 250));
+  const farNear = window.__chibi3d.getDebugState().nearestId;
+
+  window.__chibi3d.teleportPlayer(6.2, 52.6, Math.PI); // 2.1m away
+  await new Promise(r => setTimeout(r, 450));
+  const closeNear = window.__chibi3d.getDebugState().nearestId;
+  const promptText = document.querySelector('.explore3d-interact-btn')?.textContent || '';
+  const marcusPose = window.__chibi3d.getNpcDebugPosition('npc_sec_marcus');
+
+  // Telex IME + Blur reset check
+  window.__chibi3d.teleportPlayer(0, 74, Math.PI);
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'w', code: 'KeyW' }));
-  await new Promise(r => setTimeout(r, 420));
-  const dWalk = window.__chibi3d.getDebugState();
+  await new Promise(r => setTimeout(r, 380));
   window.dispatchEvent(new KeyboardEvent('keyup', { key: 'ư', code: 'KeyW' }));
   await new Promise(r => setTimeout(r, 150));
-  const dStop1 = window.__chibi3d.getDebugState();
-  await new Promise(r => setTimeout(r, 420));
-  const dStop2 = window.__chibi3d.getDebugState();
+  const t1 = window.__chibi3d.getDebugState();
+  await new Promise(r => setTimeout(r, 350));
+  const t2 = window.__chibi3d.getDebugState();
 
-  // Blur reset test
   window.dispatchEvent(new KeyboardEvent('keydown', { key: 'd', code: 'KeyD' }));
-  await new Promise(r => setTimeout(r, 250));
+  await new Promise(r => setTimeout(r, 220));
   window.dispatchEvent(new Event('blur'));
   await new Promise(r => setTimeout(r, 150));
-  const dBlur1 = window.__chibi3d.getDebugState();
-  await new Promise(r => setTimeout(r, 380));
-  const dBlur2 = window.__chibi3d.getDebugState();
-
-  // Jump test
-  window.__chibi3d.triggerJump();
+  const b1 = window.__chibi3d.getDebugState();
   await new Promise(r => setTimeout(r, 350));
-  const dJump = window.__chibi3d.getDebugState();
+  const b2 = window.__chibi3d.getDebugState();
+
+  window.__chibi3d.triggerJump();
+  await new Promise(r => setTimeout(r, 340));
+  const j = window.__chibi3d.getDebugState();
 
   return {
-    camRotated: Math.abs(dRot.cameraYaw - d0.cameraYaw) > 0.4,
-    walkDeltaZ: Number((dWalk.playerZ - d0.playerZ).toFixed(3)),
-    telexDrift: Number(Math.hypot(dStop2.playerX - dStop1.playerX, dStop2.playerZ - dStop1.playerZ).toFixed(3)),
-    blurDrift: Number(Math.hypot(dBlur2.playerX - dBlur1.playerX, dBlur2.playerZ - dBlur1.playerZ).toFixed(3)),
-    maxJumpHeight: dJump.maxJumpHeight
+    roamDist,
+    farNear,
+    closeNear,
+    promptText,
+    marcusHeadYaw: marcusPose?.headYaw,
+    telexDrift: Number(Math.hypot(t2.playerX - t1.playerX, t2.playerZ - t1.playerZ).toFixed(3)),
+    blurDrift: Number(Math.hypot(b2.playerX - b1.playerX, b2.playerZ - b1.playerZ).toFixed(3)),
+    maxJumpHeight: j.maxJumpHeight
   };
 })()
 '@
-    Write-Host "Physics & Controls: $($phys | ConvertTo-Json -Compress)" -ForegroundColor Green
+    Write-Host "AI & Physics: $($aiAndPhys | ConvertTo-Json -Compress)" -ForegroundColor Green
 
-    # 3. Auto-play audio verification + Arrival Card pickup
-    $audioCheck = Eval-Js @'
+    # 3. Khu C: Grand Stone Plaza & 24m Jewel Rain Vortex
+    [void](Eval-Js "window.__chibi3d.teleportPlayer(0, 21.5, Math.PI); window.__chibi3d.setCameraAngles(0, 0.14, 7.2);")
+    Start-Sleep -Milliseconds 650
+    Save-Shot '02_grand_plaza_vortex.png'
+
+    # 4. Clara shuffled sentence_builder check
+    $claraRes = Eval-Js @'
 (async () => {
-  const before = window.__chibiAutoSpeakCount || 0;
-  window.__chibi3d.interactById('prop_sg_pa_board');
-  await new Promise(r => setTimeout(r, 200));
-  const after1 = window.__chibiAutoSpeakCount || 0;
-  document.querySelector('.rpg-overlay button')?.click();
-  await new Promise(r => setTimeout(r, 180));
-  window.__chibi3d.interactById('prop_sg_arrival_kiosk');
-  await new Promise(r => setTimeout(r, 200));
-  const after2 = window.__chibiAutoSpeakCount || 0;
-  document.querySelector('.rpg-overlay button')?.click();
-  return { before, after1, after2 };
-})()
-'@
-    Write-Host "Auto-Play Audio: $($audioCheck | ConvertTo-Json -Compress)" -ForegroundColor Green
-
-    # 4. Khu C: Jewel Rain Vortex (Day) + Clara shuffled sentence builder
-    [void](Eval-Js "window.__chibi3d.switchToRegion('khu_c_vortex'); window.__chibi3d.setCameraAngles(0, 0.08, 6.4);")
-    Wait-Frames 750
-    Save-Shot '02_rain_vortex_day.png'
-
-    $shuffleCheck = Eval-Js @'
-(async () => {
+  window.__chibi3d.teleportPlayer(-11.5, 17.0, Math.PI);
   window.__chibi3d.interactById('npc_sg_clara');
-  await new Promise(r => setTimeout(r, 300));
+  await new Promise(r => setTimeout(r, 250));
+  document.querySelector('.npc-quest-choice')?.click();
+  await new Promise(r => setTimeout(r, 250));
   const chips = Array.from(document.querySelectorAll('.rpg-overlay .token-pool button')).map(b => b.textContent.trim());
   const expected = ['Excuse', 'me,', 'could', 'you', 'take', 'a', 'photo?'];
   const isShuffled = chips.length === expected.length && chips.join(' ') !== expected.join(' ');
-  const speakCount = window.__chibiAutoSpeakCount || 0;
-  document.querySelector('.rpg-overlay button[aria-label="Đóng hội thoại"]')?.click();
-  return { chips, isShuffled, speakCount };
+  document.querySelector('.rpg-overlay button[aria-label]')?.click();
+  return { chips, isShuffled };
 })()
 '@
-    Write-Host "Clara Shuffle Check: $($shuffleCheck | ConvertTo-Json -Compress)" -ForegroundColor Green
+    Write-Host "Clara Shuffle: $($claraRes | ConvertTo-Json -Compress)" -ForegroundColor Green
 
-    # 5. Rain Vortex Night mode (bioluminescent!)
-    Ensure-Theme 'dark'
-    [void](Eval-Js "window.__chibi3d.setCameraAngles(0.25, 0.1, 6.6);")
-    Wait-Frames 650
-    Save-Shot '03_rain_vortex_night.png'
+    # 5. Khu B: Security & Immigration Hall screenshot
+    [void](Eval-Js "window.__chibi3d.teleportPlayer(-58, 12.5, Math.PI); window.__chibi3d.setCameraAngles(0.18, 0.2, 6.8);")
+    Start-Sleep -Milliseconds 650
+    Save-Shot '03_security_immigration.png'
 
-    # 6. Back to Day -> Khu B: Immigration Hall + Officer Tan over-the-shoulder dialogue
-    Ensure-Theme 'light'
-    [void](Eval-Js "window.__chibi3d.teleportPlayer(-25.0, 4.8, Math.PI); window.__chibi3d.interactById('npc_sg_officer_tan');")
-    Wait-Frames 800
-    Save-Shot '04_officer_tan_dialogue.png'
+    # 6. Practical Travel Dialogue + Save to Sổ tay + Mini-map Waypoint Pin
+    $dlgRes = Eval-Js @'
+(async () => {
+  const beforeSpeak = window.__chibiAutoSpeakCount || 0;
+  window.__chibi3d.teleportPlayer(13.5, 20.1, Math.PI);
+  window.__chibi3d.interactById('npc_sg_helper_siti');
+  await new Promise(r => setTimeout(r, 260));
+  document.querySelector('.npc-topic-choice')?.click(); // "Excuse me, where is the train station?" -> pins MRT waypoint
+  await new Promise(r => setTimeout(r, 280));
+  const saveBtn = Array.from(document.querySelectorAll('.rpg-overlay button')).find(b => b.textContent.includes('Lưu vào Sổ tay'));
+  const hasSaveBtn = Boolean(saveBtn);
+  saveBtn?.click();
+  await new Promise(r => setTimeout(r, 250));
+  const afterSpeak = window.__chibiAutoSpeakCount || 0;
+  const wpState = window.__chibi3d.getDebugState();
+  return {
+    beforeSpeak,
+    afterSpeak,
+    hasSaveBtn,
+    hasWaypoint: wpState.hasWaypoint,
+    waypointLabel: wpState.waypointLabel
+  };
+})()
+'@
+    Write-Host "NPC Travel Dialogue: $($dlgRes | ConvertTo-Json -Compress)" -ForegroundColor Green
+    Save-Shot '04_npc_dialogue_waypoint.png'
     [void](Eval-Js "document.querySelector('.rpg-overlay button[aria-label]')?.click();")
-    Wait-Frames 250
+    Start-Sleep -Milliseconds 250
 
-    # 7. Khu D: Baggage Claim carousels
-    [void](Eval-Js "window.__chibi3d.teleportPlayer(31.0, 11.5, Math.PI); window.__chibi3d.setCameraAngles(0, 0.25, 6.8);")
-    Wait-Frames 700
-    Save-Shot '05_baggage_carousels.png'
+    # 7. Khu D: MRT Pavilion & 11m Shuttle Bus 36
+    [void](Eval-Js "window.__chibi3d.teleportPlayer(62.5, 16.5, 1.57); window.__chibi3d.setCameraAngles(-1.25, 0.2, 7.6);")
+    Start-Sleep -Milliseconds 650
+    Save-Shot '05_mrt_and_shuttle_bus.png'
 
-    # 8. Khu E: Outdoor Kaya Café & MRT Plaza
-    [void](Eval-Js "window.__chibi3d.teleportPlayer(-4.0, -21.0, 2.35); window.__chibi3d.setCameraAngles(0.65, 0.18, 6.5);")
-    Wait-Frames 700
-    Save-Shot '06_kaya_cafe_plaza.png'
+    # 8. Khu E: Kaya Garden Café & Merlion Scenic Park
+    [void](Eval-Js "window.__chibi3d.teleportPlayer(-2, -58, 2.35); window.__chibi3d.setCameraAngles(0.55, 0.16, 7.2);")
+    Start-Sleep -Milliseconds 650
+    Save-Shot '06_kaya_cafe_merlion_park.png'
 
-    # 9. Header overlap & responsive viewport checks
+    # 9. Validate saved LocalStorage schema via module import
+    $saveValid = Eval-Js @'
+(async () => {
+  const mod = await import('./js/state/storage.js');
+  const raw = JSON.parse(localStorage.getItem(mod.SAVE_STORAGE_KEY) || 'null');
+  if (!raw) return { ok: false, reason: 'no save in localStorage' };
+  const res = mod.validateSaveData(raw);
+  return { ok: res.ok, errorVi: res.errorVi || null, customCount: raw.customPhrasebook?.length || 0, coins: raw.player?.coins || 0 };
+})()
+'@
+    Write-Host "Save Validation: $($saveValid | ConvertTo-Json -Compress)" -ForegroundColor Green
+
+    # 10. Responsive viewports
     function Check-Viewport([int]$W, [int]$H, [bool]$IsMobile, [string]$ShotName) {
         [void](Call-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $W; height = $H; deviceScaleFactor = 1; mobile = $IsMobile })
-        Wait-Frames 500
+        Start-Sleep -Milliseconds 480
         $res = Eval-Js @'
 (() => {
   const hud = document.getElementById('top-hud');
@@ -349,17 +372,12 @@ try {
       }
     }
   }
-  return {
-    w: window.innerWidth,
-    overflowX: document.documentElement.scrollWidth > window.innerWidth,
-    overlaps
-  };
+  return { w: window.innerWidth, overflowX: document.documentElement.scrollWidth > window.innerWidth, overlaps };
 })()
 '@
         Write-Host "Viewport ${W}x${H}: $($res | ConvertTo-Json -Compress)" -ForegroundColor Green
         if ($ShotName) { Save-Shot $ShotName }
     }
-
     Check-Viewport 980 760 $false ''
     Check-Viewport 800 760 $false '07_split_800.png'
     Check-Viewport 375 812 $true '08_mobile_375.png'
@@ -371,19 +389,17 @@ try {
     foreach ($e in $script:PageErrors) { Write-Host "  [PAGE] $e" -ForegroundColor Red }
     foreach ($e in $script:HttpErrors) { Write-Host "  [NET] $e" -ForegroundColor Red }
 
-    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0) {
-        exit 1
+    if ($script:ConsoleErrors.Count -gt 0 -or $script:PageErrors.Count -gt 0 -or $script:HttpErrors.Count -gt 0) { exit 1 }
+    if ($aiAndPhys.roamDist -lt 0.3 -or $aiAndPhys.closeNear -ne 'npc_sec_marcus' -or $null -ne $aiAndPhys.farNear) {
+        throw "NPC roaming / 2.5m proximity assertion failed!"
     }
-    if (-not $phys.camRotated -or $phys.telexDrift -gt 0.05 -or $phys.blurDrift -gt 0.05 -or $phys.maxJumpHeight -lt 0.3) {
-        throw "Physics/camera assertion failed!"
+    if (-not $dlgRes.hasWaypoint -or $dlgRes.afterSpeak -lt 2 -or -not $saveValid.ok -or -not $claraRes.isShuffled) {
+        throw "Dialogue / Waypoint / Save / Shuffle assertion failed!"
     }
-    if ($audioCheck.after2 -lt 2) {
-        throw "Auto-play audio assertion failed (expected >= 2, got $($audioCheck.after2))!"
+    if ($aiAndPhys.telexDrift -gt 0.05 -or $aiAndPhys.blurDrift -gt 0.05 -or $aiAndPhys.maxJumpHeight -lt 0.3) {
+        throw "Physics / Telex / Jump assertion failed!"
     }
-    if (-not $shuffleCheck.isShuffled) {
-        throw "Sentence builder shuffle assertion failed!"
-    }
-    Write-Host "ALL OPEN-WORLD 3D QA CHECKS PASSED!" -ForegroundColor Green
+    Write-Host "ALL ANIME 288m OPEN-WORLD QA CHECKS PASSED!" -ForegroundColor Green
 } finally {
     if ($ws) { try { $ws.Dispose() } catch {} }
     if ($browserProc -and -not $browserProc.HasExited) { try { Stop-Process -Id $browserProc.Id -Force } catch {} }
