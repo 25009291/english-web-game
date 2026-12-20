@@ -1,0 +1,1322 @@
+{
+  "schemaVersion": "1.0.0",
+  "cityId": "oxford",
+  "order": 5,
+  "nameEn": "Oxford",
+  "nameVi": "Oxford",
+  "countryEn": "United Kingdom",
+  "level": "C1",
+  "accentColor": "#EC4899",
+  "defaultTtsLang": "en-GB",
+  "stampId": "stamp_uk_oxford",
+  "unlockRequirement": {
+    "previousCityId": "new-york",
+    "minCompletedStages": 3
+  },
+  "stages": [
+    {
+      "id": "ox_stage_1",
+      "order": 1,
+      "titleVi": "Thuyết trình & Hỏi đáp học thuật",
+      "titleEn": "Academic Presentation & Q&A",
+      "descriptionVi": "Trình bày kết quả nghiên cứu, nhấn mạnh điểm cốt lõi, thừa nhận giới hạn (caveat) và phản hồi câu hỏi hội thảo tại Oxford.",
+      "sceneTheme": "conference",
+      "level": "C1",
+      "isBossStage": false,
+      "rewardCoins": 70,
+      "questions": [
+        {
+          "id": "ox_s1_q1",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Examination Schools Hall",
+            "lineEn": "Thank you for that engaging talk. We now have time for a brief Q&A regarding your methodology.",
+            "lineVi": "Cảm ơn bài thuyết trình hấp dẫn của bạn. Bây giờ chúng ta có ít phút hỏi đáp về phương pháp nghiên cứu.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "A scholar asks a sharp question about your sample size. Which reply sounds most composed and C1-appropriate?",
+          "promptVi": "Một học giả đặt câu hỏi sắc bén về cỡ mẫu nghiên cứu của bạn. Câu trả lời nào thể hiện bản lĩnh học thuật C1 nhất?",
+          "hintVi": "Ghi nhận câu hỏi hay + nêu rõ 'caveat' (điểm cần lưu ý) thay vì phòng thủ.",
+          "options": [
+            {
+              "textEn": "That's a pertinent observation. One caveat we openly acknowledge is the relatively small sample size, which future work aims to expand.",
+              "noteVi": "Lập luận sắc sảo, điềm tĩnh và đúng chuẩn học thuật."
+            },
+            {
+              "textEn": "You didn't listen properly; my sample is obviously big enough.",
+              "noteVi": "Phản ứng phòng thủ và thiếu chuyên nghiệp."
+            },
+            {
+              "textEn": "Maybe I forgot to count the participants yesterday.",
+              "noteVi": "Làm mất uy tín nghiên cứu."
+            },
+            {
+              "textEn": "Let's skip the question and order coffee instead.",
+              "noteVi": "Né tránh câu hỏi học thuật."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Ở trình độ C1, khi bị chất vấn, hãy khen tinh tế (\"pertinent observation\") rồi nêu \"caveat\" (lưu ý/giới hạn) một cách minh bạch và chỉ ra hướng mở rộng.",
+          "ttsText": "That's a pertinent observation. One caveat we openly acknowledge is the relatively small sample size.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_caveat", "v_ox_methodology", "v_ox_address_question"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q2",
+          "type": "listening",
+          "level": "C1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Radcliffe Lecture Theatre",
+            "lineEn": "Listen to the keynote speaker's concluding remarks.",
+            "lineVi": "Nghe phần kết luận của diễn giả chính tại hội thảo.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What does the speaker identify as the key takeaway of the empirical findings?",
+          "promptVi": "Diễn giả nhấn mạnh điều gì là bài học cốt lõi từ các kết quả thực nghiệm?",
+          "hintVi": "Nghe kỹ phần ngay sau cụm 'the key takeaway'.",
+          "audioScriptEn": "While several variables remain to be explored, our empirical findings strongly substantiate the hypothesis. The key takeaway is that micro-practice yields far greater long-term retention than cramming, with clear implications for curriculum design.",
+          "audioScriptVi": "Mặc dù còn nhiều biến số cần khám phá, các kết quả thực nghiệm của chúng tôi củng cố mạnh mẽ giả thuyết. Điểm cốt lõi cần nhớ là việc luyện tập ngắn đều đặn mang lại khả năng ghi nhớ dài hạn vượt trội so với học nhồi nhét, với những hàm ý rõ rệt cho thiết kế chương trình.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Cramming before exams outperforms daily practice" },
+            { "textEn": "Short, regular practice drives stronger long-term retention" },
+            { "textEn": "Empirical findings disproved the original hypothesis" },
+            { "textEn": "Curriculum design does not affect memory" }
+          ],
+          "correctIndex": 1,
+          "explanationVi": "\"Substantiate\" nghĩa là chứng minh/củng cố bằng bằng chứng. \"Key takeaway\" là thông điệp chính người nghe nên mang về sau buổi nói chuyện.",
+          "ttsText": "The key takeaway is that micro-practice yields far greater long-term retention than cramming.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_empirical", "v_ox_findings", "v_ox_substantiate", "v_ox_key_takeaway", "v_ox_implications"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q3",
+          "type": "cloze",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Examination Schools",
+            "lineEn": "Strong academic claims require solid data behind them.",
+            "lineVi": "Các nhận định học thuật thuyết phục cần có dữ liệu vững chắc hậu thuẫn.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Fill in the formal verb meaning 'provide evidence to support or prove'.",
+          "promptVi": "Điền động từ trang trọng mang nghĩa 'chứng minh, củng cố bằng bằng chứng'.",
+          "hintVi": "Bắt đầu bằng 's-u-b-...': ___ this claim.",
+          "sentenceWithBlank": "Further longitudinal studies are needed to ___ this claim.",
+          "acceptedAnswers": ["substantiate", "validate", "support"],
+          "explanationVi": "\"Substantiate\" là động từ học thuật C1 đắt giá, mạnh và chính xác hơn từ \"prove\" hay \"show\" trong báo cáo và thuyết trình.",
+          "ttsText": "Further longitudinal studies are needed to substantiate this claim.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_substantiate"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q4",
+          "type": "sentence_builder",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Lecture Hall",
+            "lineEn": "You want to briefly transition to answering a participant's question.",
+            "lineVi": "Bạn muốn chuyển ý lịch sự để trả lời trực tiếp câu hỏi của khán giả.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Arrange the words into a polished Q&A transition.",
+          "promptVi": "Ghép các từ thành câu mở đầu phần giải đáp câu hỏi chuyên nghiệp.",
+          "hintVi": "Dùng 'address your question' ở cuối vế.",
+          "tokens": ["Allow", "me", "to", "address", "your", "question", "briefly."],
+          "acceptedSentences": [
+            "Allow me to address your question briefly.",
+            "Allow me to address your question briefly"
+          ],
+          "explanationVi": "Dùng \"address a question/concern\" (giải quyết/trả lời một câu hỏi hoặc mối quan ngại) nghe chín chắn và chuẩn mực hơn \"answer\" rất nhiều trong hội thảo.",
+          "ttsText": "Allow me to address your question briefly.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_address_question"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q5",
+          "type": "error_id",
+          "level": "C1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Symposium",
+            "lineEn": "Remember to use the right preposition with 'implications'.",
+            "lineVi": "Nhớ dùng đúng giới từ đi kèm danh từ 'implications'.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect preposition in this sentence.",
+          "promptVi": "Chạm vào giới từ dùng sai sau danh từ 'implications'.",
+          "hintVi": "Cụm chuẩn là 'implications for + [lĩnh vực]'.",
+          "segments": ["These findings", "carry significant", "implications about", "public education policy."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "These findings carry significant implications for public education policy.",
+          "explanationVi": "Collocation học thuật chuẩn xác là \"have/carry implications FOR something\" (có hệ quả/hàm ý đối với lĩnh vực nào), không dùng \"about\".",
+          "ttsText": "These findings carry significant implications for public education policy.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_implications", "v_ox_findings"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q6",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Lecture Hall",
+            "lineEn": "Our research relies on empirical observation rather than pure speculation.",
+            "lineVi": "Nghiên cứu của chúng tôi dựa trên quan sát thực nghiệm thay vì suy đoán thuần túy.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What does 'empirical' mean?",
+          "promptVi": "Tính từ 'empirical' có nghĩa là gì?",
+          "hintVi": "Đối lập với suy đoán lý thuyết suông.",
+          "options": [
+            { "textEn": "Based on observation, experiments, or real-world data", "noteVi": "Chính xác: thực nghiệm." },
+            { "textEn": "Driven purely by personal opinion", "noteVi": "Sai nghĩa." },
+            { "textEn": "Related to ancient royal empires", "noteVi": "Nhầm với 'imperial'." },
+            { "textEn": "Written informally as a joke", "noteVi": "Sai nghĩa." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Đừng nhầm \"empirical\" (dựa trên thực nghiệm/dữ liệu thực tế) với \"imperial\" (thuộc về đế quốc).",
+          "ttsText": "Our research relies on empirical observation.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_empirical"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s1_q7",
+          "type": "speaking",
+          "level": "C1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Dr. Bennett",
+            "npcRole": "Symposium Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Symposium Podium",
+            "lineEn": "Could you summarise the central message for our audience before closing?",
+            "lineVi": "Bạn có thể tóm tắt thông điệp trung tâm cho khán giả trước khi kết thúc không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Deliver the key takeaway sentence highlighting empirical implications.",
+          "promptVi": "Nêu điểm cốt lõi (key takeaway) nhấn mạnh kết quả và hàm ý thực tế.",
+          "hintVi": "Đọc rõ 'key takeaway', 'findings', và 'implications'.",
+          "targetSpeechEn": "The key takeaway is that our findings carry clear implications for lifelong learning.",
+          "acceptedTranscripts": [
+            "The key takeaway is that our findings carry clear implications for lifelong learning",
+            "Our key takeaway is the findings have clear implications for learning",
+            "The key takeaway is our findings have implications for lifelong learning"
+          ],
+          "expectedKeywords": ["key takeaway", "findings", "implications"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "The key ___ is that our findings carry clear implications for lifelong learning.",
+            "acceptedAnswers": ["takeaway"]
+          },
+          "explanationVi": "Cách kết bài thuyết trình C1 hoàn hảo: gói gọn thông điệp bằng \"The key takeaway is that...\" và gắn liền với \"implications for...\".",
+          "ttsText": "The key takeaway is that our findings carry clear implications for lifelong learning.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_key_takeaway", "v_ox_findings", "v_ox_implications"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ox_stage_2",
+      "order": 2,
+      "titleVi": "Tranh luận & Phản biện lịch sự",
+      "titleEn": "Diplomatic Debate & Nuance",
+      "descriptionVi": "Thừa nhận một phần lập luận của đối phương (concede), phản biện sắc sảo nhưng nhã nhặn và tìm điểm chung.",
+      "sceneTheme": "conference",
+      "level": "C1",
+      "isBossStage": false,
+      "rewardCoins": 75,
+      "questions": [
+        {
+          "id": "ox_s2_q1",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Opponent",
+            "npcAvatar": "professor",
+            "location": "Oxford Union Debating Chamber",
+            "lineEn": "I argue that AI translation tools will soon make learning foreign languages obsolete.",
+            "lineVi": "Tôi cho rằng công cụ dịch bằng AI sẽ sớm khiến việc học ngoại ngữ trở nên lỗi thời.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Concede one valid point, then offer a nuanced counterargument.",
+          "promptVi": "Thừa nhận một điểm hợp lý rồi đưa ra phản biện tinh tế kiểu tranh luận Oxford.",
+          "hintVi": "Sử dụng cấu trúc nhượng bộ + phản đề ('While I concede..., we shouldn't overlook...').",
+          "options": [
+            {
+              "textEn": "While I concede that AI speeds up basic translation, we shouldn't overlook the cultural nuance required for genuine trust.",
+              "noteVi": "Mẫu phản biện C1 chuẩn mực: nhượng bộ có chọn lọc rồi đưa luận điểm sâu sắc."
+            },
+            {
+              "textEn": "That is completely stupid and makes zero sense.",
+              "noteVi": "Công kích cá nhân, phá vỡ tinh thần tranh luận lịch sự."
+            },
+            {
+              "textEn": "Yes, nobody needs to learn English ever again.",
+              "noteVi": "Đồng ý mù quáng, không đưa ra phản biện."
+            },
+            {
+              "textEn": "I prefer ordering flat white coffee in Sydney.",
+              "noteVi": "Lạc đề."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Chiến thuật tranh luận đỉnh cao ở C1 là \"concede and counter\": dùng \"While I concede that...\" để tỏ ra khách quan trước khi bẻ lại bằng \"we shouldn't overlook...\".",
+          "ttsText": "While I concede that AI speeds up basic translation, we shouldn't overlook the cultural nuance required for genuine trust.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_concede", "v_ox_nuanced", "v_ox_overlook"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q2",
+          "type": "listening",
+          "level": "C1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Moderator",
+            "npcAvatar": "professor",
+            "location": "Oxford Union",
+            "lineEn": "Listen to how the moderator seeks consensus between two viewpoints.",
+            "lineVi": "Nghe cách người điều phối tìm điểm chung giữa hai luồng ý kiến.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What role is the speaker temporarily taking to test the argument?",
+          "promptVi": "Diễn giả tạm thời đóng vai trò gì để kiểm thử độ vững của lập luận?",
+          "hintVi": "Nghe thành ngữ 'play devil's ___'.",
+          "audioScriptEn": "Before we wrap up, allow me to play devil's advocate for a moment. Suppose funding drops by half — can we still find common ground on a phased rollout rather than cancelling the initiative?",
+          "audioScriptVi": "Trước khi khép lại, cho phép tôi tạm đứng ở vai trò phản biện thử nhé. Giả sử nguồn tài trợ giảm một nửa — liệu chúng ta vẫn có thể tìm điểm chung để triển khai theo từng giai đoạn thay vì hủy bỏ sáng kiến không?",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Playing devil's advocate to stress-test the plan" },
+            { "textEn": "Resigning from the university board" },
+            { "textEn": "Refusing to hear any counterarguments" },
+            { "textEn": "Cancelling the funding permanently" }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Play devil's advocate\" là thành ngữ chỉ việc cố tình đưa ra ý kiến ngược lại để kiểm tra xem lập luận/kế hoạch có lỗ hổng nào không.",
+          "ttsText": "Allow me to play devil's advocate for a moment.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_devils_advocate", "v_ox_common_ground"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q3",
+          "type": "cloze",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Opponent",
+            "npcAvatar": "professor",
+            "location": "Oxford Union",
+            "lineEn": "We seem to have reached opposite conclusions on remote schooling.",
+            "lineVi": "Chúng ta dường như đi đến kết luận trái ngược về việc học từ xa.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Complete the diplomatic phrase meaning 'I politely disagree'.",
+          "promptVi": "Điền động từ để hoàn thành cụm từ bất đồng quan điểm một cách rất lịch sự.",
+          "hintVi": "Thành ngữ: I ___ to differ.",
+          "sentenceWithBlank": "I respect your view, though I'm afraid I must ___ to differ on that point.",
+          "acceptedAnswers": ["beg"],
+          "explanationVi": "\"I beg to differ\" là cách nói lịch sự nhưng dứt khoát mang nghĩa \"Tôi xin phép giữ quan điểm khác\". Đậm chất Anh Quốc!",
+          "ttsText": "I respect your view, though I must beg to differ on that point.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_beg_to_differ"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q4",
+          "type": "sentence_builder",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Union",
+            "lineEn": "Both sides have strong arguments and you want to move toward agreement.",
+            "lineVi": "Cả hai bên đều có lý lẽ vững chắc, bạn muốn hướng tới điểm chung.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Arrange the words to call for shared ground in the debate.",
+          "promptVi": "Ghép các từ thành câu kêu gọi tìm điểm chung giữa hai quan điểm.",
+          "hintVi": "Bắt đầu bằng 'Let's try to find...'.",
+          "tokens": ["Let's", "try", "to", "find", "some", "common", "ground."],
+          "acceptedSentences": [
+            "Let's try to find some common ground.",
+            "Let's try to find some common ground"
+          ],
+          "explanationVi": "\"Find common ground\" là cụm thiết yếu khi thương lượng hay tranh luận giúp chuyển hướng từ đối đầu sang hợp tác.",
+          "ttsText": "Let's try to find some common ground.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_common_ground"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q5",
+          "type": "error_id",
+          "level": "C1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Chair",
+            "npcAvatar": "professor",
+            "location": "Oxford Union",
+            "lineEn": "Watch out for double contrast markers in formal writing and speech.",
+            "lineVi": "Tránh dùng trùng hai liên từ tương phản trong cùng một câu phức.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the redundant/incorrect word in this C1 sentence.",
+          "promptVi": "Chạm vào phần thừa/sai ngữ pháp trong câu nhượng bộ bên dưới.",
+          "hintVi": "Đã có 'Although' ở đầu câu thì KHÔNG được dùng 'but' ở mệnh đề sau.",
+          "segments": ["Although your counterargument", "is compelling,", "but we must still", "verify the cost."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "Although your counterargument is compelling, we must still verify the cost.",
+          "explanationVi": "Lỗi kinh điển của người Việt khi nói tiếng Anh nâng cao: dùng cả \"Although\" lẫn \"but\" trong một câu. Chỉ giữ một trong hai!",
+          "ttsText": "Although your counterargument is compelling, we must still verify the cost.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_counterargument"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q6",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Tutor",
+            "npcAvatar": "professor",
+            "location": "Balliol College Tutorial",
+            "lineEn": "I appreciate how nuanced your analysis of global trade is.",
+            "lineVi": "Tôi đánh giá cao sự phân tích tinh tế, đa chiều của bạn về thương mại toàn cầu.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What does a 'nuanced' argument show?",
+          "promptVi": "Một lập luận 'nuanced' thể hiện điều gì?",
+          "hintVi": "Không nhìn mọi thứ chỉ trắng hoặc đen.",
+          "options": [
+            { "textEn": "Subtle distinctions and appreciation of multiple perspectives", "noteVi": "Chính xác: tinh tế, nhiều sắc thái." },
+            { "textEn": "Oversimplified black-and-white thinking", "noteVi": "Trái nghĩa hoàn toàn." },
+            { "textEn": "Loud emotional shouting", "noteVi": "Không đúng." },
+            { "textEn": "Complete indifference to evidence", "noteVi": "Không đúng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Nuanced\" là tính từ C1 cực đẹp để mô tả quan điểm sâu sắc, hiểu rõ những sắc thái tinh tế thay vì kết luận cực đoan.",
+          "ttsText": "I appreciate how nuanced your analysis is.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_nuanced"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s2_q7",
+          "type": "speaking",
+          "level": "C1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Professor Hayes",
+            "npcRole": "Debate Opponent",
+            "npcAvatar": "professor",
+            "location": "Oxford Union",
+            "lineEn": "Surely faster automation will only eliminate jobs without creating new ones?",
+            "lineVi": "Chẳng phải tự động hóa nhanh hơn sẽ chỉ làm mất việc mà không tạo ra việc mới sao?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Politely disagree and invite a look for common ground.",
+          "promptVi": "Bất đồng lịch sự ('beg to differ') và đề xuất tìm điểm chung.",
+          "hintVi": "Đọc rõ 'beg to differ', 'overlook', hoặc 'common ground'.",
+          "targetSpeechEn": "I beg to differ, though I believe we can still find common ground.",
+          "acceptedTranscripts": [
+            "I beg to differ though I believe we can still find common ground",
+            "I must beg to differ but we can find common ground",
+            "I beg to differ let's find common ground"
+          ],
+          "expectedKeywords": ["beg to differ", "common ground"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "I beg to differ, though I believe we can still find common ground." },
+              { "textEn": "Allow me to address the luggage belt at Terminal 3." },
+              { "textEn": "Your analysis completely ignores the timetable." },
+              { "textEn": "Please waive the late checkout fee immediately." }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Phong thái tranh luận C1 lịch lãm: \"I beg to differ\" để giữ vững lập trường mà vẫn tôn trọng đối phương, rồi mở cửa bằng \"find common ground\".",
+          "ttsText": "I beg to differ, though I believe we can still find common ground.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_beg_to_differ", "v_ox_common_ground"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ox_stage_3",
+      "order": 3,
+      "titleVi": "Ẩn ý & Idioms thực tế tại Oxford",
+      "titleEn": "Subtext, Understatement & Idioms",
+      "descriptionVi": "Đọc vị cách nói giảm nói tránh kiểu Anh, hiểu ẩn ý (subtext) và vận dụng thành ngữ chuẩn xác trong đời sống C1.",
+      "sceneTheme": "street",
+      "level": "C1",
+      "isBossStage": false,
+      "rewardCoins": 75,
+      "questions": [
+        {
+          "id": "ox_s3_q1",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Blackwell's Bookshop Café",
+            "lineEn": "You asked a British colleague what they thought of your draft. They smiled and said, 'Quite interesting — perhaps a little brave in places.'",
+            "lineVi": "Bạn hỏi đồng nghiệp người Anh nhận xét về bản thảo. Họ mỉm cười bảo: 'Khá thú vị — có vài chỗ hơi táo bạo đấy.'",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Reading between the lines, what does the colleague probably mean?",
+          "promptVi": "Hiểu theo ẩn ý giao tiếp kiểu Anh (understatement), đồng nghiệp đang thực sự nghĩ gì?",
+          "hintVi": "Người Anh nổi tiếng với nghệ thuật nói giảm nói tránh rất lịch sự.",
+          "options": [
+            {
+              "textEn": "Some parts are risky or unconvincing and likely need revision",
+              "noteVi": "Chuẩn xác! 'Brave' và 'quite interesting' kiểu Anh thường là lời góp ý khéo."
+            },
+            {
+              "textEn": "It is guaranteed to win the Nobel Prize tomorrow",
+              "noteVi": "Hiểu sai hoàn toàn sắc thái Anh."
+            },
+            {
+              "textEn": "They didn't read a single word of the paper",
+              "noteVi": "Không đúng."
+            },
+            {
+              "textEn": "They want you to publish it unchanged immediately",
+              "noteVi": "Ngược lại với ẩn ý."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Nghệ thuật \"British understatement\" (nói giảm nói tránh) là bài học vàng ở C1: \"quite interesting\" hoặc \"a little brave\" thường là lời chê khéo rằng bạn nên chỉnh sửa lại!",
+          "ttsText": "Reading between the lines, 'a little brave' often means it needs careful revision.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_read_between_lines", "v_ox_understatement"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q2",
+          "type": "listening",
+          "level": "C1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Botanic Garden Walk",
+            "lineEn": "Listen to Evelyn reflect on a missed deadline that turned out well.",
+            "lineVi": "Nghe Evelyn kể về một lần trễ hạn nhưng hóa ra lại mang đến điều tích cực.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Why does Evelyn call the delay a 'blessing in disguise'?",
+          "promptVi": "Vì sao Evelyn gọi sự chậm trễ đó là 'blessing in disguise'?",
+          "hintVi": "Nghe xem điều tốt đẹp nào bất ngờ xảy ra nhờ việc trễ hạn.",
+          "audioScriptEn": "Missing our first launch window felt like a disaster, yet it turned out to be a blessing in disguise. The extra month let us fix a major flaw and integrate cutting-edge feedback tools.",
+          "audioScriptVi": "Việc lỡ đợt ra mắt đầu tiên ban đầu tưởng như thảm họa, nhưng hóa ra lại là 'trong cái rủi có cái may'. Một tháng thêm đó giúp tụi mình sửa lỗi lớn và tích hợp công cụ phản hồi tiên tiến nhất.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "It allowed them to fix a flaw and upgrade the product" },
+            { "textEn": "It permanently destroyed the project" },
+            { "textEn": "It forced everyone to ignore user feedback" },
+            { "textEn": "It doubled the office rent" }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"A blessing in disguise\" tương đương thành ngữ Việt \"trong cái rủi có cái may\" — việc ban đầu tưởng tệ nhưng sau lại hóa tốt.",
+          "ttsText": "Missing our first launch window turned out to be a blessing in disguise.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_blessing_in_disguise", "v_ox_cutting_edge"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q3",
+          "type": "cloze",
+          "level": "C1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Covered Market Café",
+            "lineEn": "Hyper-connected smartphones help us learn, yet they distract us constantly.",
+            "lineVi": "Điện thoại thông minh vừa giúp ta học tốt hơn, vừa dễ làm mất tập trung.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Complete the idiom meaning something with both advantages and serious drawbacks.",
+          "promptVi": "Điền danh từ hoàn thành thành ngữ 'con dao hai lưỡi'.",
+          "hintVi": "A double-edged ___.",
+          "sentenceWithBlank": "Constant connectivity is a double-edged ___ for modern learners.",
+          "acceptedAnswers": ["sword"],
+          "explanationVi": "\"A double-edged sword\" (con dao hai lưỡi) diễn đạt cực gọn những yếu tố vừa mang lại lợi ích vừa tiềm ẩn mặt trái.",
+          "ttsText": "Constant connectivity is a double-edged sword for modern learners.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_double_edged_sword"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q4",
+          "type": "sentence_builder",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Seminar Room",
+            "lineEn": "A huge budget deficit exists, yet nobody in the meeting wants to mention it.",
+            "lineVi": "Một vấn đề hiển nhiên đang hiện diện nhưng không ai trong phòng họp dám nhắc tới.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Arrange the words to name the obvious issue everyone avoids.",
+          "promptVi": "Ghép các từ thành câu nhắc khéo về 'con voi trong phòng' (vấn đề hiển nhiên bị né tránh).",
+          "hintVi": "Bắt đầu bằng 'Let's address the...'.",
+          "tokens": ["Let's", "address", "the", "elephant", "in", "the", "room."],
+          "acceptedSentences": [
+            "Let's address the elephant in the room.",
+            "Let's address the elephant in the room"
+          ],
+          "explanationVi": "\"The elephant in the room\" là một vấn đề rất lớn và ai cũng thấy rõ nhưng mọi người đều lảng tránh không nhắc tới.",
+          "ttsText": "Let's address the elephant in the room.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_elephant_in_room"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q5",
+          "type": "error_id",
+          "level": "C1",
+          "skill": "collocation",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Bodleian Courtyard",
+            "lineEn": "Your lecture raised several ideas I'll reflect on tonight.",
+            "lineVi": "Bài giảng của bạn gợi ra nhiều điều đáng để tôi suy ngẫm tối nay.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect word in this fixed idiom.",
+          "promptVi": "Chạm vào từ dùng sai trong thành ngữ 'điều đáng suy ngẫm'.",
+          "hintVi": "Thành ngữ chuẩn là 'food FOR thought' (thức ăn cho tư duy).",
+          "segments": ["That seminar", "certainly gave us", "plenty of food to thought", "for next term."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "That seminar certainly gave us plenty of food for thought for next term.",
+          "explanationVi": "Cụm thành ngữ cố định là \"food for thought\" (điều đáng để suy ngẫm nghiêm túc), không dùng \"food to thought\".",
+          "ttsText": "That seminar certainly gave us plenty of food for thought.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_food_for_thought"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q6",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "Oxford Science Park",
+            "lineEn": "They are developing cutting-edge language diagnostics.",
+            "lineVi": "Họ đang phát triển công cụ chẩn đoán ngôn ngữ tiên tiến bậc nhất.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What does 'cutting-edge' mean?",
+          "promptVi": "Tính từ 'cutting-edge' mang nghĩa gì?",
+          "hintVi": "Tiên phong, đi đầu về công nghệ hoặc ý tưởng.",
+          "options": [
+            { "textEn": "Extremely advanced, innovative, and at the forefront", "noteVi": "Chính xác!" },
+            { "textEn": "Dangerous because of sharp metal blades", "noteVi": "Nghĩa đen sai." },
+            { "textEn": "Outdated and replaced ten years ago", "noteVi": "Trái nghĩa." },
+            { "textEn": "Budget-friendly for students", "noteVi": "Không đúng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Cutting-edge\" (tiên tiến bậc nhất) là tính từ C1 cực chuộng khi nói về công nghệ, nghiên cứu và đổi mới sáng tạo.",
+          "ttsText": "They are developing cutting-edge language diagnostics.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_cutting_edge"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s3_q7",
+          "type": "speaking",
+          "level": "C1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Evelyn",
+            "npcRole": "Oxford Fellow",
+            "npcAvatar": "traveler",
+            "location": "High Street Bookshop",
+            "lineEn": "What did you think of today's lively seminar on AI ethics?",
+            "lineVi": "Bạn nghĩ sao về buổi hội thảo sôi nổi hôm nay về đạo đức AI?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Comment using 'double-edged sword' and 'food for thought'.",
+          "promptVi": "Bình luận rằng công nghệ đó là con dao hai lưỡi và để lại nhiều điều đáng suy ngẫm.",
+          "hintVi": "Đọc rõ 'double-edged sword' và 'food for thought'.",
+          "targetSpeechEn": "It is a double-edged sword, and today gave me plenty of food for thought.",
+          "acceptedTranscripts": [
+            "It's a double edged sword and today gave me plenty of food for thought",
+            "It is a double-edged sword and gave me food for thought",
+            "That's a double edged sword with plenty of food for thought"
+          ],
+          "expectedKeywords": ["double", "sword", "food for thought"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "cloze",
+            "sentenceWithBlank": "It is a double-edged sword, and today gave me plenty of food for ___.",
+            "acceptedAnswers": ["thought"]
+          },
+          "explanationVi": "Tuyệt vời! Ghép mượt 2 thành ngữ C1 trong một câu nói tự nhiên giúp phần giao tiếp của bạn có chiều sâu như người bản xứ học thức cao.",
+          "ttsText": "It is a double-edged sword, and today gave me plenty of food for thought.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_double_edged_sword", "v_ox_food_for_thought"],
+          "rewardCoins": 25
+        }
+      ]
+    },
+    {
+      "id": "ox_stage_4",
+      "order": 4,
+      "titleVi": "Phỏng vấn & Họp đối tác quốc tế",
+      "titleEn": "Global Summit & Executive Meeting",
+      "descriptionVi": "Chặng Boss cuối cùng: Chốt hợp tác chiến lược, đánh giá tính khả thi, phân bổ đầu ra (deliverables) và đạt đồng thuận toàn cầu.",
+      "sceneTheme": "conference",
+      "level": "C1",
+      "isBossStage": true,
+      "rewardCoins": 90,
+      "questions": [
+        {
+          "id": "ox_s4_q1",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Oxford Global Summit Boardroom",
+            "lineEn": "Welcome to the final round. Why should our consortium partner with your team on this five-country rollout?",
+            "lineVi": "Chào mừng đến vòng cuối. Vì sao liên minh của chúng tôi nên hợp tác với đội ngũ của bạn trong đợt triển khai tại 5 quốc gia?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Choose the strongest executive-level C1 pitch.",
+          "promptVi": "Chọn câu thuyết phục cấp điều hành mạnh mẽ và chuẩn mực nhất.",
+          "hintVi": "Nhấn mạnh 'proven track record' (thành tích đã kiểm chứng) và 'mutual benefit'.",
+          "options": [
+            {
+              "textEn": "We bring a proven track record of streamlining complex rollouts and delivering measurable value for mutual benefit.",
+              "noteVi": "Đầy thuyết phục, dùng đúng từ vựng điều hành C1."
+            },
+            {
+              "textEn": "Because our slides look very colourful today.",
+              "noteVi": "Thiếu cơ sở chiến lược."
+            },
+            {
+              "textEn": "We hope we can figure it out after you wire the money.",
+              "noteVi": "Thiếu chuyên nghiệp và tạo rủi ro cao."
+            },
+            {
+              "textEn": "I only know how to order coffee in London.",
+              "noteVi": "Không phù hợp bối cảnh."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Proven track record\" (lịch sử thành công đã được chứng minh) + \"streamlining\" (tinh gọn quy trình) + \"mutual benefit\" (lợi ích song phương) là bộ ba ngôn ngữ thuyết phục đẳng cấp C1.",
+          "ttsText": "We bring a proven track record of streamlining complex rollouts for mutual benefit.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_track_record", "v_ox_streamline", "v_ox_mutual_benefit"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s4_q2",
+          "type": "listening",
+          "level": "C1",
+          "skill": "listening",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Oxford Boardroom",
+            "lineEn": "Listen to the executive summary of the agreement.",
+            "lineVi": "Nghe phần tóm tắt điều hành trước khi ký kết thỏa thuận.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What must happen before the final deliverables are locked in?",
+          "promptVi": "Điều gì phải diễn ra trước khi chốt chính thức các đầu ra (deliverables) cuối cùng?",
+          "hintVi": "Nghe kỹ từ 'feasibility' và 'stakeholders'.",
+          "audioScriptEn": "We've reached broad consensus on the strategic direction. Before locking in the final deliverables, let's verify the feasibility with all key stakeholders and meet halfway on the Q3 timeline.",
+          "audioScriptVi": "Chúng ta đã đạt được sự đồng thuận rộng rãi về định hướng chiến lược. Trước khi chốt các đầu ra cuối cùng, hãy xác minh tính khả thi với mọi bên liên quan chính và nhượng bộ hài hòa về tiến độ quý 3.",
+          "responseMode": "mcq",
+          "options": [
+            { "textEn": "Verify feasibility with all key stakeholders" },
+            { "textEn": "Cancel the Q3 timeline permanently" },
+            { "textEn": "Exclude stakeholders from the discussion" },
+            { "textEn": "Ignore the consensus entirely" }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "Từ \"feasibility\" (tính khả thi) và \"stakeholders\" (các bên liên quan) xuất hiện dày đặc trong các cuộc họp đối tác quốc tế. \"Reach consensus\" nghĩa là đạt đồng thuận chung.",
+          "ttsText": "Before locking in the final deliverables, let's verify the feasibility with all key stakeholders.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_consensus", "v_ox_deliverables", "v_ox_feasibility", "v_ox_stakeholders"],
+          "rewardCoins": 25
+        },
+        {
+          "id": "ox_s4_q3",
+          "type": "cloze",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Boardroom",
+            "lineEn": "Both parties want the contract signed, though pricing remains slightly apart.",
+            "lineVi": "Cả hai bên đều muốn ký hợp đồng nhưng mức giá vẫn còn chênh lệch nhẹ.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Fill in the noun meaning a balanced agreement reached by mutual concessions.",
+          "promptVi": "Điền danh từ mang nghĩa 'sự thỏa hiệp đôi bên cùng nhượng bộ'.",
+          "hintVi": "Bắt đầu bằng chữ 'c': reach a ___.",
+          "sentenceWithBlank": "After an hour of constructive negotiation, both sides reached a fair ___.",
+          "acceptedAnswers": ["compromise", "consensus", "agreement"],
+          "explanationVi": "\"Reach a compromise\" là đạt thỏa hiệp (mỗi bên nhượng bộ một phần để tiến tới giải pháp chung công bằng).",
+          "ttsText": "After an hour of constructive negotiation, both sides reached a fair compromise.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_compromise"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s4_q4",
+          "type": "sentence_builder",
+          "level": "C1",
+          "skill": "pragmatics",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Executive Boardroom",
+            "lineEn": "You want to emphasize simplifying the approval workflow so the team ships faster.",
+            "lineVi": "Bạn muốn nhấn mạnh việc tinh gọn quy trình phê duyệt để đẩy nhanh tiến độ.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Build a crisp executive recommendation using 'streamline'.",
+          "promptVi": "Ghép các từ thành đề xuất tinh gọn quy trình chuẩn công sở C1.",
+          "hintVi": "Bắt đầu bằng 'We need to streamline...'.",
+          "tokens": ["We", "need", "to", "streamline", "our", "approval", "process."],
+          "acceptedSentences": [
+            "We need to streamline our approval process.",
+            "We need to streamline our approval process"
+          ],
+          "explanationVi": "\"Streamline\" nghĩa là tối ưu hóa, cắt bỏ bước thừa để quy trình mượt mà và hiệu quả hơn.",
+          "ttsText": "We need to streamline our approval process.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_streamline"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s4_q5",
+          "type": "error_id",
+          "level": "C1",
+          "skill": "grammar",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Oxford Summit",
+            "lineEn": "Strong formal English avoids mismatched verb-preposition pairs.",
+            "lineVi": "Tiếng Anh điều hành chuẩn cần dùng đúng động từ đi kèm danh từ trừu tượng.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Tap the incorrect segment in this sentence.",
+          "promptVi": "Chạm vào phần dùng sai cấu trúc song hành/cụm cố định trong câu.",
+          "hintVi": "Chú ý sự hòa hợp chủ ngữ số ít 'The feasibility' hoặc cụm 'reach a consensus'.",
+          "segments": ["The board", "is confident", "to reaching a consensus", "by Friday afternoon."],
+          "errorSegmentIndex": 2,
+          "correctionEn": "The board is confident of reaching a consensus by Friday afternoon.",
+          "explanationVi": "Cấu trúc chuẩn là \"confident of/about + V-ing\" (tự tin về việc gì) hoặc \"confident that + S + V\", không dùng \"confident to V-ing\".",
+          "ttsText": "The board is confident of reaching a consensus by Friday afternoon.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_consensus"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s4_q6",
+          "type": "mcq",
+          "level": "C1",
+          "skill": "vocabulary",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Oxford Boardroom",
+            "lineEn": "Please list all Q4 deliverables in the shared roadmap before signing.",
+            "lineVi": "Vui lòng liệt kê toàn bộ các hạng mục đầu ra quý 4 vào lộ trình chung trước khi ký.",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "What are 'deliverables' in an international project?",
+          "promptVi": "Thuật ngữ 'deliverables' trong dự án quốc tế là gì?",
+          "hintVi": "Những sản phẩm, báo cáo hay kết quả cụ thể phải bàn giao.",
+          "options": [
+            { "textEn": "Tangible outputs or results promised for completion", "noteVi": "Chính xác: hạng mục bàn giao/đầu ra." },
+            { "textEn": "Lunch boxes delivered to the office lobby", "noteVi": "Không phải nghĩa kinh doanh." },
+            { "textEn": "Travel stamps in your passport", "noteVi": "Không đúng." },
+            { "textEn": "Unverified rumours about competitors", "noteVi": "Không đúng." }
+          ],
+          "correctIndex": 0,
+          "explanationVi": "\"Deliverables\" là những sản phẩm, báo cáo hoặc cột mốc cụ thể mà một đội/đối tác cam kết bàn giao đúng hạn.",
+          "ttsText": "Please list all Q4 deliverables in the shared roadmap.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_deliverables"],
+          "rewardCoins": 20
+        },
+        {
+          "id": "ox_s4_q7",
+          "type": "speaking",
+          "level": "C1",
+          "skill": "speaking",
+          "context": {
+            "npcName": "Sir Edward",
+            "npcRole": "Managing Partner",
+            "npcAvatar": "executive",
+            "location": "Oxford Summit Closing Ceremony",
+            "lineEn": "Congratulations! We're delighted to proceed. Would you like to offer a closing remark?",
+            "lineVi": "Chúc mừng bạn! Chúng tôi rất vui mừng được tiến hành hợp tác. Bạn có muốn phát biểu lời kết không?",
+            "ttsLang": "en-GB"
+          },
+          "promptEn": "Close the summit confidently: commit to deliverables, stakeholders, and mutual benefit.",
+          "promptVi": "Phát biểu lời kết trọn vẹn tại Oxford: cam kết cùng các bên liên quan hướng tới lợi ích chung.",
+          "hintVi": "Đọc rõ 'stakeholders', 'consensus', và 'mutual benefit'.",
+          "targetSpeechEn": "Thank you. By aligning all stakeholders around clear deliverables, we will achieve mutual benefit.",
+          "acceptedTranscripts": [
+            "Thank you by aligning all stakeholders around clear deliverables we will achieve mutual benefit",
+            "Thank you aligning stakeholders and deliverables will achieve mutual benefit",
+            "We will align all stakeholders for mutual benefit"
+          ],
+          "expectedKeywords": ["stakeholders", "deliverables", "mutual benefit"],
+          "minMatchScore": 0.72,
+          "fallback": {
+            "mode": "mcq",
+            "options": [
+              { "textEn": "Thank you. By aligning all stakeholders around clear deliverables, we will achieve mutual benefit." },
+              { "textEn": "I would like a prepaid SIM card with a weekly data plan." },
+              { "textEn": "Excuse me, could I exchange this jumper for a size up?" },
+              { "textEn": "Do you have something over the counter for a sore throat?" }
+            ],
+            "correctIndex": 0
+          },
+          "explanationVi": "Chúc mừng bạn đã chinh phục toàn bộ hành trình **Chibi Passport từ A1 → C1**! Bạn giờ đã có đầy đủ hành trang tiếng Anh giao tiếp, thương lượng và hội thảo quốc tế.",
+          "ttsText": "Thank you. By aligning all stakeholders around clear deliverables, we will achieve mutual benefit.",
+          "ttsLang": "en-GB",
+          "vocabIds": ["v_ox_stakeholders", "v_ox_deliverables", "v_ox_mutual_benefit", "v_ox_consensus"],
+          "rewardCoins": 30
+        }
+      ]
+    }
+  ],
+  "vocabBank": [
+    {
+      "id": "v_ox_findings",
+      "term": "empirical findings",
+      "ipa": "/ɪmˈpɪrɪkəl ˈfaɪndɪŋz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "những kết quả/phát hiện từ nghiên cứu thực nghiệm",
+      "exampleEn": "Our findings highlight a strong link between practice consistency and fluency.",
+      "exampleVi": "Các phát hiện của chúng tôi nhấn mạnh mối liên hệ chặt chẽ giữa sự đều đặn và độ trôi chảy.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic", "conference"]
+    },
+    {
+      "id": "v_ox_methodology",
+      "term": "methodology",
+      "ipa": "/ˌmeθəˈdɒlədʒi/",
+      "partOfSpeech": "noun",
+      "meaningVi": "phương pháp luận / hệ thống phương pháp nghiên cứu",
+      "exampleEn": "The panel asked several thoughtful questions about our methodology.",
+      "exampleVi": "Hội đồng đã đặt một số câu hỏi sâu sắc về phương pháp nghiên cứu.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic"]
+    },
+    {
+      "id": "v_ox_substantiate",
+      "term": "substantiate",
+      "ipa": "/səbˈstænʃieɪt/",
+      "partOfSpeech": "verb",
+      "meaningVi": "chứng minh / củng cố bằng bằng chứng xác thực",
+      "exampleEn": "We need robust data to substantiate every claim in the report.",
+      "exampleVi": "Chúng ta cần dữ liệu vững chắc để chứng minh mọi nhận định trong báo cáo.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic"]
+    },
+    {
+      "id": "v_ox_caveat",
+      "term": "caveat",
+      "ipa": "/ˈkæviæt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "điểm lưu ý / giới hạn quan trọng cần nêu rõ",
+      "exampleEn": "One caveat is that the survey only covered urban universities.",
+      "exampleVi": "Một điểm lưu ý là khảo sát chỉ bao phủ các trường đại học ở thành thị.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic", "debate"]
+    },
+    {
+      "id": "v_ox_key_takeaway",
+      "term": "key takeaway",
+      "ipa": "/kiː ˈteɪkəweɪ/",
+      "partOfSpeech": "noun",
+      "meaningVi": "thông điệp / bài học cốt lõi cần ghi nhớ",
+      "exampleEn": "The key takeaway from the talk is to prioritise active recall.",
+      "exampleVi": "Thông điệp cốt lõi từ bài nói là hãy ưu tiên gợi nhớ chủ động.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["conference", "business"]
+    },
+    {
+      "id": "v_ox_address_question",
+      "term": "address a question",
+      "ipa": "/əˈdres ə ˈkwestʃən/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "trả lời / giải quyết trực tiếp một câu hỏi hoặc vấn đề",
+      "exampleEn": "Allow me to address your question about long-term scalability.",
+      "exampleVi": "Cho phép tôi giải đáp câu hỏi của bạn về khả năng mở rộng dài hạn.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["conference", "pragmatics"]
+    },
+    {
+      "id": "v_ox_empirical",
+      "term": "empirical",
+      "ipa": "/ɪmˈpɪrɪkəl/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "mang tính thực nghiệm (dựa trên quan sát, dữ liệu thực tế)",
+      "exampleEn": "The hypothesis is supported by empirical evidence.",
+      "exampleVi": "Giả thuyết được hậu thuẫn bởi bằng chứng thực nghiệm.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic"]
+    },
+    {
+      "id": "v_ox_implications",
+      "term": "implications for",
+      "ipa": "/ˌɪmplɪˈkeɪʃənz fɔː/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "những hàm ý / tác động đối với (lĩnh vực nào)",
+      "exampleEn": "This discovery has major implications for public health.",
+      "exampleVi": "Phát hiện này có tác động lớn đối với y tế cộng đồng.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic"]
+    },
+    {
+      "id": "v_ox_concede",
+      "term": "concede",
+      "ipa": "/kənˈsiːd/",
+      "partOfSpeech": "verb",
+      "meaningVi": "thừa nhận một phần ý đúng của phía phản biện",
+      "exampleEn": "I concede that implementation costs are initially high.",
+      "exampleVi": "Tôi thừa nhận rằng chi phí triển khai ban đầu khá cao.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["debate"]
+    },
+    {
+      "id": "v_ox_counterargument",
+      "term": "counterargument",
+      "ipa": "/ˈkaʊntərˌɑːɡjʊmənt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "luận điểm phản biện",
+      "exampleEn": "She presented a compelling counterargument during the debate.",
+      "exampleVi": "Cô ấy đưa ra một luận điểm phản biện đầy thuyết phục trong buổi tranh luận.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["debate"]
+    },
+    {
+      "id": "v_ox_nuanced",
+      "term": "nuanced",
+      "ipa": "/ˈnjuːɑːnst/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "tinh tế, đa chiều, hiểu rõ nhiều sắc thái",
+      "exampleEn": "Complex policy debates demand a nuanced perspective.",
+      "exampleVi": "Các cuộc tranh luận chính sách phức tạp đòi hỏi góc nhìn đa chiều tinh tế.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic", "debate"]
+    },
+    {
+      "id": "v_ox_devils_advocate",
+      "term": "play devil's advocate",
+      "ipa": "/pleɪ ˈdevəlz ˈædvəkət/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "đóng vai phản biện thử để kiểm tra độ vững của ý tưởng",
+      "exampleEn": "Let me play devil's advocate and question our timeline.",
+      "exampleVi": "Để tôi phản biện thử và chất vấn tiến độ của chúng ta nhé.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom", "debate"]
+    },
+    {
+      "id": "v_ox_beg_to_differ",
+      "term": "beg to differ",
+      "ipa": "/beɡ tə ˈdɪfə/",
+      "partOfSpeech": "expression",
+      "meaningVi": "xin phép giữ quan điểm khác (bất đồng lịch sự)",
+      "exampleEn": "With respect, I must beg to differ on that conclusion.",
+      "exampleVi": "Với sự tôn trọng, tôi xin phép giữ quan điểm khác về kết luận đó.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["debate", "pragmatics"]
+    },
+    {
+      "id": "v_ox_common_ground",
+      "term": "common ground",
+      "ipa": "/ˈkɒmən ɡraʊnd/",
+      "partOfSpeech": "noun",
+      "meaningVi": "điểm chung / tiếng nói chung",
+      "exampleEn": "Successful mediators help opposing teams find common ground.",
+      "exampleVi": "Những người điều phối giỏi giúp hai bên đối lập tìm được điểm chung.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["debate", "business"]
+    },
+    {
+      "id": "v_ox_overlook",
+      "term": "overlook",
+      "ipa": "/ˌəʊvəˈlʊk/",
+      "partOfSpeech": "verb",
+      "meaningVi": "bỏ sót / vô tình không để ý tới",
+      "exampleEn": "We shouldn't overlook the human factor in automation.",
+      "exampleVi": "Chúng ta không nên bỏ sót yếu tố con người trong tự động hóa.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["academic", "debate"]
+    },
+    {
+      "id": "v_ox_read_between_lines",
+      "term": "read between the lines",
+      "ipa": "/riːd bɪˈtwiːn ðə laɪnz/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "hiểu ẩn ý đằng sau lời nói hoặc câu chữ",
+      "exampleEn": "If you read between the lines, they are hesitant about the budget.",
+      "exampleVi": "Nếu hiểu ẩn ý, họ đang khá e dè về ngân sách đấy.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom", "pragmatics"]
+    },
+    {
+      "id": "v_ox_cutting_edge",
+      "term": "cutting-edge",
+      "ipa": "/ˌkʌtɪŋ ˈedʒ/",
+      "partOfSpeech": "adjective",
+      "meaningVi": "tiên tiến bậc nhất / đi đầu xu hướng",
+      "exampleEn": "Oxford labs pioneer cutting-edge research in clean energy.",
+      "exampleVi": "Các phòng lab Oxford tiên phong trong nghiên cứu năng lượng sạch hàng đầu.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["technology", "academic"]
+    },
+    {
+      "id": "v_ox_double_edged_sword",
+      "term": "double-edged sword",
+      "ipa": "/ˌdʌbəl edʒd sɔːd/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "con dao hai lưỡi (vừa có lợi vừa có hại)",
+      "exampleEn": "Social media can be a double-edged sword for public discourse.",
+      "exampleVi": "Mạng xã hội có thể là con dao hai lưỡi đối với đối thoại công chúng.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom"]
+    },
+    {
+      "id": "v_ox_elephant_in_room",
+      "term": "the elephant in the room",
+      "ipa": "/ði ˈelɪfənt ɪn ðə ruːm/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "vấn đề hiển nhiên nhưng ai cũng né tránh nhắc tới",
+      "exampleEn": "Rising costs are the elephant in the room during board meetings.",
+      "exampleVi": "Chi phí tăng cao là vấn đề hiển nhiên nhưng hay bị né tránh trong cuộc họp.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom", "business"]
+    },
+    {
+      "id": "v_ox_understatement",
+      "term": "understatement",
+      "ipa": "/ˈʌndəsteɪtmənt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "lối nói giảm nói tránh (rất đặc trưng kiểu Anh)",
+      "exampleEn": "Calling a blizzard 'a bit chilly' is a classic British understatement.",
+      "exampleVi": "Gọi bão tuyết là 'hơi se lạnh' là kiểu nói giảm nói tránh kinh điển của người Anh.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["culture", "oxford"]
+    },
+    {
+      "id": "v_ox_blessing_in_disguise",
+      "term": "a blessing in disguise",
+      "ipa": "/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "trong cái rủi có cái may",
+      "exampleEn": "The delayed launch proved to be a blessing in disguise.",
+      "exampleVi": "Việc lùi ngày ra mắt hóa ra lại là trong cái rủi có cái may.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom"]
+    },
+    {
+      "id": "v_ox_food_for_thought",
+      "term": "food for thought",
+      "ipa": "/fuːd fɔː θɔːt/",
+      "partOfSpeech": "idiom",
+      "meaningVi": "điều đáng để suy ngẫm nghiêm túc",
+      "exampleEn": "Her critique gave the entire editorial team food for thought.",
+      "exampleVi": "Lời nhận xét của cô ấy cho cả ban biên tập nhiều điều đáng suy ngẫm.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["idiom"]
+    },
+    {
+      "id": "v_ox_mutual_benefit",
+      "term": "mutual benefit",
+      "ipa": "/ˈmjuːtʃuəl ˈbenɪfɪt/",
+      "partOfSpeech": "noun",
+      "meaningVi": "lợi ích song phương / hai bên cùng có lợi",
+      "exampleEn": "A lasting partnership must be built on mutual benefit.",
+      "exampleVi": "Một mối quan hệ hợp tác bền vững phải xây trên lợi ích song phương.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business"]
+    },
+    {
+      "id": "v_ox_feasibility",
+      "term": "feasibility",
+      "ipa": "/ˌfiːzəˈbɪləti/",
+      "partOfSpeech": "noun",
+      "meaningVi": "tính khả thi (có thể thực hiện được trên thực tế)",
+      "exampleEn": "We are conducting a feasibility study before committing funds.",
+      "exampleVi": "Chúng tôi đang nghiên cứu tính khả thi trước khi giải ngân.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business", "academic"]
+    },
+    {
+      "id": "v_ox_deliverables",
+      "term": "deliverables",
+      "ipa": "/dɪˈlɪvərəbəlz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "các sản phẩm/hạng mục bàn giao cụ thể của dự án",
+      "exampleEn": "Make sure all Q3 deliverables are documented clearly.",
+      "exampleVi": "Hãy đảm bảo mọi hạng mục bàn giao quý 3 được ghi rõ.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business"]
+    },
+    {
+      "id": "v_ox_stakeholders",
+      "term": "stakeholders",
+      "ipa": "/ˈsteɪkhəʊldəz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "các bên liên quan có ảnh hưởng hoặc lợi ích trong dự án",
+      "exampleEn": "Early alignment with key stakeholders prevents costly delays.",
+      "exampleVi": "Thống nhất sớm với các bên liên quan chính giúp tránh chậm trễ tốn kém.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business"]
+    },
+    {
+      "id": "v_ox_streamline",
+      "term": "streamline",
+      "ipa": "/ˈstriːmlaɪn/",
+      "partOfSpeech": "verb",
+      "meaningVi": "tinh gọn, tối ưu hóa quy trình",
+      "exampleEn": "Automation helped streamline our onboarding workflow.",
+      "exampleVi": "Tự động hóa giúp tinh gọn quy trình tiếp nhận nhân sự/người dùng.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business"]
+    },
+    {
+      "id": "v_ox_compromise",
+      "term": "compromise",
+      "ipa": "/ˈkɒmprəmaɪz/",
+      "partOfSpeech": "noun",
+      "meaningVi": "sự thỏa hiệp đôi bên cùng nhượng bộ",
+      "exampleEn": "Both delegations worked hard to reach a fair compromise.",
+      "exampleVi": "Cả hai đoàn đã nỗ lực để đạt được thỏa hiệp công bằng.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business", "debate"]
+    },
+    {
+      "id": "v_ox_consensus",
+      "term": "consensus",
+      "ipa": "/kənˈsensəs/",
+      "partOfSpeech": "noun",
+      "meaningVi": "sự đồng thuận chung",
+      "exampleEn": "It took several meetings to build consensus across regions.",
+      "exampleVi": "Cần vài cuộc họp để xây dựng sự đồng thuận giữa các khu vực.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business", "debate"]
+    },
+    {
+      "id": "v_ox_track_record",
+      "term": "proven track record",
+      "ipa": "/ˈpruːvən træk ˈrekɔːd/",
+      "partOfSpeech": "phrase",
+      "meaningVi": "lịch sử thành tích đã được chứng minh rõ ràng",
+      "exampleEn": "She has a proven track record of leading international launches.",
+      "exampleVi": "Cô ấy có bề dày thành tích đã được kiểm chứng trong các đợt ra mắt quốc tế.",
+      "level": "C1",
+      "cityId": "oxford",
+      "tags": ["business"]
+    }
+  ]
+}

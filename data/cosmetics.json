@@ -180,6 +180,24 @@
       "cityOrigin": "new-york",
       "priceCoins": 215,
       "svgLayerId": "outfit_nyc_jacket"
+    },
+    {
+      "id": "hat_oxford_grad",
+      "slot": "hat",
+      "nameVi": "Mũ Tốt nghiệp Oxford",
+      "descriptionVi": "Chiếc mũ vuông học thuật Oxford biểu tượng của hành trình C1 đỉnh cao.",
+      "cityOrigin": "oxford",
+      "priceCoins": 260,
+      "svgLayerId": "hat_oxford_grad"
+    },
+    {
+      "id": "acc_oxford_scroll",
+      "slot": "accessory",
+      "nameVi": "Cuộn Chứng nhận Học giả",
+      "descriptionVi": "Bằng chứng nhận hoàn thành xuất sắc hành trình tiếng Anh toàn cầu.",
+      "cityOrigin": "oxford",
+      "priceCoins": 220,
+      "svgLayerId": "acc_oxford_scroll"
     }
   ]
 }

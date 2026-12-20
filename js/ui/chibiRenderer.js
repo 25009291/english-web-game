@@ -953,6 +953,36 @@ function buildHatLayer(hatId) {
     return g;
   }
 
+  if (hatId === 'hat_oxford_grad') {
+    // Cap base
+    g.appendChild(svgEl('rect', {
+      x: 68,
+      y: 34,
+      width: 64,
+      height: 15,
+      rx: 4,
+      fill: '#1E293B',
+    }));
+    // Mortarboard diamond top
+    g.appendChild(svgEl('polygon', {
+      points: '100,14 150,30 100,42 50,30',
+      fill: '#0F172A',
+      stroke: '#EC4899',
+      'stroke-width': '1.5',
+    }));
+    // Gold tassel
+    g.appendChild(svgEl('path', {
+      d: 'M100 28 L138 34 L138 56',
+      fill: 'none',
+      stroke: '#FBBF24',
+      'stroke-width': '2.5',
+      'stroke-linecap': 'round',
+    }));
+    g.appendChild(svgEl('circle', { cx: 100, cy: 28, r: 3.5, fill: '#FBBF24' }));
+    g.appendChild(svgEl('rect', { x: 135, y: 54, width: 6, height: 8, rx: 2, fill: '#F59E0B' }));
+    return g;
+  }
+
   return g;
 }
 
@@ -1154,6 +1184,36 @@ function buildAccessoryLayer(accessoryId) {
       fill: '#DC2626',
       stroke: '#991B1B',
       'stroke-width': '1.5',
+    }));
+    return g;
+  }
+
+  if (accessoryId === 'acc_oxford_scroll') {
+    g.appendChild(svgEl('rect', {
+      x: 131,
+      y: 134,
+      width: 14,
+      height: 34,
+      rx: 6,
+      fill: '#FEF3C7',
+      stroke: '#D97706',
+      'stroke-width': '1.5',
+      transform: 'rotate(-16 138 151)',
+    }));
+    g.appendChild(svgEl('rect', {
+      x: 130,
+      y: 147,
+      width: 16,
+      height: 7,
+      rx: 2,
+      fill: '#EC4899',
+      transform: 'rotate(-16 138 151)',
+    }));
+    g.appendChild(svgEl('circle', {
+      cx: 138,
+      cy: 151,
+      r: 3.2,
+      fill: '#FBBF24',
     }));
     return g;
   }

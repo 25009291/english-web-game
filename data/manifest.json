@@ -98,9 +98,9 @@
       "stampNameVi": "Dấu Thư viện Oxford",
       "taglineVi": "Thuyết trình học thuật, tranh luận lịch sự, thành ngữ thực tế & họp đối tác",
       "stageCount": 4,
-      "available": false,
-      "comingSoon": true,
-      "dataPath": null,
+      "available": true,
+      "comingSoon": false,
+      "dataPath": "./data/cities/oxford.json",
       "unlockRequirement": {
         "previousCityId": "new-york",
         "minCompletedStages": 3
