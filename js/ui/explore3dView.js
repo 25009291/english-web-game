@@ -113,6 +113,7 @@ export function renderExplore3dView(container, ctx) {
   const labelsLayer = el('div', { className: 'world-labels-layer' });
   const topHud = el('div', { className: 'explore3d-hud-top' });
   const areaToast = el('div', { className: 'explore3d-area-toast is-hidden', 'aria-live': 'polite' });
+  const loadPill = el('div', { className: 'explore3d-load-pill', textContent: '✨ Đang tải mô hình 3D (0%)...' });
 
   // Mini-Map Radar Canvas + Waypoint Distance Pill
   const minimapWrap = el('div', { className: 'explore3d-minimap-wrap', title: 'Bản đồ Radar 288m × 288m' });
@@ -132,7 +133,7 @@ export function renderExplore3dView(container, ctx) {
 
   const hintBar = el('div', {
     className: 'explore3d-hint-bar',
-    textContent: 'WASD đi · Shift chạy · Space nhảy · Kéo chuột xoay 360° · [F] Nói chuyện',
+    textContent: 'WASD đi · Shift chạy · Giữ Space lướt gió · Kéo chuột 360° · [F] Nói chuyện',
   });
 
   const interactBtn = el('button', {
@@ -219,6 +220,7 @@ export function renderExplore3dView(container, ctx) {
     canvasHost,
     labelsLayer,
     topHud,
+    loadPill,
     areaToast,
     hintBar,
     joystick,
@@ -1109,6 +1111,14 @@ export function renderExplore3dView(container, ctx) {
     onPointerLockChange: (locked) => {
       isPointerLocked = locked;
       renderTopHud();
+    },
+    onAssetProgress: (doneCount, totalCount) => {
+      const pct = totalCount > 0 ? Math.min(100, Math.round((doneCount / totalCount) * 100)) : 100;
+      if (pct >= 100) {
+        loadPill.classList.add('is-hidden');
+      } else {
+        loadPill.textContent = `✨ Đang tải mô hình 3D (${pct}%)...`;
+      }
     },
     onTelemetry: (tel) => {
       drawMinimap(tel);

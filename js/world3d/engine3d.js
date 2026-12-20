@@ -4,8 +4,9 @@ import { RenderPass } from '../vendor/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from '../vendor/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from '../vendor/addons/postprocessing/OutputPass.js';
 import { playSound } from '../services/soundFx.js';
-import { applyCharacterCosmetics3D, createCharacter3D, updateCharacterAnimation } from './character3d.js';
-import { isGltfLoaderReady } from './gltfRegistry.js';
+import { applyCharacterCosmetics3D, createCharacter3D, updateCharacterAnimation, upgradePlayerToVrm } from './character3d.js';
+import { getLoadedAssetStats, isGltfLoaderReady, preloadWorldAssets } from './gltfRegistry.js';
+import { getWalkableHeight, isWaterBlocked } from './landscapeShaders3d.js';
 import { getRegionAt, getRegionById, MAP_WAYPOINTS, WORLD_HALF_SIZE } from './singapore3dData.js';
 import { buildZone3D } from './zoneBuilder3d.js';
 
@@ -44,6 +45,7 @@ export function createWorld3DEngine({
   onInteract,
   onTelemetry,
   onPointerLockChange,
+  onAssetProgress,
 }) {
   const scene = new THREE.Scene();
   const width = Math.max(container.clientWidth || 800, 320);
@@ -93,9 +95,9 @@ export function createWorld3DEngine({
     console.warn('[Chibi3D] WebGL unavailable:', err);
   }
 
-  // Luminous Daytime Lighting (Blue sky + warm ground + golden sunlight)
-  const hemiLight = new THREE.HemisphereLight(0xbfe6ff, 0xf3dec4, 1.08);
-  const dirLight = new THREE.DirectionalLight(0xfff4d2, 1.45);
+  // Luminous Daytime Golden-Hour Lighting (Blue sky + warm ground + golden sunlight)
+  const hemiLight = new THREE.HemisphereLight(0xc8ecff, 0xf2dfc6, 1.12);
+  const dirLight = new THREE.DirectionalLight(0xfff1cf, 1.52);
   dirLight.castShadow = true;
   dirLight.shadow.mapSize.width = 2048;
   dirLight.shadow.mapSize.height = 2048;
@@ -132,6 +134,10 @@ export function createWorld3DEngine({
   let dialogueFocusObj = null;
   let nearestObj = null;
   let elapsedTime = 0;
+  let isGliding = false;
+  let mobileJumpHeld = false;
+  let assetsLoaded = false;
+  let assetsReadyPromise = null;
   let lastFrameTs = performance.now();
   let lastTelemetryTs = 0;
   let labelCb = null;
@@ -164,6 +170,7 @@ export function createWorld3DEngine({
     if (x < b.minX + PLAYER_RADIUS || x > b.maxX - PLAYER_RADIUS || z < b.minZ + PLAYER_RADIUS || z > b.maxZ - PLAYER_RADIUS) {
       return true;
     }
+    if (isWaterBlocked(x, z)) return true;
     const done = new Set(worldState?.completedObjectives || []);
     for (const col of activeZone.colliders || []) {
       if (col.unlockedBy && done.has(col.unlockedBy)) continue;
@@ -297,7 +304,7 @@ export function createWorld3DEngine({
     scene.add(zoneBuilt.group);
 
     const sp = spawnOverride || zone.spawn || { x: 0, z: 82, rotY: Math.PI };
-    player.position.set(sp.x, 0, sp.z);
+    player.position.set(sp.x, getWalkableHeight(sp.x, sp.z), sp.z);
     player.rotation.y = sp.rotY ?? Math.PI;
     velY = 0;
     isGrounded = true;
@@ -310,7 +317,7 @@ export function createWorld3DEngine({
   }
 
   function teleportPlayer(x, z, rotY = Math.PI) {
-    player.position.set(x, 0, z);
+    player.position.set(x, getWalkableHeight(x, z), z);
     player.rotation.y = rotY;
     velY = 0;
     isGrounded = true;
@@ -330,8 +337,8 @@ export function createWorld3DEngine({
 
   function getLiveObjPos(obj) {
     const mg = zoneBuilt?.interactableMeshes?.get(obj.id);
-    if (mg) return { x: mg.position.x, z: mg.position.z };
-    return { x: obj.x, z: obj.z };
+    if (mg) return { x: mg.position.x, y: mg.position.y, z: mg.position.z };
+    return { x: obj.x, y: getWalkableHeight(obj.x, obj.z), z: obj.z };
   }
 
   function findNearestInteractable() {
@@ -393,9 +400,12 @@ export function createWorld3DEngine({
           const speed = 1.6;
           g.position.x += (dx / dist) * speed * dt;
           g.position.z += (dz / dist) * speed * dt;
+          g.position.y = getWalkableHeight(g.position.x, g.position.z);
           npc.rotation.y = lerpAngle(npc.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 8));
           animState = 'walk';
         }
+      } else {
+        g.position.y = getWalkableHeight(g.position.x, g.position.z);
       }
 
       // Head-tracking toward player when within 4.5m
@@ -522,7 +532,10 @@ export function createWorld3DEngine({
       const dist = Math.hypot(player.position.x - live.x, player.position.z - live.z);
       const showQuest = Boolean(obj.highlightWhenObjectiveMissing && !done.has(obj.highlightWhenObjectiveMissing));
       if (dist > (showQuest ? 48 : 26)) continue;
-      projVec.set(live.x, obj.kind === 'npc' ? 2.38 : 2.0, live.z);
+      const labelOffsetY = obj.isAnimal
+        ? (obj.animalKey === 'animal_deer' ? 2.15 : 1.18)
+        : (obj.kind === 'npc' ? 2.38 : 2.0);
+      projVec.set(live.x, (live.y || 0) + labelOffsetY, live.z);
       projVec.project(camera);
       if (projVec.z > 1 || projVec.z < -1) continue;
       const sx = (projVec.x * 0.5 + 0.5) * w;
@@ -595,20 +608,32 @@ export function createWorld3DEngine({
       const rz = -Math.sin(cameraYaw);
       const moveX = fx * nf + rx * nr;
       const moveZ = fz * nf + rz * nr;
-      const speed = (isSprinting ? SPRINT_SPEED : WALK_SPEED) * clampedMag;
+      const speed = (isGliding ? 8.4 : isSprinting ? SPRINT_SPEED : WALK_SPEED) * clampedMag;
       tryMovePlayer(moveX * speed * dt, moveZ * speed * dt, worldState);
       player.rotation.y = lerpAngle(player.rotation.y, Math.atan2(moveX, moveZ), Math.min(1, dt * 13));
     }
 
-    if (!isGrounded || velY > 0) {
+    const groundY = getWalkableHeight(player.position.x, player.position.z);
+    if (!isGrounded || velY > 0 || player.position.y > groundY + 0.08) {
       player.position.y += velY * dt;
       velY -= GRAVITY * dt;
-      if (player.position.y > maxJumpHeight) maxJumpHeight = player.position.y;
-      if (player.position.y <= 0) {
-        player.position.y = 0;
+      const holdGlide = keys.has('Space') || mobileJumpHeld;
+      if (velY < 0 && holdGlide && player.position.y > groundY + 0.25) {
+        isGliding = true;
+        velY = Math.max(velY, -2.1);
+      } else {
+        isGliding = false;
+      }
+      if (player.position.y - groundY > maxJumpHeight) maxJumpHeight = player.position.y - groundY;
+      if (player.position.y <= groundY) {
+        player.position.y = groundY;
         velY = 0;
         isGrounded = true;
+        isGliding = false;
       }
+    } else {
+      player.position.y = groundY;
+      isGliding = false;
     }
 
     // Auto-clear pinned waypoint on arrival
@@ -619,6 +644,7 @@ export function createWorld3DEngine({
 
     let animState = 'idle';
     if (elapsedTime < celebrateUntil) animState = 'celebrate';
+    else if (isGliding) animState = 'glide';
     else if (!isGrounded) animState = 'jump';
     else if (isSprinting) animState = 'sprint';
     else if (isMoving) animState = 'walk';
@@ -670,6 +696,17 @@ export function createWorld3DEngine({
   }
 
   loadZone(initialZone);
+  assetsReadyPromise = preloadWorldAssets((doneCount, totalCount) => {
+    onAssetProgress?.(doneCount, totalCount);
+  }).then((stats) => {
+    if (!disposed) {
+      upgradePlayerToVrm(player);
+      zoneBuilt?.populateRealGlbWorld?.();
+      assetsLoaded = true;
+      onAssetProgress?.(stats.totalAssetCount, stats.totalAssetCount);
+    }
+    return stats;
+  });
   rafId = requestAnimationFrame(tick);
 
   window.__chibi3d = {
@@ -692,10 +729,15 @@ export function createWorld3DEngine({
         nearestId: nearestObj?.id || null,
         webglAvailable,
         hasGltfLoader: isGltfLoaderReady(),
+        assetsLoaded,
+        vrmReady: Boolean(player.userData?.isVrmActive),
+        glbModelCount: getLoadedAssetStats().glbModelCount,
+        grassBladeCount: zoneBuilt?.grassBladeCount || 0,
+        terrainReady: true,
+        isGliding,
         bloomEnabled,
         bloomStrength: bloomPass ? BLOOM_STRENGTH : 0,
         worldSize: WORLD_HALF_SIZE * 2,
-        instancedBatchCount: zoneBuilt?.instancedBatchCount || 0,
         npcCount: zoneBuilt?.npcCount || 0,
         hasWaypoint: Boolean(activeWaypoint),
         waypointLabel: activeWaypoint?.labelVi || null,
@@ -729,6 +771,10 @@ export function createWorld3DEngine({
     setWaypoint,
     clearWaypoint,
     triggerJump,
+    whenAssetsReady() {
+      return assetsReadyPromise || Promise.resolve(getLoadedAssetStats());
+    },
+    setMobileJumpHeld(flag) { mobileJumpHeld = Boolean(flag); },
     setSprint(flag) { mobileSprint = Boolean(flag); },
     setTheme() {}, // Always-daytime anime sky!
   };
